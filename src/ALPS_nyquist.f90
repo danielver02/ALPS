@@ -265,9 +265,9 @@ contains
     recursive subroutine refine(a,va,b,vb,depth)
       complex(nyq_dp), intent(in) :: a,va,b,vb
       integer, intent(in) :: depth
-      complex(nyq_dp) :: mid,vm,sa,sb,sm
-      real(nyq_dp) :: d1,d2,direct,scale,curve,logs(3)
-      logical :: split
+      complex(nyq_dp) :: mid,vm,sa,sb,sm,quarter_left,quarter_right,vleft,vright
+      real(nyq_dp) :: d1,d2,direct,scale,curve,logs(3),quarter_steps(4),quarter_logs(5)
+      logical :: split,probe_quarters
       result%deepest_level=max(result%deepest_level,depth)
       mid=0.5_nyq_dp*a+0.5_nyq_dp*b
       if (mid==a.or.mid==b) then
@@ -286,6 +286,31 @@ contains
             curve>options%curvature_limit.or. &
             max(abs(logs(2)-logs(1)),abs(logs(3)-logs(2)))>options%log_magnitude_limit.or. &
             minval(logs)-maxval(logs)<log(options%local_ratio)
+      ! A midpoint can miss a narrow excursion that returns near the same value.
+      ! Probe quarter points when the accepted triad already has substantial
+      ! magnitude variation or curvature; retain the existing split limits.
+      probe_quarters=.not.split.and. &
+            (max(abs(logs(2)-logs(1)),abs(logs(3)-logs(2)))>0.5_nyq_dp*options%log_magnitude_limit.or. &
+             curve>0.5_nyq_dp*options%curvature_limit)
+      if (probe_quarters) then
+        quarter_left=0.5_nyq_dp*a+0.5_nyq_dp*mid
+        quarter_right=0.5_nyq_dp*mid+0.5_nyq_dp*b
+        if (quarter_left==a.or.quarter_left==mid.or.quarter_right==mid.or.quarter_right==b) then
+          stat=nyq_depth
+          return
+        endif
+        call fetch(quarter_left,vleft)
+        if (stat/=nyq_ok) return
+        call fetch(quarter_right,vright)
+        if (stat/=nyq_ok) return
+        quarter_steps=[increment(va,vleft),increment(vleft,vm), &
+                       increment(vm,vright),increment(vright,vb)]
+        quarter_logs=[logs(1),log_magnitude(vleft),logs(2),log_magnitude(vright),logs(3)]
+        split=maxval(abs(quarter_steps))>limit.or. &
+              abs(sum(quarter_steps)-direct)>options%phase_tolerance.or. &
+              maxval(abs(quarter_logs(2:5)-quarter_logs(1:4)))>options%log_magnitude_limit.or. &
+              minval(quarter_logs)-maxval(quarter_logs)<log(options%local_ratio)
+      endif
       if (split) then
         if (depth>=options%max_depth) then
           stat=nyq_depth
