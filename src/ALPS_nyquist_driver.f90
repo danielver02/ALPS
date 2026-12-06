@@ -9,7 +9,7 @@ module alps_nyquist_driver
   use alps_var, only: iproc,sproc,nlim,writeOut
   use alps_var, only: omi,omf,gami,gamf,nr,ni,loggridw,loggridg,determine_minima, &
        nroots,nroots_max,wroots,numroots,D_threshold
-  use alps_fns, only: disp,scan_wavevector,update_scan_wavevector,map_search,calc_eigen, &
+  use alps_fns, only: disp,scan_wavevector,update_scan_wavevector,map_search,refine_guess,calc_eigen, &
        count_targeted_disp,targeted_disp_calls,targeted_refinement_iterations
   use alps_io, only: canonicalize_nyquist_grid
   use mpi
@@ -29,7 +29,7 @@ module alps_nyquist_driver
   real(nyq_dp) :: nyq_omega_min=0,nyq_omega_max=0,nyq_gamma_min=1.d-4,nyq_gamma_max=0
   type(nyq_options) :: nyq_sampling
   logical :: nyq_save_samples=.false.,nyq_normalize_rectangle=.false.
-  logical :: nyq_find_max_growth=.false.,nyq_find_fastest_root=.false.
+  logical :: nyq_find_max_growth=.false.,nyq_find_fastest_root=.false.,nyq_find_all_unstable_roots=.false.
   real(nyq_dp) :: nyq_growth_tolerance=1.d-4
   integer :: nyq_growth_max_iterations=32
   character(16) :: nyq_growth_spacing='linear'
@@ -37,6 +37,7 @@ module alps_nyquist_driver
   integer, parameter :: command_stop=0,command_evaluate=1
   namelist /nyquist/ nyq_geometry,nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max, &
        nyq_sampling,nyq_save_samples,nyq_normalize_rectangle,nyq_find_max_growth,nyq_find_fastest_root, &
+       nyq_find_all_unstable_roots, &
        nyq_growth_tolerance,nyq_growth_max_iterations,nyq_growth_spacing
 contains
   subroutine read_nyquist
@@ -59,10 +60,10 @@ contains
     if (nyq_growth_max_iterations<1) call input_error('nyq_growth_max_iterations must be positive.')
     if (nyq_find_max_growth.and.trim(nyq_geometry)/='rectangle') &
         call input_error('Maximum-growth estimation requires nyq_geometry=rectangle.')
-    if(nyq_find_fastest_root.and..not.nyq_find_max_growth) &
-        call input_error('nyq_find_fastest_root requires nyq_find_max_growth=T.')
-    if(nyq_find_fastest_root.and.scan_option/=4.and.scan_option/=5) &
-        call input_error('nyq_find_fastest_root requires scan_option=4 or 5.')
+    if((nyq_find_fastest_root.or.nyq_find_all_unstable_roots).and..not.nyq_find_max_growth) &
+        call input_error('Nyquist root identification requires nyq_find_max_growth=T.')
+    if((nyq_find_fastest_root.or.nyq_find_all_unstable_roots).and.scan_option/=4.and.scan_option/=5) &
+        call input_error('Nyquist root identification requires scan_option=4 or 5.')
     if (nyq_find_max_growth.and.nyq_growth_spacing/='linear'.and.nyq_growth_spacing/='log') &
         call input_error('nyq_growth_spacing must be linear or log.')
     if (.not.ieee_is_finite(nyq_gamma_min)) call input_error('nyq_gamma_min must be finite.')
@@ -519,7 +520,7 @@ contains
     real(nyq_dp), allocatable :: qualified_mid(:)
     type(nyq_point_result) :: best_point
     real(nyq_dp) :: best_pair(2)
-    logical :: find_root
+    logical :: find_root,all_roots,write_fastest,scan_was_complete
     character(32) :: winding,tag
     character(:), allocatable :: basename
     character(:), allocatable :: index_header
@@ -529,9 +530,9 @@ contains
     positive=0; zero=0; unresolved=0; growth_success=0; growth_failed=0; total_calls=0; rebuilds=0
     negative=0; growth_search_failed=0; scan_open=.false.; data_open=.false.
     plane=scan_option==5; index_header=''; row_advance='yes'
-    find_root=.false.; best_index=0; best_mid=-huge(1._nyq_dp)
+    find_root=.false.; all_roots=.false.; write_fastest=.false.; best_index=0; best_mid=-huge(1._nyq_dp)
     best_pair=0; ambiguous_points=0; unqualified_points=0
-    if(proc0) find_root=nyq_find_fastest_root
+    if(proc0) find_root=nyq_find_fastest_root.or.nyq_find_all_unstable_roots
     if(plane) then
       index_header=' outer_index inner_index'; row_advance='no'
     endif
@@ -562,9 +563,15 @@ contains
       endif
     endif
     ! Reuse the existing scan-start broadcast; the default path sends exactly zero.
-    if(proc0.and.operation_status==0.and.find_root) operation_status=10
+    if(proc0.and.operation_status==0.and.find_root) then
+      operation_status=10
+      if(nyq_find_all_unstable_roots) operation_status=11
+      if(nyq_find_all_unstable_roots.and.nyq_find_fastest_root) operation_status=12
+    endif
     call mpi_bcast(operation_status,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
-    find_root=operation_status==10
+    find_root=operation_status==10.or.operation_status==11.or.operation_status==12
+    all_roots=operation_status==11.or.operation_status==12
+    write_fastest=operation_status==10.or.operation_status==12
     if(find_root) operation_status=0
     if(operation_status/=0) return
     call mpi_bcast(count,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
@@ -671,8 +678,16 @@ contains
     endif
     call mpi_bcast(operation_status,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
     if(operation_status==2) best_index=0
-    if(find_root) call run_fastest_mode(best_index,best_pair,best_point,unqualified_points,ambiguous_points, &
-         operation_status==0,operation_status)
+    scan_was_complete=operation_status==0
+    if(all_roots) then
+      if(write_fastest) call run_fastest_mode(best_index,best_pair,best_point,unqualified_points,ambiguous_points, &
+           scan_was_complete,operation_status)
+      call run_all_unstable_modes(best_index,best_pair,best_point,unqualified_points,ambiguous_points, &
+           scan_was_complete,operation_status)
+    else if(find_root) then
+      call run_fastest_mode(best_index,best_pair,best_point,unqualified_points,ambiguous_points, &
+           scan_was_complete,operation_status)
+    endif
   contains
     subroutine scan_headers(out,data,code)
       integer, intent(in) :: out,data
@@ -1051,6 +1066,282 @@ contains
       if(ios/=0) operation_status=1
     end subroutine
   end subroutine run_fastest_mode
+
+  subroutine run_all_unstable_modes(selected_index,selected_pair,reference,unqualified,ties,scan_complete,operation_status)
+    ! The accepted original rectangle is exactly [gamma_min,gamma_max]. Its
+    ! winding counts roots above gamma_min in the requested real domain.
+    integer, intent(in) :: selected_index,unqualified,ties
+    real(nyq_dp), intent(in) :: selected_pair(2)
+    type(nyq_point_result), intent(in) :: reference
+    logical, intent(in) :: scan_complete
+    integer, intent(inout) :: operation_status
+    integer :: target,ierr,expected,nfound,stage,nstage,iw,nmap,ios,u,s,c,j,grid_calls,candidates,map_passes
+    integer :: retries,near_misses,residual_rejects,domain_rejects,boundary_near,duplicate_candidates,old_nr,old_ni,old_nroots
+    integer :: search_calls,diagnostic_failures
+    real(nyq_dp) :: domain(4),pair(2),old_kperp,old_omi,old_omf,old_gami,old_gamf,old_threshold
+    real(nyq_dp) :: threshold,real_slack,growth_slack,split_gamma,search_upper,started,elapsed
+    complex(nyq_dp) :: z,residual,tmp_root,tmp_residual,electric(3),magnetic(3)
+    complex(nyq_dp) :: velocity(3,nspec),density(nspec)
+    complex(nyq_dp), allocatable :: roots(:),residuals(:),seeds(:)
+    real(nyq_dp) :: energy,transfer(nspec),mechanism(4,nspec)
+    logical :: old_logw,old_logg,old_minima,retry,duplicate,heat_available,diagnostics_ok,fastest_ok
+    character(48) :: overall,completeness,diagnostic_status,prefix
+
+    target=0; domain=0; pair=0; expected=0; nfound=0; grid_calls=0; candidates=0; ios=0
+    retries=0; near_misses=0; residual_rejects=0; domain_rejects=0; boundary_near=0; duplicate_candidates=0
+    diagnostic_failures=0; map_passes=0
+    if(proc0) then
+      target=selected_index; pair=selected_pair
+      domain=[nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max]
+      if(target>0) expected=reference%initial%winding
+    endif
+    call mpi_bcast(target,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
+    call mpi_bcast(pair,2,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
+    call mpi_bcast(domain,4,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
+    if(target==0) then
+      if(proc0) then
+        overall='no_unstable_mode'
+        if(unqualified>0) overall='no_valid_nyquist_maximum'
+        if(operation_status==2) overall='scan_incomplete'
+        open(newunit=u,file='solution/'//trim(runname)//'.nyquist.unstable_modes', &
+             status='replace',action='write',iostat=ios)
+        if(ios==0) then
+          write(u,'(a)') '# ALPS Nyquist unstable modes v1; key=value; omega/Omega_ref; k*d_ref'
+          write(u,'(a,i0)') 'selected_index=',target
+          write(u,'(a,es25.16e3)') 'nyq_gamma_min=',domain(3)
+          write(u,'(a,i0)') 'expected_nyquist_root_count=0'
+          write(u,'(a,i0)') 'recovered_root_count=0'
+          write(u,'(a)') 'root_count_complete=unavailable'
+          write(u,'(a)') 'overall_search_status='//trim(overall)
+          close(u,iostat=ios)
+        endif
+        if(ios/=0) operation_status=1
+      endif
+      call mpi_bcast(operation_status,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
+      return
+    endif
+    call mpi_bcast(expected,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
+    search_upper=0
+    if(proc0) search_upper=min(domain(4),reference%growth%upper+ &
+         max(8._nyq_dp*(reference%growth%upper-reference%growth%lower), &
+         0.05_nyq_dp*reference%growth%upper))
+    call mpi_bcast(search_upper,1,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
+    allocate(roots(3*numroots),residuals(3*numroots),seeds(numroots))
+    roots=cmplx(0,0,nyq_dp); residuals=roots
+    old_omi=omi; old_omf=omf; old_gami=gami; old_gamf=gamf
+    old_nr=nr; old_ni=ni; old_nroots=nroots
+    old_logw=loggridw; old_logg=loggridg; old_minima=determine_minima
+    old_threshold=D_threshold; threshold=min(D_threshold,1.d-14)
+    D_threshold=threshold
+    omi=domain(1); omf=domain(2); loggridw=.false.; loggridg=.false.; determine_minima=.true.
+    old_kperp=kperp; kperp=pair(1); kpar=pair(2)
+    call update_scan_wavevector(kperp/=old_kperp)
+    real_slack=64._nyq_dp*epsilon(1._nyq_dp)*max(1._nyq_dp,abs(omi),abs(omf))
+    growth_slack=64._nyq_dp*epsilon(1._nyq_dp)*max(1._nyq_dp,abs(domain(3)))
+    ! Resolve weak roots close to the lower contour independently of the much
+    ! larger maximum growth. The low strip is 0.5% of the original height or
+    ! 5% of the maximum-growth distance, whichever is wider.
+    split_gamma=0
+    if(proc0) then
+      split_gamma=domain(3)+max(0.005_nyq_dp*(domain(4)-domain(3)), &
+           0.05_nyq_dp*max(0._nyq_dp,reference%growth%upper-domain(3)))
+      split_gamma=min(split_gamma,search_upper-0.01_nyq_dp*(search_upper-domain(3)))
+    endif
+    call mpi_bcast(split_gamma,1,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
+    started=MPI_Wtime(); targeted_disp_calls=0; targeted_refinement_iterations=0
+    count_targeted_disp=.true.
+    nstage=1
+    do stage=1,3
+      if(stage>nstage) exit
+      select case(stage)
+      case(1)
+        gami=domain(3); gamf=search_upper; nr=128; ni=96
+      case(2)
+        gami=domain(3); gamf=split_gamma; nr=256; ni=128
+      case(3)
+        gami=split_gamma; gamf=search_upper; nr=256; ni=128
+      end select
+      nroots=numroots
+      map_passes=map_passes+1
+      grid_calls=grid_calls+nr*ni
+      call map_search(.true.)
+      nmap=nroots; candidates=candidates+nmap
+      seeds(1:nmap)=wroots(1:nmap)
+      do iw=1,nmap
+        z=seeds(iw)
+        residual=disp(z)
+        retry=.false.
+        if(proc0) retry=all(ieee_is_finite([real(z),aimag(z),real(residual),aimag(residual)]))
+        if(proc0.and.retry) retry=abs(residual)>threshold.and.abs(residual)<1.d-6.and. &
+             aimag(z)>domain(3).and.real(z)>=domain(1).and.real(z)<=domain(2).and.retries<8
+        call mpi_bcast(retry,1,MPI_LOGICAL,0,MPI_COMM_WORLD,ierr)
+        if(retry) then
+          ! Restart only a near-converged positive candidate, with the normal
+          ! per-call iteration cap. The global limit and root solver are unchanged.
+          nroots=1; wroots(1)=z
+          call refine_guess(.true.)
+          z=wroots(1); residual=disp(z); retries=retries+1
+        endif
+        if(.not.proc0) cycle
+        if(.not.all(ieee_is_finite([real(z),aimag(z),real(residual),aimag(residual)]))) then
+          residual_rejects=residual_rejects+1
+          cycle
+        endif
+        if(abs(residual)>threshold) then
+          residual_rejects=residual_rejects+1
+          if(aimag(z)>domain(3)) near_misses=near_misses+1
+          cycle
+        endif
+        if(aimag(z)>domain(3).and.aimag(z)<=domain(3)+growth_slack) boundary_near=boundary_near+1
+        if(real(z)<domain(1)-real_slack.or.real(z)>domain(2)+real_slack.or. &
+             aimag(z)<=domain(3)+growth_slack.or.aimag(z)>search_upper+growth_slack) then
+          domain_rejects=domain_rejects+1
+          cycle
+        endif
+        duplicate=.false.
+        do c=1,nfound
+          if(abs(z-roots(c))<=max(64._nyq_dp*epsilon(1._nyq_dp), &
+               1.d-10*max(1._nyq_dp,abs(z),abs(roots(c))))) duplicate=.true.
+        enddo
+        if(duplicate) then
+          duplicate_candidates=duplicate_candidates+1
+          cycle
+        endif
+        nfound=nfound+1; roots(nfound)=z; residuals(nfound)=residual
+      enddo
+      if(stage==1) then
+        if(proc0.and.nfound<expected) nstage=3
+        call mpi_bcast(nstage,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
+      endif
+    enddo
+    ! The accepted set is preserved even if its size disagrees with Nyquist.
+    if(proc0) then
+      do c=1,nfound
+        do j=c+1,nfound
+          if(aimag(roots(j))>aimag(roots(c))) then
+            tmp_root=roots(c); roots(c)=roots(j); roots(j)=tmp_root
+            tmp_residual=residuals(c); residuals(c)=residuals(j); residuals(j)=tmp_residual
+          endif
+        enddo
+      enddo
+      fastest_ok=.false.
+      if(nfound>0) fastest_ok=aimag(roots(1))>=reference%growth%lower-1.d-8.and. &
+           aimag(roots(1))<=reference%growth%upper+1.d-8
+      completeness='incomplete'
+      if(nfound==expected) completeness='agreement'
+      if(nfound>expected) completeness='nyquist_map_inconsistency'
+      overall='success'
+      if(.not.scan_complete.or.unqualified>0) overall='qualified_wavevectors_only'
+      if(completeness/='agreement') overall='root_count_mismatch'
+      if(nfound>0.and..not.fastest_ok) overall='fastest_nyquist_mismatch'
+    endif
+    call mpi_bcast(nfound,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
+    call mpi_bcast(roots,3*numroots,MPI_DOUBLE_COMPLEX,0,MPI_COMM_WORLD,ierr)
+    call mpi_bcast(residuals,3*numroots,MPI_DOUBLE_COMPLEX,0,MPI_COMM_WORLD,ierr)
+    search_calls=targeted_disp_calls
+    omi=old_omi; omf=old_omf; gami=old_gami; gamf=old_gamf
+    nr=old_nr; ni=old_ni; nroots=old_nroots; D_threshold=old_threshold
+    loggridw=old_logw; loggridg=old_logg; determine_minima=old_minima
+    if(proc0) open(newunit=u,file='solution/'//trim(runname)//'.nyquist.unstable_modes', &
+         status='replace',action='write',iostat=ios)
+    if(proc0.and.ios==0) then
+      write(u,'(a)') '# ALPS Nyquist unstable modes v1; key=value; omega/Omega_ref; k*d_ref'
+      write(u,'(a)') 'input='//trim(foldername)//trim(runname)//'.in'
+      write(u,'(a,i0)') 'scan_option=',scan_option
+      write(u,'(a,i0)') 'selected_index=',target
+      write(u,'(a,2(es25.16e3,1x))') 'wavevector=',pair
+      write(u,'(a,4(es25.16e3,1x))') 'nyquist_domain=',domain
+      write(u,'(a,es25.16e3)') 'nyq_gamma_min=',domain(3)
+      write(u,'(a,es25.16e3)') 'gamma_upper=',search_upper
+      write(u,'(a,2(es25.16e3,1x))') 'fastest_nyquist_bracket=', &
+           reference%growth%lower,reference%growth%upper
+      write(u,'(a,i0)') 'expected_nyquist_root_count=',expected
+      write(u,'(a,i0)') 'nyquist_contour_status=',reference%initial%status
+      write(u,'(a)') 'nyquist_count_source=accepted_original_rectangle_above_gamma_min'
+      write(u,'(a,l1)') 'nyquist_growth_boundary_limited=', &
+           reference%growth%upper>=domain(4)-max(reference%growth%upper-reference%growth%lower,nyq_growth_tolerance)
+      write(u,'(a,l1)') 'scan_complete=',scan_complete
+      write(u,'(a,i0)') 'recovered_root_count=',nfound
+      write(u,'(a,a)') 'root_count_complete=',trim(completeness)
+      write(u,'(a,l1)') 'fastest_bracket_consistent=',fastest_ok
+      write(u,'(a,i0)') 'unqualified_wavevectors=',unqualified
+      write(u,'(a,i0)') 'wavevector_growth_ties=',ties
+      write(u,'(a,i0)') 'map_passes=',map_passes
+      write(u,'(a,i0)') 'map_grid_evaluations=',grid_calls
+      write(u,'(a,i0)') 'map_candidates_examined=',candidates
+      write(u,'(a,i0)') 'near_converged_retries=',retries
+      write(u,'(a,i0)') 'positive_gamma_near_misses=',near_misses
+      write(u,'(a,i0)') 'residual_rejects=',residual_rejects
+      write(u,'(a,i0)') 'domain_rejects=',domain_rejects
+      write(u,'(a,i0)') 'duplicate_candidates=',duplicate_candidates
+      write(u,'(a,i0)') 'near_gamma_min_boundary_candidates=',boundary_near
+      write(u,'(a,i0)') 'root_refinement_iterations=',targeted_refinement_iterations
+      write(u,'(a,i0)') 'root_refinement_disp_calls=',search_calls-grid_calls-candidates-retries
+      write(u,'(a,es25.16e3)') 'root_residual_threshold=',threshold
+      write(u,'(a)') 'magnetic_convention=deltaB_over_B0_relative_to_Ex'
+      write(u,'(a)') 'species_columns=charge mass transfer TTD LD CD_plus CD_minus'
+    endif
+    do c=1,nfound
+      z=roots(c)
+      heat_available=abs(real(z))>1.d-8*max(1.d0,abs(z))
+      residual=disp(z) ! refresh the wave tensor for calc_eigen on every rank
+      energy=ieee_value(0._nyq_dp,ieee_quiet_nan)
+      transfer=energy; mechanism=energy
+      call calc_eigen(z,electric,magnetic,velocity,density,transfer,mechanism,energy,.true.,heat_available)
+      if(.not.proc0) cycle
+      diagnostics_ok=all(ieee_is_finite([real(electric),aimag(electric),real(magnetic),aimag(magnetic), &
+           real(density),aimag(density),reshape(real(velocity),[3*nspec]),reshape(aimag(velocity),[3*nspec])]))
+      if(heat_available) diagnostics_ok=diagnostics_ok.and. &
+           all(ieee_is_finite([energy,transfer,reshape(mechanism,[4*nspec])]))
+      diagnostic_status='available'
+      if(.not.diagnostics_ok) then
+        diagnostic_status='failed'; diagnostic_failures=diagnostic_failures+1
+      endif
+      if(ios/=0) cycle
+      write(prefix,'(a,i0,a)') 'root_',c,'_'
+      write(u,'(a,i0)') trim(prefix)//'index=',c
+      write(u,'(a,es25.16e3)') trim(prefix)//'omega_real=',real(z)
+      write(u,'(a,es25.16e3)') trim(prefix)//'gamma=',aimag(z)
+      write(u,'(a,2(es25.16e3,1x))') trim(prefix)//'determinant_residual=',real(residual),aimag(residual)
+      write(u,'(a)') trim(prefix)//'root_status=converged'
+      write(u,'(a)') trim(prefix)//'diagnostic_status='//trim(diagnostic_status)
+      if(.not.diagnostics_ok) cycle
+      write(u,'(a)') trim(prefix)//'field_convention=Ex_real_1_Ex_imag_0'
+      do s=1,3
+        write(u,'(a,i0,a,2(es25.16e3,1x))') trim(prefix)//'electric_',s,'=',real(electric(s)),aimag(electric(s))
+        write(u,'(a,i0,a,2(es25.16e3,1x))') trim(prefix)//'magnetic_',s,'=',real(magnetic(s)),aimag(magnetic(s))
+      enddo
+      write(u,'(a,es25.16e3)') trim(prefix)//'wave_energy=',energy
+      write(u,'(a)') trim(prefix)//'ellipticity=unavailable'
+      if(heat_available) then
+        write(u,'(a)') trim(prefix)//'energy_transfer_status=available'
+      else
+        write(u,'(a)') trim(prefix)//'energy_transfer_status=unavailable_near_zero_real_frequency'
+      endif
+      do s=1,nspec
+        write(u,'(a,i0,a,7(es25.16e3,1x))') trim(prefix)//'species_',s,'=', &
+             qs(s),ms(s),transfer(s),mechanism(:,s)
+        write(u,'(a,i0,a,2(es25.16e3,1x))') trim(prefix)//'density_',s,'=',real(density(s)),aimag(density(s))
+        do j=1,3
+          write(u,'(a,i0,a,i0,a,2(es25.16e3,1x))') trim(prefix)//'velocity_',s,'_',j,'=', &
+               real(velocity(j,s)),aimag(velocity(j,s))
+        enddo
+      enddo
+    enddo
+    count_targeted_disp=.false.; elapsed=MPI_Wtime()-started
+    if(proc0) then
+      if(ios==0) then
+        write(u,'(a,i0)') 'diagnostic_failures=',diagnostic_failures
+        write(u,'(a,i0)') 'additional_disp_calls=',targeted_disp_calls
+        write(u,'(a,es25.16e3)') 'additional_wall_seconds=',elapsed
+        if(diagnostic_failures>0.and.overall=='success') overall='diagnostic_partial_failure'
+        write(u,'(a)') 'overall_search_status='//trim(overall)
+        close(u,iostat=ios)
+      endif
+      if(ios/=0.or.overall/='success') operation_status=1
+    endif
+    call mpi_bcast(operation_status,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
+  end subroutine run_all_unstable_modes
 
   subroutine normalize(z,value,status)
     ! Log-polar division by (z*vA)**6 avoids forming a tiny/huge sixth power.

@@ -35,6 +35,7 @@ config.h
 autom4te.cache
 *.in
 !validation/fastest_mode_*.in
+!validation/all_unstable_*.in
 
 # ==================================================
 # Scientific data products and intermediate arrays

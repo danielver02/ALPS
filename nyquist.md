@@ -311,6 +311,68 @@ in `NYQUIST_A3_LOG_RESULTS.md`. Test entry points are
 
 ### Nyquist wavevector paths (`scan_option=4`)
 
+#### All unstable roots at the selected wavevector
+
+Set `nyq_find_all_unstable_roots=T` in `&nyquist` to recover all distinct
+unstable roots above `nyq_gamma_min` at the wavevector selected by the existing
+maximum-growth scan. It defaults to `F`, requires `nyq_find_max_growth=T`, and
+does not search other scanned wavevectors. When both root flags are `F`, the
+existing Nyquist execution and output remain unchanged. When both root flags
+are `T`, ALPS writes both the unchanged fastest-mode file and the new all-roots
+file; this performs two targeted maps at the same selected wavevector.
+`nyq_find_fastest_root=T` alone retains its existing one-root output and cost.
+
+The accepted initial Nyquist rectangle already spans the original real-frequency
+bounds and `[nyq_gamma_min,nyq_gamma_max]`. Its winding is therefore the
+independent expected root count above the lower growth boundary, including
+multiplicity. The completed maximum-growth search confirms that the original
+upper boundary lies above all roots in that bounded domain. No extra Nyquist
+contour or wavevector scan is evaluated.
+
+The existing collective `map_search` first covers the original real-frequency
+interval and a growth interval from `nyq_gamma_min` to the smaller of the
+original upper boundary and the Nyquist maximum bracket upper bound padded by
+eight bracket widths or 5% of that upper bound. This edge remains above the
+certified maximum and gives the map numerical separation. The first map has
+128 by 96 points. If the number of distinct converged roots is short, two
+bounded 256 by 128 maps cover a narrow strip next to `nyq_gamma_min` and the
+remaining upper region. The low strip reaches 0.5% of the original height or
+5% of the maximum-growth distance above the lower boundary, whichever is wider.
+An unconverged positive candidate with finite determinant residual below `1e-6`
+may receive one additional call to the existing refiner, with at most eight such
+retries. The configured per-call iteration limit is unchanged. Candidates need
+finite frequency/residual, determinant residual below the stricter of the
+configured `D_threshold` and `1e-14`, real frequency inside the original bounds,
+and growth strictly above `nyq_gamma_min`. Distinct roots are separated by the
+larger of 64 machine epsilons and `1e-10` times the frequency scale. Roots are
+sorted by decreasing growth. The leading root is checked against the original
+Nyquist maximum-growth bracket.
+
+`solution/<runname>.nyquist.unstable_modes` is a key/value scientific record.
+It reports `expected_nyquist_root_count`, `recovered_root_count`,
+`root_count_complete` (`agreement`, `incomplete`, or
+`nyquist_map_inconsistency`), and `overall_search_status` independently of
+each `root_N_*` block. All validated roots remain in the file when counts
+disagree. Each root block includes the complex frequency and residual, electric
+and magnetic eigenfunctions, density/velocity fluctuations, wave energy, and
+species transfer components from existing `calc_eigen`. The near-zero real
+frequency energy limitation described below applies to each root separately.
+No unconverged local minimum is written as a root.
+
+The four-rank fixtures in `validation/all_unstable_*.in` and
+`validation/run_all_unstable.sh` cover one root, equal-growth and distinct-growth
+two-root cases, two roots requiring the finer real-frequency map, duplicate
+candidate convergence, a weak root
+near the lower boundary, exclusion below the
+boundary, a stable scan, and a deliberately incomplete refinement. The runner
+also compares the fastest root and original Nyquist data with the fastest-only
+mode and prints added determinant calls and runtime. On the checked four-rank
+mirror fixture, all-roots used 12,403 added dispersion calls and about 0.61 s,
+versus 8,203 calls and about 0.40 s for fastest-only; these are case-specific
+measurements. Counts can remain
+incomplete for narrow basins or roots with unresolved multiplicity; the bounded
+maps do not turn an unaccepted contour or nonconverged candidate into a root.
+
 Set `nyq_find_fastest_root=T` in `&nyquist` to characterize one fastest-growing
 qualified wavevector after an option 4 or 5 scan. The default is `F`, which does
 not run a map or change existing Nyquist output. The option requires
