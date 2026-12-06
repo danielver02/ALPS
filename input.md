@@ -177,6 +177,7 @@ counting requires momentum-grid, support and integration-continuity validation.
 | `nyq_save_samples` | Default `F`; opt into ordered sample storage and ASCII output. |
 | `nyq_normalize_rectangle` | Default `F`; diagnostic normalized rectangle for comparison with horizontal phases. Applies only to rectangles. |
 | `nyq_find_max_growth` | Default `F`; enable bounded maximum-growth estimation with cached closed strips. Rectangles only. |
+| `nyq_find_fastest_root` | Default `F`; for scan options 4/5, select the largest qualified Nyquist growth estimate after the completed scan, search one complex root, and write `solution/<runname>.nyquist.fastest_mode`. Requires `nyq_find_max_growth=T`. |
 | `nyq_growth_tolerance` | Default `1.d-4`; finite positive absolute bracket-width tolerance for `'linear'`, dimensionless relative bracket-width tolerance for `'log'`. Both use strict inequality. |
 | `nyq_growth_max_iterations` | Default 32; positive integer limit on bisection steps. |
 | `nyq_growth_spacing` | Default `'linear'`; `'log'` enables geometric trials and nearest-original-boundary strips. Used/validated only when maximum-growth estimation is enabled. |

@@ -29,6 +29,9 @@ module alps_fns
 
   public :: om_scan, om_double_scan
   public :: funct_g, funct_g_legacy
+  logical, public :: count_targeted_disp=.false.
+  integer, public :: targeted_disp_calls=0,targeted_refinement_iterations=0
+  integer :: last_refinement_iterations=0
 
 contains
 
@@ -317,6 +320,7 @@ end subroutine derivative_f0
     !! Check whether a resonance is found at negative n.
 
 
+    if(count_targeted_disp) targeted_disp_calls=targeted_disp_calls+1
     chi=cmplx(0.d0,0.d0,kind(1.d0))
     if (proc0) chi0=cmplx(0.d0,0.d0,kind(1.d0))
     if (proc0) chi0_low=cmplx(0.d0,0.d0,kind(1.d0))
@@ -2009,6 +2013,7 @@ subroutine secant(om,in)
        write(*, '(a,2es14.4e3,a,2es14.4e3)') ' D(', real(om), aimag(om), ')= ', minD
     endif
  endif
+ if(count_targeted_disp) last_refinement_iterations=iter
  
 end subroutine secant
 
@@ -2193,6 +2198,7 @@ if (iter .GE. numiter) then
       write(*, '(a,2es14.4e3,a,2es14.4e3)') ' D(', real(om), aimag(om), ')= ', minD
    endif
   endif
+  if(count_targeted_disp) last_refinement_iterations=iter
 
 end subroutine secant_osc
 
@@ -3710,7 +3716,7 @@ end subroutine om_double_scan
 
 
 
-subroutine map_search
+subroutine map_search(suppress_files)
   !! This subroutine calculates the map of the determinant of the dispersion tensor in complex frequency space.
   use ALPS_var, only : ierror
   use ALPS_var, only : omi, omf, gami, gamf, loggridw, loggridg, determine_minima
@@ -3719,6 +3725,8 @@ subroutine map_search
   use ALPS_io,  only : get_unused_unit
   use mpi
   implicit none
+  logical, intent(in), optional :: suppress_files
+  logical :: save_files
 
   double precision :: dr
   !! Infinitesimal spacing in real part of frequency.
@@ -3771,7 +3779,9 @@ subroutine map_search
 
 
 
-  if (writeOut .and. proc0.and. .true.) then
+  save_files=.true.
+  if (present(suppress_files)) save_files=.not.suppress_files
+  if (writeOut .and. proc0.and.save_files) then
      write(*,'(a)')'-=-=-=-=-=-=-=-=-=-'
      write(*,'(a)')      'Global Plasma Parameters:'
      write(*,'(a,es14.3e3)')' k_perp d_ref   = ',kperp
@@ -3804,7 +3814,7 @@ subroutine map_search
   if (nr.GT.1) dr=(omf-omi)/(1.d0*(nr-1))
   if (ni.GT.1) di=(gamf-gami)/(1.d0*(ni-1))
 
-  if (proc0) then
+  if (proc0.and.save_files) then
      write(mapName,'(3a)') 'solution/',trim(runname),'.map'
      call get_unused_unit(unit_map)
      open(unit=unit_map,file=trim(mapName),status='replace')
@@ -3859,15 +3869,16 @@ subroutine map_search
               cal(ir,ii)=899999.d0;val(ir,ii)=899999.d0
            endif
 
-           open(unit=unit_map,file=trim(mapName),status='old',position='append')
-           write(unit_map,'(5es16.6e3)') &
-                om(ir,ii),val(ir,ii),cal(ir,ii)
-           close(unit_map)
+           if(save_files) then
+              open(unit=unit_map,file=trim(mapName),status='old',position='append')
+              write(unit_map,'(5es16.6e3)') om(ir,ii),val(ir,ii),cal(ir,ii)
+              close(unit_map)
+           endif
 
         endif
      enddo
 
-     if (proc0) then
+     if (proc0.and.save_files) then
         open(unit=unit_map,file=trim(mapName),status='old',position='append')
         write(unit_map,*)
         close(unit_map)
@@ -3896,7 +3907,7 @@ subroutine map_search
     call mpi_bcast(nroots, 1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(wroots(:), size(wroots(:)), MPI_DOUBLE_COMPLEX, 0, MPI_COMM_WORLD, ierror)
 
-    call refine_guess
+    call refine_guess(suppress_files)
 
     call mpi_bcast(nroots, 1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(wroots(:), size(wroots(:)), MPI_DOUBLE_COMPLEX, 0, MPI_COMM_WORLD, ierror)
@@ -3908,7 +3919,7 @@ end subroutine map_search
 
 
 
-subroutine refine_guess
+subroutine refine_guess(suppress_files)
   !! This subroutine refines the guess at the starting point of the search for solutions to the dispersion relation when scanning. It is also used by [[map_search]] to identify the roots on the map.
   use alps_var, only : wroots, nroots, writeOut, proc0
   use alps_var, only : ierror,runname
@@ -3916,6 +3927,8 @@ subroutine refine_guess
   use alps_io,  only : get_unused_unit
   use mpi
   implicit none
+  logical, intent(in), optional :: suppress_files
+  logical :: save_files
 
   double complex :: omega
   !! Complex wave frequency \(\omega\).
@@ -3935,7 +3948,9 @@ subroutine refine_guess
   integer :: iflag
   !! Number of steps taken for root finding in rtsec.
 
-  if (proc0) then
+  save_files=.true.
+  if(present(suppress_files)) save_files=.not.suppress_files
+  if (proc0.and.save_files) then
      if (writeOut) write(*,'(a)')' Refining Roots:'
      write(mapName,'(3a)') 'solution/',trim(runname),'.roots'
      call get_unused_unit(unit_refine)
@@ -3950,27 +3965,32 @@ subroutine refine_guess
      omega=wroots(iw)
 
      !KGK: Testing Alternative Root Finding Schemes
+     if(count_targeted_disp) last_refinement_iterations=0
      select case (secant_method)
      case (0)
         call secant(omega,iw)
      case (1)
+        iflag=0
         omega=rtsec(disp,omega,iw,iflag)
+        if(count_targeted_disp) last_refinement_iterations=iflag
      case (2)
         call secant_osc(omega,iw)
      end select
+     if(count_targeted_disp) targeted_refinement_iterations= &
+          targeted_refinement_iterations+last_refinement_iterations
 
      wroots(iw)=omega
 
 
      tmpDisp=disp(wroots(iw))
-     if (proc0.and.(abs(tmpDisp).NE.0.d0)) then
+     if (proc0.and.(abs(tmpDisp).NE.0.d0).and.save_files) then
         write(unit_refine,'(i4,5es14.4e3)') iw,wroots(iw),log10(abs(tmpDisp)),tmpDisp
         write(*,'(i4,5es14.4e3)') iw,wroots(iw),log10(abs(tmpDisp)),tmpDisp
  !       if (writeOut) write(*,'(a,2es14.4e3,a,2es14.4e3)')'D(',wroots(iw),')= ',tmpDisp
      endif
 
   enddo
-  if (proc0) close(unit_refine)
+  if (proc0.and.save_files) close(unit_refine)
 end subroutine refine_guess
 
 
@@ -4009,12 +4029,14 @@ subroutine find_minima(val,numroots,iroots,nroots)
               if (val(ir,ii) .lt. val(ir+1,ii)) then
                  if (ii==1) then
                     if (val(ir,ii) .lt. val(ir,ii+1)) then
+                       if(nroots>=numroots) cycle
                        nroots=nroots+1
                        iroots(1,nroots)=ir
                        iroots(2,nroots)=ii
                     endif
                  elseif (ii==ni) then
                     if (val(ir,ii) .lt. val(ir,ii-1)) then
+                       if(nroots>=numroots) cycle
                        nroots=nroots+1
                        iroots(1,nroots)=ir
                        iroots(2,nroots)=ii
@@ -4022,6 +4044,7 @@ subroutine find_minima(val,numroots,iroots,nroots)
                  else
                     if (val(ir,ii) .lt. val(ir,ii-1) .and.  &
                          val(ir,ii) .lt. val(ir,ii+1))then
+                       if(nroots>=numroots) cycle
                        nroots=nroots+1
                        iroots(1,nroots)=ir
                        iroots(2,nroots)=ii
@@ -4032,12 +4055,14 @@ subroutine find_minima(val,numroots,iroots,nroots)
               if (val(ir,ii) .lt. val(ir-1,ii)) then
                  if (ii==1) then
                     if (val(ir,ii) .lt. val(ir,ii+1)) then
+                       if(nroots>=numroots) cycle
                        nroots=nroots+1
                        iroots(1,nroots)=ir
                        iroots(2,nroots)=ii
                     endif
                  elseif (ii==ni) then
                     if (val(ir,ii) .lt. val(ir,ii-1)) then
+                       if(nroots>=numroots) cycle
                        nroots=nroots+1
                        iroots(1,nroots)=ir
                        iroots(2,nroots)=ii
@@ -4045,6 +4070,7 @@ subroutine find_minima(val,numroots,iroots,nroots)
                  else
                     if (val(ir,ii) .lt. val(ir,ii-1) .and.  &
                          val(ir,ii) .lt. val(ir,ii+1))then
+                       if(nroots>=numroots) cycle
                        nroots=nroots+1
                        iroots(1,nroots)=ir
                        iroots(2,nroots)=ii
@@ -4056,12 +4082,14 @@ subroutine find_minima(val,numroots,iroots,nroots)
                    val(ir,ii) .lt. val(ir+1,ii))then
                  if (ii==1) then
                     if (val(ir,ii) .lt. val(ir,ii+1)) then
+                       if(nroots>=numroots) cycle
                        nroots=nroots+1
                        iroots(1,nroots)=ir
                        iroots(2,nroots)=ii
                     endif
                  elseif (ii==ni) then
                     if (val(ir,ii) .lt. val(ir,ii-1)) then
+                       if(nroots>=numroots) cycle
                        nroots=nroots+1
                        iroots(1,nroots)=ir
                        iroots(2,nroots)=ii
@@ -4069,6 +4097,7 @@ subroutine find_minima(val,numroots,iroots,nroots)
                  else
                     if (val(ir,ii) .lt. val(ir,ii-1) .and.  &
                          val(ir,ii) .lt. val(ir,ii+1))then
+                       if(nroots>=numroots) cycle
                        nroots=nroots+1
                        iroots(1,nroots)=ir
                        iroots(2,nroots)=ii

@@ -1,3 +1,7 @@
+# Optional isolated numerical regressions; the historical no-argument suite is unchanged.
+if [ "${1:-}" = "--relativistic-baselines" ]; then
+    exec bash "$(dirname "$0")/run_numerical_baselines.sh" "${2:---check}"
+fi
 
 echo '-=-=-=-=-=-=-='
 echo 'Interpolate Test'

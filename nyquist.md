@@ -311,6 +311,86 @@ in `NYQUIST_A3_LOG_RESULTS.md`. Test entry points are
 
 ### Nyquist wavevector paths (`scan_option=4`)
 
+Set `nyq_find_fastest_root=T` in `&nyquist` to characterize one fastest-growing
+qualified wavevector after an option 4 or 5 scan. The default is `F`, which does
+not run a map or change existing Nyquist output. The option requires
+`nyq_find_max_growth=T` and warm analytic species. For example:
+
+```fortran
+&nyquist
+ nyq_geometry='rectangle'
+ nyq_omega_min=-0.05, nyq_omega_max=0.05
+ nyq_gamma_min=0.005, nyq_gamma_max=0.08
+ nyq_find_max_growth=T, nyq_find_fastest_root=T
+/
+```
+
+The separate `solution/<runname>.nyquist.fastest_mode` file contains `key=value`
+records, with one `species=` row per species. Frequencies use `Omega_ref`, and
+wavevectors use `d_ref`. The imaginary frequency is positive for growth.
+`growth_reference` lists the Nyquist midpoint, lower bound, and upper bound;
+the root does not change these values. `certification=certified_on_scan` requires
+all scanned points to resolve, a non-boundary-limited growth bracket, and no
+growth tie. `qualified_only` and `ambiguous_tie` report weaker conclusions.
+`status` records success, no unstable mode, no valid maximum, map failure,
+root refinement failure, Nyquist mismatch, or diagnostic failure. No eigenfunction or species diagnostics
+are written unless a root passes determinant, frequency-domain, and Nyquist
+bracket checks.
+
+The map spans the original real-frequency interval and a growth window padded
+by the larger of eight Nyquist bracket widths or 10% of the midpoint. It stays
+inside the original growth domain. The existing minimum finder and root refiner
+run on a 128 by 64 map, then at most a 256 by 96 map if needed. The selected
+root must satisfy the stricter of the configured `D_threshold` and `1e-14`
+for stable mode diagnostics; growth must lie within the
+Nyquist bracket with at most the smaller of 5% of its width and `1e-8` in
+normalized frequency as numerical slack. A near tie uses the larger of
+the bracket width and growth-search tolerance (relative tolerance times upper
+growth for logarithmic searches). Equal estimates choose the earliest scan
+index; distinct candidates within that tolerance are reported as ambiguous.
+
+The electric eigenvector follows the existing `calc_eigen` convention
+`Ex=(1,0)`; magnetic components follow its Faraday-law normalization relative
+to `Ex`. `wave_energy` and species `transfer` and `TTD`/`LD`/`CD` components
+are the existing `calc_eigen` diagnostics and retain its sign and normalization.
+The transfer values should not be interpreted as irreversible heating without
+the assumptions of that diagnostic. All ranks enter the existing collective
+map/refinement and diagnostic calls; resonance ownership is unchanged.
+For `|omega_real| <= 1e-8 max(1,|omega|)`, the finite difference used by the
+existing wave-energy calculation is too small to support reliable values.
+`energy_transfer_status=unavailable_near_zero_real_frequency` and NaN energy/
+transfer fields make this limitation explicit; the electric and magnetic fields
+remain available. Propagating roots use the unmodified diagnostic calculation.
+
+`density_N` and `velocity_N_J` contain the existing complex species eigenfunction
+components. `ellipticity=unavailable` reflects the absence of an ellipticity
+calculation in the current `calc_eigen` routine; the complex field components
+are retained for downstream polarization analysis.
+
+The implementation reuses `run_nyquist` and `nyq_growth_search` for each scan
+point, `map_search`/`find_minima`/`refine_guess` for candidate roots, `disp` for
+residual checks, and `calc_eigen` for fields, wave energy, and species transfer.
+`map_grid_evaluations`, `root_refinement_disp_calls`, `root_refinement_iterations`, `additional_disp_calls`,
+and `map_wall_seconds` describe the added cost. The map and refinement routines
+can suppress their ordinary `.map` and `.roots` files for this operation. No
+Nyquist contour, strip, determinant, or resonance formula was changed.
+
+Validation fixtures and the four-rank runner are in `validation/fastest_mode_*.in`
+and `validation/run_fastest_mode.sh`. The tested mirror root at `(0.3,0.05)`
+has `Wn=1` and growth near `0.0381697286`; a uniform parallel drift recovers
+real frequency near `0.005`. The three-point fixture has its maximum at the
+middle wavevector. The runner also checks the stable, disabled, boundary-limited,
+and forced refinement-failure paths. Numerical limitations remain: the map is
+bounded to two resolutions, may miss a narrow basin, and certifies the fastest
+mode only within the requested Nyquist frequency domain and resolved wavevector
+scan. Multiple close roots can remain ambiguous at the Nyquist bracket precision.
+The A2 two-root fixture has winding 2, recovers both upper-region roots, and
+reports their indistinguishable growth as `ambiguous_tie`.
+The propagating fixture additionally compares frequency, electric eigenvector,
+wave energy, and per-species transfer against the ordinary ALPS map/eigen/heating
+workflow at the same equilibrium. Near-zero-frequency energy and transfer are
+left unavailable because the existing finite difference is ill conditioned there.
+
 Use the same species input and `&nyquist` controls as option 3, together with
 `n_scan>=1` and the existing indexed `&scan_input_N` groups. Rectangle geometry
 is required because the scientific output reports accepted full-box windings.
