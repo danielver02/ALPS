@@ -3632,13 +3632,9 @@ itt=0
         kperp=k_0*sin(theta_1)
         kpar=k_0*cos(theta_1)
      case (2) ! |k_0| to |k_1| @ constant theta
-        if (scan(2)%log_scan) then
-           kperp=10.d0**(log10(kperp_last)+scan(2)%diff*itt)
-           kpar=10.d0**(log10(kpar_last)+scan(2)%diff2*itt)
-        else
-           kperp=kperp_last+scan(2)%diff*itt
-           kpar= kpar_last +scan(2)%diff2*itt
-        endif
+        ! Restore both starting components before the next outer iteration.
+        kperp=kperp_last
+        kpar=kpar_last
      case (3) ! kperp scan
         if (scan(2)%log_scan) then
            kperp=10.d0**(log10(kperp_last)+scan(2)%diff*itt)

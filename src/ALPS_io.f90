@@ -871,8 +871,8 @@ contains
      else
         scan(is)%diff =(swf-k_0)/(1.d0*ns*nres)
      endif
-     kpar_last=k_0*cos(theta_0)
-     kperp_last=k_0*sin(theta_0)
+     kpar_last=swf*cos(theta_0)
+     kperp_last=swf*sin(theta_0)
   case(3)
      !Scan of kperp; kpar constant:
      write(*,'(a,i0,a,es14.4e3,a,es14.4e3)')&
