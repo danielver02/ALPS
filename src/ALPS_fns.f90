@@ -4048,10 +4048,10 @@ subroutine find_minima(val,numroots,iroots,nroots)
 
 
 subroutine determine_nmax()
-!! This subroutine determines the maximum required order of the Bessel functions in Eq. (2.9) of the code paper.
+  !! This subroutine determines the maximum required order of the Bessel functions
+  !! in Eq. (2.9) of the code paper.
 use ALPS_var, only : pp, kperp, qs, Bessel_zero, nmax, ierror
 use ALPS_var, only : proc0, nperp, nspec, writeOut, nproc, usebM
-use ALPS_fns_rel, only : BESSJ
 use mpi
 implicit none
 
@@ -4106,7 +4106,7 @@ do is = 1, nspec
        do iperp=0,nperp
 
           z = kperp * pp(is, iperp, ipar, 1) / qs(is)
-          bessel = abs(BESSJ(nn,z))
+          bessel = abs(BESSEL_JN(nn,z))
           besselmax=max(besselmax,bessel)
 
        enddo
@@ -4294,7 +4294,6 @@ subroutine determine_bessel_array()
 !! This subroutine determines the array of Bessel functions that is used in the T-tensor of Eq. (2.10) of the code paper.
   use ALPS_var, only : pp, kperp, qs, sproc,bessel_array, nperp, nlim
   use ALPS_io, only : get_unused_unit
-  use ALPS_fns_rel, only : BESSJ
   implicit none
 
   integer :: nn
@@ -4323,9 +4322,9 @@ subroutine determine_bessel_array()
         z = kperp * pp(sproc, iperp, ipar, 1) / qs(sproc)
 
         if (nn.EQ.-1) then
-          bessel_array(nn,iperp)=-BESSJ(1,z)
+          bessel_array(nn,iperp)=-BESSEL_J1(z)
         else
-          bessel_array(nn,iperp) = BESSJ(nn,z)
+          bessel_array(nn,iperp) = BESSEL_JN(nn,z)
         endif
 
      enddo
