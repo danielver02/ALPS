@@ -26,14 +26,8 @@ nroots=2
 use_map=.false.
 !Write or suppress output to screen:
 writeOut=.true.
-!Momentum space resolution of f0
-nperp=60
-npar=121
 !Reference Alfven velocity / c
 vA=1.d0
-!Name of input array-
-!Located in 'distribution' folder
-arrayName='test_relativistic_hires'
 !Maximum amplitude of Bessel function to determine nmax
 Bessel_zero = 1.d-45
 !Select Kind of Secant Search
@@ -48,12 +42,6 @@ D_prec = 1.d-5
 D_gap=1.d-5
 !Tolerance for secant method=1, rtsec
 D_tol=1.D-7
-!# points in principal value integral (see documentation)
-positions_principal=5
-!# steps to integrate around resonance
-n_resonance_interval=100
-!Threshold for analytical principal-value integration
-Tlim=0.01d0
 !Max # of fitting iterations
 maxsteps_fit=500
 !Levenberg-Marquardt parameters:
@@ -68,6 +56,21 @@ determine_minima=T
 scan_option=1
 !# wavevector scans
 n_scan=1
+/
+
+&array_params
+!Momentum space resolution of f0
+nperp=60
+npar=121
+!Name of input array-
+!Located in 'distribution' folder
+arrayName='test_relativistic_hires'
+!# points in principal value integral (see documentation)
+positions_principal=5
+!# steps to integrate around resonance
+n_resonance_interval=100
+!Threshold for analytical principal-value integration
+Tlim=0.01d0
 /
 
 !Initial guess of complex frequency for first solution
