@@ -18,13 +18,21 @@
 
 module alps_analyt
 	!! This module contains functions and subroutines for the hybrid analytical continuation.
-	implicit none
+        use alps_var, only: POLY_CHEBYSHEV,POLY_LEGENDRE,POLY_HERMITE,POLY_INACTIVE,polynomial_supported, &
+             POLY_HERMITE_MAXWELLIAN
+        implicit none
+        private :: POLY_CHEBYSHEV,POLY_LEGENDRE,POLY_HERMITE,POLY_INACTIVE,polynomial_supported, &
+             POLY_HERMITE_MAXWELLIAN,series_value,series_derivative
 
         public  :: eval_fit, determine_param_fit
         private :: fit_function, output_fit, determine_JT, LM_nonlinear_fit
         private :: factorial
 
   integer, parameter, private :: cheb_dp=kind(1.d0)
+  ! Extended intermediates only. Models, LAPACK and MPI retain binary64.
+  integer, parameter, private :: wide=selected_real_kind(18,4000)
+  private :: weighted_series,weighted_product,maxwellian_series,maxwellian_evaluate
+  public :: maxwellian_design
   ! Status values belong to the independent numerical kernel only.
   integer, parameter, public :: CHEB_SUCCESS=0, CHEB_REDUCED=1
   integer, parameter, public :: CHEB_NO_SAMPLES=2, CHEB_INVALID_COORDINATES=3
@@ -45,7 +53,8 @@ module alps_analyt
   integer, parameter, public :: CHEB_DIAG_RANGE=2, CHEB_DIAG_FAILED=3
 
   type, public :: cheb_model
-     !! First-kind series, with full-weight c(0); no species/global state.
+     !! Self-contained evaluation model. Target and polynomial family are independent.
+     integer :: basis=POLY_CHEBYSHEV
      logical :: coefficients_imported=.false.
      integer :: representation=CHEB_DIRECT
      real(cheb_dp), allocatable :: coefficients(:)       ! 0:effective_degree
@@ -81,6 +90,9 @@ module alps_analyt
   logical, private :: nr_shared_enabled=.false.
   public :: cheb_from_coefficients, release_nr_cheb, set_nr_cheb_evaluation, eval_nr_cheb
   public :: nr_cheb_evaluation_active,nr_cheb_species_eligible,initialize_nr_cheb_production
+  private :: legendre_a,legendre_b
+  public :: hermite_design,hermite_differentiate,hermite_clenshaw
+  public :: legendre_design,legendre_differentiate,legendre_clenshaw
   private :: cheb_differentiate
 
   ! Row availability is distinct from the kernel fit status. No unavailable
@@ -142,7 +154,7 @@ contains
 subroutine initialize_rel_cheb(status)
   !! Rank-0 hook after derivative_f0, common to fresh and cached VDFs.
   !! Supported relativistic method-2 input and validation use this same hook.
-  use alps_var, only : proc0,relativistic,ACmethod,usebM,poly_order,gamma_rel,pparbar_rel,f0_rel
+  use alps_var, only : proc0,relativistic,ACmethod,usebM,poly_order,poly_basis_id,gamma_rel,pparbar_rel,f0_rel
   implicit none
   integer, intent(out) :: status
   integer, allocatable :: species(:)
@@ -160,7 +172,8 @@ subroutine initialize_rel_cheb(status)
      if(.not.any(relativistic.and.ACmethod==2.and..not.usebM)) exit setup
      status=CHEB_INVALID_VALUES
      if(.not.allocated(poly_order)) exit setup
-     if(size(poly_order)/=ns) exit setup
+     if(.not.allocated(poly_basis_id)) exit setup
+     if(size(poly_order)/=ns.or.size(poly_basis_id)/=ns) exit setup
      if(.not.allocated(gamma_rel).or..not.allocated(pparbar_rel).or..not.allocated(f0_rel)) exit setup
      allocate(species(count(relativistic)),selected(count(relativistic)),stat=istat)
      if(istat/=0) then
@@ -171,7 +184,8 @@ subroutine initialize_rel_cheb(status)
         if(.not.relativistic(is)) cycle
         s=s+1; species(s)=is; selected(s)=ACmethod(is)==2.and..not.usebM(is)
      enddo
-     call build_rel_cheb_rows(gamma_rel,pparbar_rel,f0_rel,species,poly_order(species),status,selected)
+     call build_rel_cheb_rows(gamma_rel,pparbar_rel,f0_rel,species,poly_order(species),status,selected, &
+          bases=poly_basis_id(species))
   end block setup
   rel_cheb_setup_status=status
 end subroutine initialize_rel_cheb
@@ -220,7 +234,7 @@ end subroutine eval_rel_cheb
 subroutine rel_cheb_export(metadata,mapping,coefficients,status)
   !! One contiguous column per row, Gamma-major then packed-species order.
   !! Minimal evaluator metadata: species/state/status/requested/effective/rank/
-  !! sample_count/representation. Mapping: center/scale/Gamma. Two padded
+  !! sample_count/representation/basis. Mapping: center/scale/Gamma. Two padded
   !! coefficient blocks hold c(0:Nmax) and d(0:Nmax). No fit diagnostics/workspaces.
   use, intrinsic :: iso_fortran_env, only : int64
   implicit none
@@ -240,10 +254,10 @@ subroutine rel_cheb_export(metadata,mapping,coefficients,status)
   enddo
   nc=2_int64*(int(nmax,int64)+1)
   status=CHEB_ALLOCATION_FAILURE
-  if(nr>huge(0)/8.or.nc>huge(0)) return
+  if(nr>huge(0)/9.or.nc>huge(0)) return
   if(nr*nc>huge(0)) return ! MPI count uses the project's default INTEGER ABI.
   rows=int(nr)
-  allocate(metadata(8,rows),mapping(3,rows),coefficients(int(nc),rows),stat=istat)
+  allocate(metadata(9,rows),mapping(3,rows),coefficients(int(nc),rows),stat=istat)
   if(istat/=0) return
   coefficients=0.d0; row=0
   do g=0,ubound(rel_cheb,2)
@@ -252,7 +266,7 @@ subroutine rel_cheb_export(metadata,mapping,coefficients,status)
         metadata(:,row)=[rel_cheb_info(s,g)%species,rel_cheb_info(s,g)%state, &
              rel_cheb_info(s,g)%kernel_status,rel_cheb(s,g)%requested_degree, &
              rel_cheb(s,g)%effective_degree,rel_cheb(s,g)%rank,rel_cheb(s,g)%sample_count, &
-             rel_cheb(s,g)%representation]
+             rel_cheb(s,g)%representation,rel_cheb(s,g)%basis]
         mapping(:,row)=[rel_cheb(s,g)%center,rel_cheb(s,g)%scale,rel_cheb_info(s,g)%gamma]
         if(.not.allocated(rel_cheb(s,g)%coefficients)) cycle
         n=size(rel_cheb(s,g)%coefficients)
@@ -268,6 +282,7 @@ end subroutine rel_cheb_export
 subroutine rel_cheb_import(nspecies,last_gamma,metadata,mapping,coefficients,status)
   !! Rebuild local allocatables without fitting. Omitted fit diagnostics are
   !! explicitly UNAVAILABLE/NaN; omitted sample-selection counts are -1.
+  use alps_var, only: poly_basis_id
   use, intrinsic :: ieee_arithmetic, only : ieee_value,ieee_quiet_nan
   use, intrinsic :: iso_fortran_env, only : int64
   implicit none
@@ -279,7 +294,7 @@ subroutine rel_cheb_import(nspecies,last_gamma,metadata,mapping,coefficients,sta
   call release_rel_cheb_rows
   status=CHEB_INVALID_VALUES
   if(nspecies<1.or.last_gamma<0) return
-  if(size(metadata,1)/=8.or.size(mapping,1)/=3) return
+  if(size(metadata,1)/=9.or.size(mapping,1)/=3) return
   if(int(nspecies,int64)*(int(last_gamma,int64)+1)/=size(metadata,2)) return
   if(size(mapping,2)/=size(metadata,2).or.size(coefficients,2)/=size(metadata,2)) return
   if(mod(size(coefficients,1),2)/=0.or.size(coefficients,1)<2) return
@@ -311,6 +326,17 @@ subroutine rel_cheb_import(nspecies,last_gamma,metadata,mapping,coefficients,sta
            if(metadata(1,row)<=metadata(1,s-1)) goto 900
         endif
         if(metadata(8,row)/=CHEB_LOG10) goto 900
+        rel_cheb(s,g)%basis=metadata(9,row)
+        if(metadata(9,row)/=metadata(9,s)) goto 900
+        if(metadata(2,row)==REL_CHEB_NOT_SELECTED) then
+           if(metadata(9,row)/=POLY_INACTIVE) goto 900
+        else
+           if(metadata(9,row)==POLY_HERMITE_MAXWELLIAN.or..not.polynomial_supported(metadata(9,row))) goto 900
+           if(allocated(poly_basis_id)) then
+              if(metadata(1,row)>size(poly_basis_id)) goto 900
+              if(metadata(9,row)/=poly_basis_id(metadata(1,row))) goto 900
+           endif
+        endif
         select case(metadata(2,row))
         case(REL_CHEB_FITTED,REL_CHEB_REDUCED)
            if(metadata(2,row)==REL_CHEB_FITTED.and.metadata(3,row)/=CHEB_SUCCESS) goto 900
@@ -343,11 +369,12 @@ subroutine rel_cheb_import(nspecies,last_gamma,metadata,mapping,coefficients,sta
 end subroutine rel_cheb_import
 
 
-subroutine build_rel_cheb_rows(gamma,parallel,distribution,species,degrees,status,selected,diagnostic_unit)
+subroutine build_rel_cheb_rows(gamma,parallel,distribution,species,degrees,status,selected,diagnostic_unit,bases)
   !! Explicit initialization entry: invoke on rank 0 after derivative_f0 has
   !! loaded/constructed and normalized the transformed tables. The conditional
   !! initialization hook is shared by supported production and validation input.
   !! species maps packed slots to original species; degrees=poly_order(species).
+  !! bases, if supplied, is in packed species order.
   !! selected optionally restricts applicable slots, without changing packing.
   !! Rebuilding first releases this collection only. Inputs are never modified.
   !! SUCCESS means construction completed without unexpected row failures;
@@ -361,9 +388,9 @@ subroutine build_rel_cheb_rows(gamma,parallel,distribution,species,degrees,statu
   integer, intent(in) :: species(:),degrees(:)
   integer, intent(out) :: status
   logical, intent(in), optional :: selected(:)
-  integer, intent(in), optional :: diagnostic_unit
+  integer, intent(in), optional :: diagnostic_unit,bases(:)
   real(cheb_dp), allocatable :: nodes(:),values(:)
-  integer :: ns,ng,np,s,g,j,n,code,istat,unit
+  integer :: ns,ng,np,s,g,j,n,code,istat,unit,family
 
   call release_rel_cheb_rows
   rel_cheb_build_calls=1
@@ -374,6 +401,9 @@ subroutine build_rel_cheb_rows(gamma,parallel,distribution,species,degrees,statu
   if(size(species)/=ns.or.size(degrees)/=ns) return
   if(present(selected)) then
      if(size(selected)/=ns) return
+  endif
+  if(present(bases)) then
+     if(size(bases)/=ns) return
   endif
   if(any(species<=0)) return
   do s=2,ns
@@ -396,10 +426,19 @@ subroutine build_rel_cheb_rows(gamma,parallel,distribution,species,degrees,statu
         rel_cheb(s,g)%requested_degree=degrees(s)
         if(present(selected)) then
            if(.not.selected(s)) then
+              rel_cheb(s,g)%basis=POLY_INACTIVE
               rel_cheb_info(s,g)%state=REL_CHEB_NOT_SELECTED
               cycle
            endif
         endif
+        family=POLY_CHEBYSHEV
+        if(present(bases)) family=bases(s)
+        if(family==POLY_HERMITE_MAXWELLIAN.or..not.polynomial_supported(family)) then
+           status=CHEB_INVALID_REPRESENTATION
+           call release_rel_cheb_rows
+           return
+        endif
+        rel_cheb(s,g)%basis=family
         n=0
         do j=0,np
            ! Test finiteness before comparing: quiet NaNs must reach the
@@ -429,7 +468,7 @@ subroutine build_rel_cheb_rows(gamma,parallel,distribution,species,degrees,statu
               code=CHEB_NO_SAMPLES
            else
               rel_cheb_fit_calls=rel_cheb_fit_calls+1
-              call cheb_fit(nodes(:n-1),values(:n-1),degrees(s),rel_cheb(s,g),code,representation=CHEB_LOG10)
+              call cheb_fit(nodes(:n-1),values(:n-1),degrees(s),rel_cheb(s,g),code,representation=CHEB_LOG10,basis=family)
            endif
         endif
         rel_cheb(s,g)%fit_status=code
@@ -451,7 +490,7 @@ subroutine build_rel_cheb_rows(gamma,parallel,distribution,species,degrees,statu
         if(rel_cheb_info(s,g)%state==REL_CHEB_INVALID_SAMPLES.or. &
              rel_cheb_info(s,g)%state==REL_CHEB_FIT_FAILURE) then
            if(status==CHEB_SUCCESS) status=code
-           write(unit,'(a,7(a,i0))') 'Relativistic Chebyshev row failure:', &
+           write(unit,'(a,7(a,i0))') 'Relativistic polynomial row failure:', &
                 ' species=',species(s),' packed_species=',s,' igamma=',g,' kernel_status=',code, &
                 ' input=',np+1,' unmasked=',n,' positive=',rel_cheb_info(s,g)%positive_samples
         endif
@@ -514,7 +553,8 @@ subroutine release_rel_cheb_rows
 end subroutine release_rel_cheb_rows
 
 
-subroutine cheb_fit(u,values,requested_degree,model,status,rcond,representation)
+subroutine cheb_fit(u,values,requested_degree,model,status,rcond,representation,basis,p_center,p_scale)
+  !! The optional basis defaults to first-kind Chebyshev with full-weight c(0).
   !! Default DIRECT fits values; LOG10 fits log10 of strictly positive samples.
   !! Only exact zeros strictly outside the positive coordinate interval are
   !! excluded. A zero coincident with a positive sample is an interior zero.
@@ -529,7 +569,8 @@ subroutine cheb_fit(u,values,requested_degree,model,status,rcond,representation)
   type(cheb_model), intent(out) :: model
   integer, intent(out) :: status
   real(cheb_dp), intent(in), optional :: rcond
-  integer, intent(in), optional :: representation
+  integer, intent(in), optional :: representation,basis
+  real(cheb_dp), optional, intent(in) :: p_center,p_scale
   real(cheb_dp), allocatable :: nodes(:),logs(:)
   real(cheb_dp) :: lower,upper
   integer :: rep,m,n,i,j,istat,nlower,nupper
@@ -539,13 +580,20 @@ subroutine cheb_fit(u,values,requested_degree,model,status,rcond,representation)
   m=size(u)
   model%requested_degree=requested_degree; model%original_sample_count=m
   model%representation=rep
+  if(present(basis)) model%basis=basis
   model%residual_norm=ieee_value(0.d0,ieee_quiet_nan)
   model%relative_residual=model%residual_norm; model%rms_residual=model%residual_norm
   status=CHEB_INVALID_REPRESENTATION
   selection: block
+     if(.not.polynomial_supported(model%basis)) exit selection
      if(rep/=CHEB_DIRECT.and.rep/=CHEB_LOG10) exit selection
+     if(model%basis==POLY_HERMITE_MAXWELLIAN) then
+        if(rep/=CHEB_DIRECT) exit selection
+     elseif(present(p_center).or.present(p_scale)) then
+        exit selection
+     endif
      if(rep==CHEB_DIRECT) then
-        call cheb_fit_direct(u,values,requested_degree,model,status,rcond)
+        call cheb_fit_direct(u,values,requested_degree,model,status,rcond,basis,p_center,p_scale)
         exit selection
      endif
      status=CHEB_INVALID_DEGREE
@@ -576,7 +624,7 @@ subroutine cheb_fit(u,values,requested_degree,model,status,rcond,representation)
         if(values(i)<=0.d0) cycle
         j=j+1; nodes(j)=u(i); logs(j)=log10(values(i))
      enddo
-     call cheb_fit_direct(nodes,logs,requested_degree,model,status,rcond)
+     call cheb_fit_direct(nodes,logs,requested_degree,model,status,rcond,basis)
      model%lower_tail_zeros=nlower; model%upper_tail_zeros=nupper
   end block selection
   model%representation=rep; model%original_sample_count=m
@@ -591,6 +639,359 @@ subroutine cheb_fit(u,values,requested_degree,model,status,rcond,representation)
   model%fit_status=status
 end subroutine cheb_fit
 
+
+pure subroutine series_derivative(model,ok)
+  type(cheb_model), intent(inout) :: model
+  logical, intent(out) :: ok
+  select case(model%basis)
+  case(POLY_CHEBYSHEV)
+     call cheb_differentiate(model%coefficients,model%derivative_coefficients,ok)
+  case(POLY_LEGENDRE)
+     call legendre_differentiate(model%coefficients,model%derivative_coefficients,ok)
+  case(POLY_HERMITE,POLY_HERMITE_MAXWELLIAN)
+     call hermite_differentiate(model%coefficients,model%derivative_coefficients,ok)
+  case default
+     ok=.false.
+  end select
+end subroutine
+
+pure subroutine series_value(basis,c,z,value,ok)
+  integer, intent(in) :: basis
+  real(cheb_dp), intent(in) :: c(0:)
+  complex(cheb_dp), intent(in) :: z
+  complex(cheb_dp), intent(out) :: value
+  logical, intent(out) :: ok
+  select case(basis)
+  case(POLY_CHEBYSHEV)
+     call cheb_clenshaw(c,z,value,ok)
+  case(POLY_LEGENDRE)
+     call legendre_clenshaw(c,z,value,ok)
+  case(POLY_HERMITE,POLY_HERMITE_MAXWELLIAN)
+     call hermite_clenshaw(c,z,value,ok)
+  case default
+     ok=.false.
+  end select
+end subroutine
+
+pure subroutine maxwellian_design(x,a)
+  !! Carry half the Gaussian in each recurrence term and apply the other
+  !! half only at storage. A binary64 exp(-x*x) seed can vanish too early.
+  real(cheb_dp), intent(in) :: x(:)
+  real(cheb_dp), intent(out) :: a(:,0:)
+  real(wide) :: z,g,h,prev,t
+  integer :: i,k
+  do i=1,size(x)
+     z=x(i)
+     g=exp(-0.5_wide*z*z)
+     prev=0; h=g
+     a(i,0)=real(g*g,cheb_dp)
+     do k=1,ubound(a,2)
+        t=sqrt(2._wide/k)*z*h-sqrt((k-1._wide)/k)*prev
+        prev=h; h=t
+        a(i,k)=real(g*h,cheb_dp)
+     enddo
+  enddo
+end subroutine
+
+pure subroutine weighted_series(c,z,q,ok)
+  !! Same normalized Clenshaw recurrence as hermite_clenshaw, with
+  !! exponent headroom for the product rule and final Gaussian.
+  real(cheb_dp), intent(in) :: c(0:)
+  complex(wide), intent(in) :: z
+  complex(wide), intent(out) :: q
+  logical, intent(out) :: ok
+  complex(wide) :: v2,t
+  integer :: k
+  ok=.false.
+  q=0; v2=0
+  do k=ubound(c,1),0,-1
+     t=c(k)+sqrt(2._wide/(k+1))*z*q-sqrt((k+1._wide)/(k+2._wide))*v2
+     ! z and reciprocal width each need at most 1075 binary exponents.
+     if(exponent(max(abs(real(t)),abs(aimag(t))))>maxexponent(1._wide)-2300) return
+     v2=q; q=t
+  enddo
+  ok=.true.
+end subroutine
+
+pure subroutine weighted_product(q,phase,power,v,status)
+  !! Classify each rotated component after combining its binary exponent
+  !! with the real Gaussian exponent. Preserve structural zeros exactly.
+  complex(wide), intent(in) :: q,phase
+  real(wide), intent(in) :: power
+  complex(cheb_dp), intent(out) :: v
+  integer, intent(out) :: status
+  real(wide), parameter :: ln2=log(2._wide)
+  real(wide) :: part(2),a,t
+  complex(wide) :: rotated
+  integer :: j,binary_power
+  rotated=phase*q
+  part=[real(rotated),aimag(rotated)]
+  status=CHEB_SUCCESS
+  do j=1,2
+     a=part(j)
+     if(a==0) cycle
+     t=power+exponent(a)*ln2
+     if(t>711) then
+        status=CHEB_LOG_OVERFLOW; return
+     elseif(t< -746) then
+        part(j)=0
+     else
+        ! Keep exact powers of two exact, including the largest binary64
+        ! coefficient at the Gaussian center. Only exponentiate a remainder.
+        binary_power=nint(power/ln2)
+        part(j)=scale(fraction(a)*exp(power-binary_power*ln2),exponent(a)+binary_power)
+        if(abs(part(j))>huge(1.d0)) then
+           status=CHEB_LOG_OVERFLOW; return
+        endif
+     endif
+     if(real(part(j),cheb_dp)==0) status=CHEB_LOG_UNDERFLOW
+  enddo
+  v=cmplx(part(1),part(2),cheb_dp)
+end subroutine
+
+pure subroutine maxwellian_series(c,x,v,vs,dc,width,d,ds)
+  real(cheb_dp), intent(in) :: c(0:)
+  complex(cheb_dp), intent(in) :: x
+  complex(cheb_dp), intent(out) :: v
+  integer, intent(out) :: vs
+  real(cheb_dp), optional, intent(in) :: dc(0:),width
+  complex(cheb_dp), optional, intent(out) :: d
+  integer, optional, intent(out) :: ds
+  complex(wide) :: z,q,dq,phase
+  real(wide) :: angle,power
+  logical :: ok
+  z=x
+  ! exp(-z*z). Factor the difference to avoid subtracting large squares.
+  power=(aimag(z)-real(z))*(aimag(z)+real(z))
+  angle=-2*real(z)*aimag(z)
+  vs=CHEB_PHASE_FAILURE
+  if(present(ds)) ds=vs
+  if(abs(angle)>1.d0/sqrt(epsilon(1.d0))) then
+     if(all(c==0.d0)) then
+        v=0; vs=CHEB_SUCCESS
+        if(present(d)) d=0
+        if(present(ds)) ds=CHEB_SUCCESS
+     endif
+     return
+  endif
+  phase=cmplx(cos(angle),sin(angle),wide)
+  vs=CHEB_EVALUATION_FAILURE
+  if(present(ds)) ds=vs
+  call weighted_series(c,z,q,ok)
+  if(.not.ok) return
+  call weighted_product(q,phase,power,v,vs)
+  if(present(dc)) then
+     call weighted_series(dc,z,dq,ok)
+     if(.not.ok) return
+     call weighted_product((dq-2*z*q)/width,phase,power,d,ds)
+  endif
+end subroutine
+
+pure subroutine maxwellian_evaluate(model,u,value,status,derivative,vs,ds)
+  use, intrinsic :: ieee_arithmetic
+  type(cheb_model), intent(in) :: model
+  complex(cheb_dp), intent(in) :: u
+  complex(cheb_dp), intent(inout) :: value
+  complex(cheb_dp), optional, intent(inout) :: derivative
+  integer, intent(out) :: status,vs,ds
+  complex(cheb_dp) :: v,d,z
+  real(cheb_dp) :: t,x,y
+  logical :: ok
+  status=CHEB_INVALID_MODEL
+  if(cheb_model_valid(model)) then
+     status=CHEB_INVALID_COORDINATES
+     if(ieee_is_finite(real(u)).and.ieee_is_finite(aimag(u))) then
+        call cheb_add(real(u),-model%center,t,ok)
+        if(ok) call cheb_divide(t,model%scale,x,ok)
+        if(ok) call cheb_divide(aimag(u),model%scale,y,ok)
+        if(ok) then
+           z=cmplx(x,y,cheb_dp)
+           ds=CHEB_NOT_REQUESTED
+           if(present(derivative)) then
+              call maxwellian_series(model%coefficients,z,v,vs,model%derivative_coefficients,model%scale,d,ds)
+           else
+              call maxwellian_series(model%coefficients,z,v,vs)
+           endif
+           status=vs
+           if(vs/=CHEB_SUCCESS.and.vs/=CHEB_LOG_UNDERFLOW) return
+           if(present(derivative)) then
+              if(ds/=CHEB_SUCCESS.and.ds/=CHEB_LOG_UNDERFLOW) then
+                 status=CHEB_LOG_DERIVATIVE_FAILURE; return
+              endif
+              if(ds==CHEB_LOG_UNDERFLOW) status=ds
+              derivative=d
+           endif
+           value=v
+           return
+        endif
+     endif
+  endif
+  vs=status; ds=status
+end subroutine
+
+pure subroutine hermite_design(x,a,ok)
+  !! Columns on the normalized retained nodes, with unit sample weights.
+  real(cheb_dp), intent(in) :: x(:)
+  real(cheb_dp), intent(out) :: a(:,0:)
+  logical, intent(out) :: ok
+  integer :: k,i
+  real(cheb_dp) :: alpha,beta,t,u,v
+  ok=.false.
+  if(size(a,1)/=size(x).or.size(a,2)<1) return
+  a(:,0)=1.d0
+  if(size(a,2)>1) then
+     do i=1,size(x)
+        call cheb_multiply(sqrt(2.d0),x(i),a(i,1),ok)
+        if(.not.ok) return
+     enddo
+  endif
+  do k=1,ubound(a,2)-1
+     alpha=sqrt(2.d0/(k+1.d0))
+     beta=sqrt(k/(k+1.d0))
+     do i=1,size(x)
+        call cheb_multiply(x(i),a(i,k),t,ok)
+        if(.not.ok) return
+        call cheb_multiply(alpha,t,u,ok)
+        if(.not.ok) return
+        call cheb_multiply(-beta,a(i,k-1),v,ok)
+        if(.not.ok) return
+        call cheb_add(u,v,a(i,k+1),ok)
+        if(.not.ok) return
+     enddo
+  enddo
+  ok=.true.
+end subroutine
+
+pure subroutine hermite_differentiate(c,d,ok)
+  real(cheb_dp), intent(in) :: c(0:)
+  real(cheb_dp), intent(out) :: d(0:)
+  logical, intent(out) :: ok
+  integer :: k
+  d=0.d0
+  ok=size(d)==max(1,size(c)-1)
+  if(.not.ok) return
+  do k=1,ubound(c,1)
+     call cheb_multiply(sqrt(2.d0*k),c(k),d(k-1),ok)
+     if(.not.ok) return
+  enddo
+end subroutine
+
+pure subroutine hermite_clenshaw(coeff,x,value,ok)
+  real(cheb_dp), intent(in) :: coeff(0:)
+  complex(cheb_dp), intent(in) :: x
+  complex(cheb_dp), intent(out) :: value
+  logical, intent(out) :: ok
+  complex(cheb_dp) :: v1,v2,t,u,v
+  integer :: k
+  ! Backward elimination uses B(k+1) from h(k+2). h(0)=1.
+  v1=0.d0
+  v2=0.d0
+  do k=ubound(coeff,1),0,-1
+     call cheb_complex_multiply(x,v1,t,ok)
+     if(.not.ok) return
+     call cheb_complex_multiply(cmplx(sqrt(2.d0/(k+1.d0)),0.d0,cheb_dp),t,u,ok)
+     if(.not.ok) return
+     call cheb_complex_add(cmplx(coeff(k),0.d0,cheb_dp),u,v,ok)
+     if(.not.ok) return
+     call cheb_complex_multiply(cmplx(-sqrt((k+1.d0)/(k+2.d0)),0.d0,cheb_dp),v2,t,ok)
+     if(.not.ok) return
+     v2=v1
+     call cheb_complex_add(v,t,v1,ok)
+     if(.not.ok) return
+  enddo
+  value=v1
+end subroutine
+
+! L_n = sqrt(n+1/2) P_n. The backward recurrence uses A_k but B_(k+1).
+pure real(cheb_dp) function legendre_a(k)
+  integer, intent(in) :: k
+  legendre_a=sqrt((2.d0*k+1.d0)*(2.d0*k+3.d0))/(k+1.d0)
+end function
+
+pure real(cheb_dp) function legendre_b(k)
+  integer, intent(in) :: k  ! k >= 1
+  legendre_b=k/(k+1.d0)*sqrt((2.d0*k+3.d0)/(2.d0*k-1.d0))
+end function
+
+pure subroutine legendre_design(x,a,ok)
+  !! Columns on the normalized retained nodes, with unit sample weights.
+  real(cheb_dp), intent(in) :: x(:)
+  real(cheb_dp), intent(out) :: a(:,0:)
+  logical, intent(out) :: ok
+  integer :: k,i
+  real(cheb_dp) :: alpha,beta,t,u,v
+  ok=.false.
+  if(size(a,1)/=size(x).or.size(a,2)<1) return
+  a(:,0)=1.d0/sqrt(2.d0)
+  if(size(a,2)>1) then
+     do i=1,size(x)
+        call cheb_multiply(sqrt(1.5d0),x(i),a(i,1),ok)
+        if(.not.ok) return
+     enddo
+  endif
+  do k=1,ubound(a,2)-1
+     alpha=legendre_a(k)
+     beta=legendre_b(k)
+     do i=1,size(x)
+        call cheb_multiply(x(i),a(i,k),t,ok)
+        if(.not.ok) return
+        call cheb_multiply(alpha,t,u,ok)
+        if(.not.ok) return
+        call cheb_multiply(-beta,a(i,k-1),v,ok)
+        if(.not.ok) return
+        call cheb_add(u,v,a(i,k+1),ok)
+        if(.not.ok) return
+     enddo
+  enddo
+  ok=.true.
+end subroutine
+
+pure subroutine legendre_differentiate(c,d,ok)
+  real(cheb_dp), intent(in) :: c(0:)
+  real(cheb_dp), intent(out) :: d(0:)
+  logical, intent(out) :: ok
+  integer :: k,p
+  real(cheb_dp) :: sums(0:1),term
+  d=0.d0
+  sums=0.d0
+  ok=size(d)==max(1,size(c)-1)
+  if(.not.ok) return
+  do k=size(c)-2,0,-1
+     p=mod(k,2)
+     call cheb_multiply(sqrt(2.d0*k+3.d0),c(k+1),term,ok)
+     if(.not.ok) return
+     call cheb_add(term,sums(p),d(k),ok)
+     if(.not.ok) return
+     sums(p)=d(k)
+     call cheb_multiply(sqrt(2.d0*k+1.d0),sums(p),d(k),ok)
+     if(.not.ok) return
+  enddo
+end subroutine
+
+pure subroutine legendre_clenshaw(coeff,x,value,ok)
+  real(cheb_dp), intent(in) :: coeff(0:)
+  complex(cheb_dp), intent(in) :: x
+  complex(cheb_dp), intent(out) :: value
+  logical, intent(out) :: ok
+  complex(cheb_dp) :: v1,v2,t,u,v
+  integer :: k
+  v1=0.d0
+  v2=0.d0
+  do k=ubound(coeff,1),0,-1
+     call cheb_complex_multiply(x,v1,t,ok)
+     if(.not.ok) return
+     call cheb_complex_multiply(cmplx(legendre_a(k),0.d0,cheb_dp),t,u,ok)
+     if(.not.ok) return
+     call cheb_complex_add(cmplx(coeff(k),0.d0,cheb_dp),u,v,ok)
+     if(.not.ok) return
+     call cheb_complex_multiply(cmplx(-legendre_b(k+1),0.d0,cheb_dp),v2,t,ok)
+     if(.not.ok) return
+     v2=v1
+     call cheb_complex_add(v,t,v1,ok)
+     if(.not.ok) return
+  enddo
+  value=v1/sqrt(2.d0)
+end subroutine
 
 pure subroutine cheb_differentiate(c,d,ok)
   real(cheb_dp), intent(in) :: c(0:)
@@ -619,10 +1020,11 @@ pure subroutine cheb_differentiate(c,d,ok)
      endif
 end subroutine cheb_differentiate
 
-subroutine cheb_from_coefficients(coefficients,degree,center,scale,representation,model,status)
+subroutine cheb_from_coefficients(coefficients,degree,center,scale,representation,model,status,basis)
   !! Imported evaluation model: no fit, samples, rank or residuals inferred.
   use, intrinsic :: ieee_arithmetic
   real(cheb_dp), intent(in) :: coefficients(0:),center,scale
+  integer, optional, intent(in) :: basis
   integer, intent(in) :: degree,representation
   type(cheb_model), intent(out) :: model
   integer, intent(out) :: status
@@ -641,7 +1043,10 @@ subroutine cheb_from_coefficients(coefficients,degree,center,scale,representatio
     if(degree<0.or.degree==huge(0)) exit initialization
     if(size(coefficients)/=degree+1) exit initialization
     status=CHEB_INVALID_REPRESENTATION
+    if(present(basis)) model%basis=basis
+    if(.not.polynomial_supported(model%basis)) exit initialization
     if(representation/=CHEB_DIRECT.and.representation/=CHEB_LOG10) exit initialization
+    if(model%basis==POLY_HERMITE_MAXWELLIAN.and.representation/=CHEB_DIRECT) exit initialization
     status=CHEB_INVALID_NORMALIZATION
     if(.not.ieee_is_finite(center).or..not.ieee_is_finite(scale)) exit initialization
     if(scale<=0.d0) exit initialization
@@ -651,7 +1056,7 @@ subroutine cheb_from_coefficients(coefficients,degree,center,scale,representatio
     status=CHEB_ALLOCATION_FAILURE
     if(istat/=0) exit initialization
     model%coefficients=coefficients;model%center=center;model%scale=scale
-    call cheb_differentiate(model%coefficients,model%derivative_coefficients,ok)
+    call series_derivative(model,ok)
     status=CHEB_NONFINITE_COEFFICIENTS
     if(.not.ok) exit initialization
     model%effective_degree=degree;status=CHEB_SUCCESS
@@ -677,10 +1082,10 @@ subroutine set_nr_cheb_evaluation(enabled)
 end subroutine
 
 logical function nr_cheb_species_eligible(species)
-  use alps_var, only: ACmethod,relativistic,usebM,poly_kind
+  use alps_var, only: ACmethod,relativistic,usebM,poly_basis_id
   integer, intent(in) :: species
   nr_cheb_species_eligible=ACmethod(species)==2.and..not.relativistic(species).and. &
-       .not.usebM(species).and.poly_kind(species)==1
+       .not.usebM(species).and.polynomial_supported(poly_basis_id(species))
 end function
 
 logical function nr_cheb_evaluation_active(species)
@@ -740,7 +1145,7 @@ end subroutine
 subroutine initialize_nr_cheb_svd(policy,status,rcond)
   !! Root-only VDF preparation. Expected unavailable/invalid rows are retained
   !! with their own status; an actual solver/allocation failure fails setup.
-  use alps_var, only: proc0,nspec,nperp,npar,pp,f0,poly_order,poly_kind,logfit
+  use alps_var, only: proc0,nspec,nperp,npar,pp,f0,poly_order,poly_basis_id,logfit,poly_mapping
   use, intrinsic :: ieee_arithmetic
   integer, intent(in) :: policy
   integer, intent(out) :: status
@@ -765,8 +1170,16 @@ subroutine initialize_nr_cheb_svd(policy,status,rcond)
   endif
   nan=ieee_value(0.d0,ieee_quiet_nan);status=CHEB_SUCCESS
   do s=1,nspec
-    if(.not.nr_cheb_species_eligible(s)) cycle
+    if(.not.nr_cheb_species_eligible(s)) then
+      nr_cheb(s,:)%basis=POLY_INACTIVE
+      cycle
+    endif
     do r=0,nperp
+      nr_cheb(s,r)%basis=poly_basis_id(s)
+      if(poly_basis_id(s)==POLY_HERMITE_MAXWELLIAN.and.allocated(poly_mapping)) then
+         nr_cheb(s,r)%center=poly_mapping(1,s)
+         nr_cheb(s,r)%scale=poly_mapping(2,s)
+      endif
       nodes=pp(s,r,:,2);values=f0(s,r,:)
       nr_info(s,r)%policy=policy
       nr_info(s,r)%original_min=nan;nr_info(s,r)%original_max=nan
@@ -780,7 +1193,9 @@ subroutine initialize_nr_cheb_svd(policy,status,rcond)
         code=CHEB_INVALID_VALUES
       elseif(any(values<0.d0)) then
         code=CHEB_NEGATIVE_SAMPLES
-      elseif(poly_kind(s)/=1) then
+      elseif(poly_basis_id(s)==POLY_HERMITE_MAXWELLIAN.and.(logfit(s).or..not.allocated(poly_mapping))) then
+        code=CHEB_INVALID_REPRESENTATION
+      elseif(.not.polynomial_supported(poly_basis_id(s))) then
         code=CHEB_INVALID_REPRESENTATION
       else
         code=CHEB_SUCCESS
@@ -813,17 +1228,20 @@ subroutine initialize_nr_cheb_svd(policy,status,rcond)
             if(code==CHEB_SUCCESS) then
               values=log10(values)
               nr_fit_calls=nr_fit_calls+1
-              call cheb_fit(nodes,values,poly_order(s),nr_cheb(s,r),code,rcond,representation=CHEB_DIRECT)
+              call cheb_fit(nodes,values,poly_order(s),nr_cheb(s,r),code,rcond,representation=CHEB_DIRECT,basis=poly_basis_id(s))
               ! This fully fitted series approximates log10(F), not F. Retain
               ! its genuine SVD/rank/residual diagnostics, all in log space.
               nr_cheb(s,r)%representation=CHEB_LOG10
             endif
           else
             nr_fit_calls=nr_fit_calls+1
-            if(logfit(s)) then
-              call cheb_fit(nodes,values,poly_order(s),nr_cheb(s,r),code,rcond,representation=CHEB_LOG10)
+            if(poly_basis_id(s)==POLY_HERMITE_MAXWELLIAN) then
+              call cheb_fit(nodes,values,poly_order(s),nr_cheb(s,r),code,rcond, &
+                   CHEB_DIRECT,poly_basis_id(s),poly_mapping(1,s),poly_mapping(2,s))
+            elseif(logfit(s)) then
+              call cheb_fit(nodes,values,poly_order(s),nr_cheb(s,r),code,rcond,representation=CHEB_LOG10,basis=poly_basis_id(s))
             else
-              call cheb_fit(nodes,values,poly_order(s),nr_cheb(s,r),code,rcond,representation=CHEB_DIRECT)
+              call cheb_fit(nodes,values,poly_order(s),nr_cheb(s,r),code,rcond,representation=CHEB_DIRECT,basis=poly_basis_id(s))
             endif
           endif
         endif
@@ -845,7 +1263,7 @@ subroutine initialize_nr_cheb_svd(policy,status,rcond)
       case default
         nr_info(s,r)%state=NR_ROW_FAILED
         if(status==CHEB_SUCCESS) status=code
-        write(*,'(a,4i8)') 'NR Chebyshev fitting failure: species,row,status,samples=',s,r,code,m
+        write(*,'(a,4i8)') 'NR polynomial fitting failure: species,row,status,samples=',s,r,code,m
       end select
     enddo
   enddo
@@ -875,6 +1293,7 @@ subroutine nr_cheb_collection_info(species,rows,builds,fits,evaluations,setup_st
 end subroutine
 
 subroutine nr_cheb_export(metadata,mapping,coefficients,status)
+  !! Field 18 identifies the family for worker-side derivative regeneration.
   use, intrinsic :: iso_fortran_env, only: int64
   integer, allocatable, intent(out) :: metadata(:,:)
   real(cheb_dp), allocatable, intent(out) :: mapping(:,:),coefficients(:,:)
@@ -886,9 +1305,9 @@ subroutine nr_cheb_export(metadata,mapping,coefficients,status)
   rows=int(size(nr_cheb,1),int64)*size(nr_cheb,2)
   nmax=max(0,maxval(nr_cheb%effective_degree))
   status=CHEB_ALLOCATION_FAILURE
-  if(rows>huge(0)/17.or.nmax==huge(0)) return
+  if(rows>huge(0)/18.or.nmax==huge(0)) return
   if(rows*int(nmax+1,int64)>huge(0)) return
-  allocate(metadata(17,int(rows)),mapping(6,int(rows)),coefficients(nmax+1,int(rows)),stat=istat)
+  allocate(metadata(18,int(rows)),mapping(6,int(rows)),coefficients(nmax+1,int(rows)),stat=istat)
   if(istat/=0) return
   coefficients=0.d0;i=0
   do r=0,ubound(nr_cheb,2)
@@ -898,7 +1317,7 @@ subroutine nr_cheb_export(metadata,mapping,coefficients,status)
       metadata(:,i)=[info%policy,info%state,info%kernel_status,m%requested_degree,m%effective_degree, &
         m%representation,m%rank,m%initial_rank,m%original_sample_count,m%retained_sample_count,m%sample_count, &
         m%lower_tail_zeros,m%upper_tail_zeros,merge(1,0,m%sample_limited),merge(1,0,m%rank_reduced), &
-        merge(1,0,m%degenerate_interval),m%fit_attempts]
+        merge(1,0,m%degenerate_interval),m%fit_attempts,m%basis]
       mapping(:,i)=[m%center,m%scale,info%original_min,info%original_max,m%retained_min,m%retained_max]
       if(allocated(m%coefficients)) then
         n=size(m%coefficients);coefficients(1:n,i)=m%coefficients
@@ -910,6 +1329,7 @@ subroutine nr_cheb_export(metadata,mapping,coefficients,status)
 end subroutine
 
 subroutine nr_cheb_import(nspecies,last_row,metadata,mapping,coefficients,status)
+  use alps_var, only: poly_basis_id,poly_mapping,logfit,relativistic
   use, intrinsic :: ieee_arithmetic
   use, intrinsic :: iso_fortran_env, only: int64
   integer, intent(in) :: nspecies,last_row,metadata(:,:)
@@ -920,7 +1340,7 @@ subroutine nr_cheb_import(nspecies,last_row,metadata,mapping,coefficients,status
   call release_nr_cheb
   status=CHEB_INVALID_VALUES
   if(nspecies<1.or.last_row<0.or.last_row==huge(0)) return
-  if(size(metadata,1)/=17.or.size(mapping,1)/=6.or.size(coefficients,1)<1) return
+  if(size(metadata,1)/=18.or.size(mapping,1)/=6.or.size(coefficients,1)<1) return
   if(int(nspecies,int64)*(int(last_row,int64)+1)/=size(metadata,2)) return
   if(size(mapping,2)/=size(metadata,2).or.size(coefficients,2)/=size(metadata,2)) return
   allocate(nr_cheb(nspecies,0:last_row),nr_info(nspecies,0:last_row),stat=istat)
@@ -935,11 +1355,30 @@ subroutine nr_cheb_import(nspecies,last_row,metadata,mapping,coefficients,status
       info%original_min=mapping(3,i);info%original_max=mapping(4,i)
       status=CHEB_INVALID_MODEL
       if(info%state<NR_ROW_NOT_SELECTED.or.info%state>NR_ROW_FAILED) exit
+      m%basis=metadata(18,i)
+      if(m%basis/=metadata(18,s)) exit
+      if(info%state==NR_ROW_NOT_SELECTED) then
+        if(m%basis/=POLY_INACTIVE) exit
+      else
+        if(.not.polynomial_supported(m%basis)) exit
+        if(m%basis==POLY_HERMITE_MAXWELLIAN) then
+          if(metadata(6,i)/=CHEB_DIRECT) exit
+          if(.not.allocated(poly_mapping)) exit
+          if(s>size(poly_mapping,2)) exit
+          if(.not.all(ieee_is_finite(mapping(1:2,i)))) exit
+          if(any(mapping(1:2,i)/=poly_mapping(:,s))) exit
+          if(logfit(s).or.relativistic(s)) exit
+        endif
+        if(allocated(poly_basis_id)) then
+          if(s>size(poly_basis_id)) exit
+          if(m%basis/=poly_basis_id(s)) exit
+        endif
+      endif
       d=metadata(5,i)
       if(info%state==NR_ROW_FITTED.or.info%state==NR_ROW_REDUCED) then
         if(d<0.or.d>=size(coefficients,1).or.metadata(4,i)<d) exit
         if(info%kernel_status/=CHEB_SUCCESS.and.info%kernel_status/=CHEB_REDUCED) exit
-        call cheb_from_coefficients(coefficients(1:d+1,i),d,mapping(1,i),mapping(2,i),metadata(6,i),m,status)
+        call cheb_from_coefficients(coefficients(1:d+1,i),d,mapping(1,i),mapping(2,i),metadata(6,i),m,status,metadata(18,i))
         if(status/=CHEB_SUCCESS) exit
       endif
       m%center=mapping(1,i);m%scale=mapping(2,i)
@@ -961,10 +1400,10 @@ subroutine nr_cheb_import(nspecies,last_row,metadata,mapping,coefficients,status
   if(status/=CHEB_SUCCESS) call release_nr_cheb
 end subroutine
 
-subroutine cheb_fit_direct(u,values,requested_degree,model,status,rcond)
+subroutine cheb_fit_direct(u,values,requested_degree,model,status,rcond,basis,p_center,p_scale)
   !! Unweighted rectangular SVD fit on actual, possibly repeated/unsorted nodes.
   !! The default RCOND is max(number of samples,initial columns)*epsilon.
-  !! A degenerate interval has center=u(1), scale=1 and is fitted as a constant.
+  !! Coincident samples use a unit scale except for a prescribed physical Gaussian.
   !! Rank loss causes a new lower-degree least-squares solve, never truncation.
   !! Input contract (also cheb_evaluate): finite data are supported; quiet NaNs
   !! and infinities are rejected by status. Signaling NaNs are not trap-safe:
@@ -977,11 +1416,15 @@ subroutine cheb_fit_direct(u,values,requested_degree,model,status,rcond)
   type(cheb_model), intent(out) :: model
   integer, intent(out) :: status
   real(cheb_dp), intent(in), optional :: rcond
+  integer, optional, intent(in) :: basis
+  real(cheb_dp), optional, intent(in) :: p_center,p_scale
   real(cheb_dp), allocatable :: x(:),scaled_values(:),coeff(:)
   real(cheb_dp) :: lower,upper,value_scale,t
-  integer :: m,degree,i,k,istat,solver_status
+  real(wide) :: restored
+  integer :: m,degree,i,k,istat,solver_status,shift
   logical :: ok
 
+  if(present(basis)) model%basis=basis
   model%requested_degree=requested_degree
   model%residual_norm=ieee_value(0.d0,ieee_quiet_nan)
   model%relative_residual=model%residual_norm; model%rms_residual=model%residual_norm
@@ -1018,8 +1461,20 @@ subroutine cheb_fit_direct(u,values,requested_degree,model,status,rcond)
      model%center=0.5d0*lower+0.5d0*upper
      model%scale=0.5d0*upper-0.5d0*lower
      model%degenerate_interval=lower==upper
-     if(model%degenerate_interval) then
+     if(model%basis==POLY_HERMITE_MAXWELLIAN) then
+        if(.not.present(p_center).or..not.present(p_scale)) then
+           status=CHEB_INVALID_NORMALIZATION; exit fitting
+        endif
+        model%center=p_center; model%scale=p_scale
+     elseif(model%degenerate_interval) then
         model%center=lower; model%scale=1.d0
+     elseif(model%basis==POLY_HERMITE) then
+        ! Fix the map at the sample-limited initial degree, including on rank retries.
+        call cheb_divide(model%scale,min(6.d0,0.6d0*sqrt(2.d0*degree+1.d0)),t,ok)
+        if(.not.ok) then
+           status=CHEB_INVALID_NORMALIZATION; exit fitting
+        endif
+        model%scale=t
      endif
      if(.not.ieee_is_finite(model%center).or..not.ieee_is_finite(model%scale)) then
         status=CHEB_INVALID_NORMALIZATION; exit fitting
@@ -1040,14 +1495,14 @@ subroutine cheb_fit_direct(u,values,requested_degree,model,status,rcond)
      if(.not.ok) then
         status=CHEB_INVALID_NORMALIZATION; exit fitting
      endif
-     ! Scale the RHS, not the basis columns, to keep LAPACK and diagnostics safe.
+     ! Keep the existing RHS normalization and relative rank policy.
      value_scale=maxval(abs(values))
      if(value_scale==0.d0) value_scale=1.d0
      scaled_values=values/value_scale
      do
         model%fit_attempts=model%fit_attempts+1
         call cheb_svd(x,scaled_values,degree,model%svd_tolerance,coeff,model%rank, &
-             model%singular_value_min,model%singular_value_max,model%lapack_info,solver_status)
+             model%singular_value_min,model%singular_value_max,model%lapack_info,solver_status,model%basis,shift)
         if(solver_status/=CHEB_SUCCESS) then
            status=solver_status; exit fitting
         endif
@@ -1064,13 +1519,19 @@ subroutine cheb_fit_direct(u,values,requested_degree,model,status,rcond)
         status=CHEB_ALLOCATION_FAILURE; exit fitting
      endif
      do k=0,degree
-        call cheb_multiply(coeff(k),value_scale,model%coefficients(k),ok)
+        if(shift==0) then
+           call cheb_multiply(coeff(k),value_scale,model%coefficients(k),ok)
+        else
+           restored=scale(real(coeff(k),wide)*value_scale,shift)
+           ok=abs(restored)<=huge(1.d0)
+           if(ok) model%coefficients(k)=real(restored,cheb_dp)
+        endif
         if(.not.ok) exit
      enddo
      if(.not.ok) then
         status=CHEB_NONFINITE_COEFFICIENTS; exit fitting
      endif
-     call cheb_differentiate(model%coefficients,model%derivative_coefficients,ok)
+     call series_derivative(model,ok)
      if(.not.ok) then
         status=CHEB_NONFINITE_COEFFICIENTS; exit fitting
      endif
@@ -1099,7 +1560,7 @@ subroutine cheb_residual_diagnostics(x,values,model)
   real(cheb_dp), allocatable :: coeff(:),residual(:),scaled_values(:)
   real(cheb_dp) :: data_scale,value_scale,peak,unit_norm,y_norm,nan
   complex(cheb_dp) :: predicted
-  integer :: i,m,istat
+  integer :: i,m,istat,prediction_status
   logical :: ok
   nan=ieee_value(0.d0,ieee_quiet_nan)
   model%residual_norm=nan; model%relative_residual=nan; model%rms_residual=nan
@@ -1110,14 +1571,20 @@ subroutine cheb_residual_diagnostics(x,values,model)
   if(istat/=0) return
   value_scale=maxval(abs(values))
   data_scale=max(value_scale,maxval(abs(model%coefficients)))
+  if(model%basis==POLY_HERMITE_MAXWELLIAN) data_scale=max(1.d0,value_scale)
   if(data_scale==0.d0) data_scale=1.d0
   coeff=model%coefficients/data_scale; scaled_values=values/data_scale
   ! Do not report an apparent zero caused by an unrepresentable rescaling.
   if(any(coeff==0.d0.and.model%coefficients/=0.d0)) return
   if(any(scaled_values==0.d0.and.values/=0.d0)) return
   do i=1,m
-     call cheb_clenshaw(coeff,cmplx(x(i),0.d0,cheb_dp),predicted,ok)
-     if(.not.ok) return
+     if(model%basis==POLY_HERMITE_MAXWELLIAN) then
+        call maxwellian_series(coeff,cmplx(x(i),0.d0,cheb_dp),predicted,prediction_status)
+        if(prediction_status/=CHEB_SUCCESS.and.prediction_status/=CHEB_LOG_UNDERFLOW) return
+     else
+        call series_value(model%basis,coeff,cmplx(x(i),0.d0,cheb_dp),predicted,ok)
+        if(.not.ok) return
+     endif
      call cheb_add(real(predicted,cheb_dp),-scaled_values(i),residual(i),ok)
      if(.not.ok) return
   enddo
@@ -1178,7 +1645,7 @@ pure subroutine cheb_diagnostic_product(numerator,denominator,value,status)
 end subroutine cheb_diagnostic_product
 
 
-subroutine cheb_svd(x,y,degree,tolerance,coeff,rank,smin,smax,lapack_info,status)
+subroutine cheb_svd(x,y,degree,tolerance,coeff,rank,smin,smax,lapack_info,status,basis,shift)
   !! Private LAPACK adapter; default INTEGER matches the existing LP64 calls.
   !! DGELSD integer workspace: 3*n*NLVL+11*n, NLVL from ILAENV(9).
   use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
@@ -1186,13 +1653,15 @@ subroutine cheb_svd(x,y,degree,tolerance,coeff,rank,smin,smax,lapack_info,status
   real(cheb_dp), intent(in) :: x(:),y(:),tolerance
   integer, intent(in) :: degree
   real(cheb_dp), allocatable, intent(out) :: coeff(:)
-  integer, intent(out) :: rank,lapack_info,status
+  integer, intent(in) :: basis
+  integer, intent(out) :: rank,lapack_info,status,shift
   real(cheb_dp), intent(out) :: smin,smax
   real(cheb_dp), allocatable :: a(:,:),b(:,:),singular(:),work(:)
   integer, allocatable :: iwork(:)
   real(cheb_dp) :: query(1),product,twice
   integer :: m,n,smlsiz,nlvl,liwork,lwork,k,i,istat
   logical :: ok
+  shift=0
   m=size(x); n=degree+1; rank=0; lapack_info=0; smin=0.d0; smax=0.d0
   status=CHEB_LAPACK_FAILURE
   smlsiz=ilaenv(9,'DGELSD',' ',0,0,0,0)
@@ -1203,21 +1672,45 @@ subroutine cheb_svd(x,y,degree,tolerance,coeff,rank,smin,smax,lapack_info,status
   liwork=max(1,n*(3*nlvl+11))
   allocate(a(m,n),b(m,1),singular(n),iwork(liwork),stat=istat)
   if(istat/=0) return
-  a(:,1)=1.d0
-  if(n>=2) a(:,2)=x
-  do k=2,degree
-     do i=1,m
-        call cheb_multiply(x(i),a(i,k),product,ok)
-        if(.not.ok) exit
-        call cheb_add(product,product,twice,ok)
-        if(.not.ok) exit
-        call cheb_add(twice,-a(i,k-1),a(i,k+1),ok)
-        if(.not.ok) exit
-     enddo
+  if(basis==POLY_HERMITE_MAXWELLIAN) then
+     call maxwellian_design(x,a)
+     if(all(a==0.d0)) then
+        status=CHEB_RANK_FAILURE; return
+     endif
+     ! A remote tail can make even the largest column subnormal.
+     ! Avoid overflow in DGELSD rescaling the solution for a unit RHS.
+     ! One common power of two preserves relative weights and rank.
+     if(maxval(abs(a))<scale(1.d0,-900)) then
+        shift=-exponent(maxval(abs(a)))
+        a=scale(a,shift)
+     endif
+  elseif(basis==POLY_HERMITE) then
+     call hermite_design(x,a,ok)
      if(.not.ok) then
         status=CHEB_RANK_FAILURE; return
      endif
-  enddo
+  elseif(basis==POLY_LEGENDRE) then
+     call legendre_design(x,a,ok)
+     if(.not.ok) then
+        status=CHEB_RANK_FAILURE; return
+     endif
+  else
+     a(:,1)=1.d0
+     if(n>=2) a(:,2)=x
+     do k=2,degree
+        do i=1,m
+           call cheb_multiply(x(i),a(i,k),product,ok)
+           if(.not.ok) exit
+           call cheb_add(product,product,twice,ok)
+           if(.not.ok) exit
+           call cheb_add(twice,-a(i,k-1),a(i,k+1),ok)
+           if(.not.ok) exit
+        enddo
+        if(.not.ok) then
+           status=CHEB_RANK_FAILURE; return
+        endif
+     enddo
+  endif
   if(.not.all(ieee_is_finite(a))) then
      status=CHEB_INVALID_NORMALIZATION; return
   endif
@@ -1242,6 +1735,9 @@ subroutine cheb_svd(x,y,degree,tolerance,coeff,rank,smin,smax,lapack_info,status
   status=CHEB_NONFINITE_COEFFICIENTS
   if(.not.all(ieee_is_finite(coeff))) return
   smax=singular(1); smin=singular(n)
+  if(shift/=0) then
+     smax=scale(smax,-shift); smin=scale(smin,-shift)
+  endif
   status=CHEB_SUCCESS
 end subroutine cheb_svd
 
@@ -1287,6 +1783,12 @@ pure subroutine cheb_evaluate_complex(model,u,value,status,derivative,value_stat
   nan=ieee_value(0.d0,ieee_quiet_nan)
   value=cmplx(nan,nan,cheb_dp)
   if(present(derivative)) derivative=value
+  if(model%basis==POLY_HERMITE_MAXWELLIAN) then
+     call maxwellian_evaluate(model,u,value,status,derivative,vs,ds)
+     if(present(value_status)) value_status=vs
+     if(present(derivative_status)) derivative_status=merge(ds,CHEB_NOT_REQUESTED,present(derivative))
+     return
+  endif
   if(present(derivative)) then
      call cheb_polynomial_complex(model,u,p,status,dpdu)
   else
@@ -1511,6 +2013,7 @@ pure subroutine cheb_polynomial_complex(model,u,value,status,derivative)
   status=CHEB_EVALUATION_FAILURE
   if(model%effective_degree==0) then
      p=cmplx(model%coefficients(0),0.d0,cheb_dp); dr=0.d0; di=0.d0
+     if(model%basis==POLY_LEGENDRE) p=p/sqrt(2.d0)
   else
      call cheb_add(real(u,cheb_dp),-model%center,t,ok)
      if(.not.ok) return
@@ -1519,10 +2022,10 @@ pure subroutine cheb_polynomial_complex(model,u,value,status,derivative)
      call cheb_divide(aimag(u),model%scale,xi,ok)
      if(.not.ok) return
      x=cmplx(xr,xi,cheb_dp)
-     call cheb_clenshaw(model%coefficients,x,p,ok)
+     call series_value(model%basis,model%coefficients,x,p,ok)
      if(.not.ok) return
      if(present(derivative)) then
-        call cheb_clenshaw(model%derivative_coefficients,x,dpdx,ok)
+        call series_value(model%basis,model%derivative_coefficients,x,dpdx,ok)
         if(.not.ok) return
         call cheb_divide(real(dpdx,cheb_dp),model%scale,dr,ok)
         if(.not.ok) return
@@ -1546,6 +2049,8 @@ pure logical function cheb_model_valid(model) result(valid)
   type(cheb_model), intent(in) :: model
   integer :: degree
   valid=.false.; degree=model%effective_degree
+  if(.not.polynomial_supported(model%basis)) return
+  if(model%basis==POLY_HERMITE_MAXWELLIAN.and.model%representation/=CHEB_DIRECT) return
   if(model%fit_status/=CHEB_SUCCESS.and.model%fit_status/=CHEB_REDUCED) return
   if(degree<0.or.degree>model%requested_degree) return
   if(degree==huge(0)) return
@@ -1708,7 +2213,7 @@ double complex function eval_fit(is,iperp,ppar_valC,dfpar,status,value_status,de
   !! by the subroutine [[determine_param_fit(subroutine)]].
 
         use alps_var, only : fit_type, pp, param_fit, n_fits, gamma_rel,nspec,relativistic
-        use alps_var, only : ACmethod, poly_kind
+        use alps_var, only : ACmethod, poly_basis_id
 		use alps_io, only : alps_error,alps_continuation_error
 	use alps_distribution_analyt, only : distribution_analyt
  use, intrinsic :: ieee_arithmetic, only: ieee_value,ieee_quiet_nan
@@ -1911,8 +2416,7 @@ case (2)
    ! Native models are the only NR method-2 representation. In particular,
    ! an inactive/missing collection must never fall back to coefficient data.
    cheb_status=CHEB_INVALID_MODEL
-   ! We intend to add other functional forms later.
-   if(poly_kind(is)/=1)cheb_status=CHEB_INVALID_REPRESENTATION
+   if(.not.polynomial_supported(poly_basis_id(is)))cheb_status=CHEB_INVALID_REPRESENTATION
    eval_fit=cmplx(ieee_value(0.d0,ieee_quiet_nan),ieee_value(0.d0,ieee_quiet_nan),kind(1.d0))
    if(present(dfpar))dfpar=eval_fit
    if(present(value_status))value_status=cheb_status

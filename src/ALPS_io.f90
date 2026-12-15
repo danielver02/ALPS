@@ -35,8 +35,9 @@ module alps_io
   private :: get_runname, get_indexed_namelist_unit
   private :: input_unit_exist, input_unit
   private :: map_read, solution_read, spec_read, scan_read, bM_read
-  private :: poly_read, relativistic_params_read, fitting_params_read
+  public :: poly_read
   private :: array_params_read
+  private :: poly_input_error, relativistic_params_read, fitting_params_read
   public  :: init_param, read_f0, get_unused_unit, alps_error
   public :: output_time, display_credits, isnancheck
   public :: alps_continuation_error
@@ -45,7 +46,7 @@ contains
 
 
   subroutine alps_continuation_error(species,row,status,u,nonrelativistic)
-    !! Report a failed Chebyshev continuation evaluation and terminate all MPI ranks.
+    !! Report a failed polynomial continuation evaluation and terminate all MPI ranks.
     !! Called by eval_fit when its caller omits the optional status output and the
     !! evaluator reports a non-success status, such as an unavailable row, invalid
     !! model, or overflow/underflow while reconstructing the distribution or derivative.
@@ -56,7 +57,7 @@ contains
     !! The calling rank writes to stdout. MPI_Abort stops the entire communicator
     !! so other ranks cannot remain blocked in collectives, and a failed evaluation
     !! cannot silently enter the dispersion calculation as a zero contribution.
-    use alps_var, only : proc0,unit_error,ierror
+    use alps_var, only : proc0,unit_error,ierror,poly_basis_id,POLY_LEGENDRE,POLY_HERMITE,POLY_HERMITE_MAXWELLIAN
     use mpi
     implicit none
     integer, intent(in) :: species,row,status
@@ -64,10 +65,19 @@ contains
     logical, intent(in), optional :: nonrelativistic
     character(80) :: label
     character(8) :: row_label
-    label='ERROR: relativistic Chebyshev continuation:';row_label=' igamma='
+    character(18) :: family
+    family='Chebyshev'
+    if(allocated(poly_basis_id)) then
+       if(species>0.and.species<=size(poly_basis_id)) then
+          if(poly_basis_id(species)==POLY_LEGENDRE) family='Legendre'
+          if(poly_basis_id(species)==POLY_HERMITE) family='Hermite'
+          if(poly_basis_id(species)==POLY_HERMITE_MAXWELLIAN) family='hermite_maxwellian'
+       endif
+    endif
+    label='ERROR: relativistic '//trim(family)//' continuation:';row_label=' igamma='
     if(present(nonrelativistic)) then
        if(nonrelativistic) then
-          label='ERROR: nonrelativistic Chebyshev continuation:';row_label=' iperp='
+          label='ERROR: nonrelativistic '//trim(family)//' continuation:';row_label=' iperp='
        endif
     endif
     write(*,'(a,3(a,i0),a,2es24.15)') trim(label), &
@@ -75,7 +85,7 @@ contains
     if(proc0) write(unit_error,'(a,3(a,i0),a,2es24.15)') trim(label), &
          ' species=',species,trim(row_label),row,' status=',status,' u=',u
     call mpi_abort(MPI_COMM_WORLD,max(1,status),ierror)
-    error stop 'relativistic Chebyshev continuation failed'
+    error stop 'polynomial continuation failed'
   end subroutine alps_continuation_error
 
 
@@ -94,10 +104,12 @@ contains
     use alps_var, only : scan_option, n_scan, scan, relativistic, logfit, usebM
     use alps_var, only : n_fits, use_array
     use alps_var, only : bMnmaxs, bMBessel_zeros, bMbetas, bMalphas, bMpdrifts
-    use alps_var, only : ACmethod, poly_kind, poly_order
+    use alps_var, only : ACmethod, poly_basis_id, poly_order, POLY_INACTIVE, POLY_CHEBYSHEV, poly_basis_names
+    use alps_var, only : POLY_HERMITE, POLY_HERMITE_MAXWELLIAN, poly_mapping
     use alps_var, only : secant_method, poly_derivative_type
     implicit none
 
+    logical, allocatable :: explicit_direct(:)
     integer :: ik
     !!Solution index for iterating [[(solution_read(subroutine)]].
 
@@ -201,7 +213,8 @@ contains
 
     !Basis Function Parameters:
     allocate(ACmethod(1:nspec)); ACmethod = 1
-    allocate(poly_kind(1:nspec)); poly_kind = 0
+    allocate(poly_mapping(2,nspec),explicit_direct(nspec)); poly_mapping=0.d0
+    allocate(poly_basis_id(1:nspec)); poly_basis_id = POLY_INACTIVE
     allocate(poly_order(1:nspec)); poly_order = 0
     ! Methods 0/1 require finite differences; poly_read sets the method-2 default.
     allocate(poly_derivative_type(1:nspec)); poly_derivative_type = 0
@@ -210,7 +223,7 @@ contains
     do is = 1, nspec
        unit=input_unit_no
        call get_indexed_namelist_unit (unit, "spec", is)
-       call spec_read(is)
+       call spec_read(is,explicit_direct(is))
        if (usebM(is).and.relativistic(is)) &
             call rel_input_error(is,'use_bM=T with relat=T is unsupported; analytic bimaxwellian species require relat=F.')
        write(*,'(a,i3,a)')'Species ',is,' : '
@@ -313,7 +326,7 @@ contains
              enddo
           case (2)
              call get_indexed_namelist_unit (unit, "poly_spec", is)
-             call poly_read(is)
+             call poly_read(is,unit,explicit_direct(is))
              if (relativistic(is)) then
                 if (.not.logfit(is)) then
                    call rel_input_error(is, &
@@ -325,13 +338,14 @@ contains
                         'relativistic method 2 requires a positive requested polynomial degree.')
                 endif
              endif
-             select case (poly_kind(is))
-             case (1)
-                write(*,'(a,i0,a,i0)')&
-                     'Chebyshev representation of order ',poly_order(is),' for species ',is
-             case default
-                call alps_error(10)
-             end select
+             if(poly_basis_id(is)==POLY_HERMITE_MAXWELLIAN) then
+                write(*,'(a,i0,a,i0,a,2es16.7)') 'hermite_maxwellian order ',poly_order(is), &
+                     ' for species ',is,' center and scale ',poly_mapping(:,is)
+             else
+                write(*,'(2a,i0,a,i0)') trim(merge('Hermite  ',merge('Chebyshev','Legendre ', &
+                     poly_basis_id(is)==POLY_CHEBYSHEV),poly_basis_id(is)==POLY_HERMITE)), &
+                     ' representation of order ',poly_order(is),' for species ',is
+             endif
              close(unit)
           end select
        endif
@@ -695,7 +709,7 @@ contains
 
 
 
-  subroutine spec_read(is)
+  subroutine spec_read(is,explicit_direct)
     !!Subroutine for reading in species parameters
     use alps_var, only : ns, qs, ms, n_fits
     use alps_var, only : relativistic, logfit, usebM
@@ -723,6 +737,7 @@ contains
     logical :: relat=.false.
     !! Treat species as non-relativistic or relativistic.
 
+    logical, intent(out) :: explicit_direct
     logical :: log_fit=.true.
     !! Use linear or \(\log_{10}\) fitting routine.
 
@@ -736,50 +751,96 @@ contains
     n_fits(is)=ff; relativistic(is)=relat
     logfit(is)=log_fit; usebM(is)=use_bM
     ACmethod(is)=AC_method
+    ! Probe only a possible direct fit. The isolated group must set F even
+    ! when seeded with T. Restore the legacy saved flag for later species.
+    explicit_direct=.false.
+    if(.not.logfit(is).and.ACmethod(is)==2) then
+       rewind(unit)
+       log_fit=.true.
+       read(unit,nml=spec)
+       explicit_direct=.not.log_fit
+       log_fit=logfit(is)
+    endif
   end subroutine spec_read
 
-  subroutine poly_read(is)
-    !!Reads in Polynomial Basis Function Parameters
-    use alps_var, only : poly_kind, poly_order
-    use alps_var, only : poly_derivative_type, unit_error
+  subroutine poly_input_error(is,message)
+    use alps_var, only : unit_error
+    integer, intent(in) :: is
+    character(*), intent(in) :: message
+
+    write(*,'(a,i0,2a)') 'ERROR: species ',is,': ',trim(message)
+    write(unit_error,'(a,i0,2a)') 'ERROR: species ',is,': ',trim(message)
+    call alps_error(10)
+  end subroutine poly_input_error
+
+
+  subroutine poly_read(is,input,explicit_direct)
+    !! Read one de-indexed polynomial group. Only init_param selects operational kernels.
+    use alps_var, only : poly_basis_id, poly_order, poly_derivative_type, poly_basis_names, &
+         POLY_INACTIVE, POLY_CHEBYSHEV, unit_error, POLY_HERMITE_MAXWELLIAN, poly_mapping, relativistic
+    use, intrinsic :: ieee_arithmetic
     implicit none
-
-    integer,intent(in) :: is
-    !!Species index.
-
-    integer :: kind
-    !! Selection of Orthogonal Basis Function
-    !! 1) Chebyshev polynomials
-
-    integer :: order
-    !! Maximum order of Polynomial
-
-    integer :: read_status
+    logical, optional, intent(in) :: explicit_direct
+    double precision :: p_center,p_scale
+    integer, intent(in) :: is,input
+    integer :: order,derivative_type,read_status,i,c
     character(256) :: read_message
+    character(4096) :: poly_basis
 
-    integer :: derivative_type
-    !! Kind of derivative for analytic continuation evaluation
+    namelist /poly_spec/ poly_basis, order, derivative_type, p_center, p_scale
 
-    nameList /poly_spec/ &
-         kind, order, derivative_type
+    p_center=ieee_value(0.d0,ieee_quiet_nan)
+    p_scale=p_center
+    order=-1
+    poly_mapping(:,is)=0.d0
 
-   derivative_type=1
-   
-    read(unit=unit,nml=poly_spec,iostat=read_status,iomsg=read_message)
+    poly_basis=poly_basis_names(POLY_CHEBYSHEV)
+    derivative_type=1
+    read(unit=input,nml=poly_spec,iostat=read_status,iomsg=read_message)
     if(read_status/=0) then
        if(index(read_message,'log_max')>0) then
           write(*,'(a)') 'ERROR: log_max is no longer supported in &poly_spec.'
           write(unit_error,'(a)') 'ERROR: log_max is no longer supported in &poly_spec.'
+          call alps_error(10)
+       elseif(index(read_message,'kind')>0) then
+          call poly_input_error(is,"'kind' has been removed. Replace kind=1 with poly_basis='chebyshev' or omit poly_basis.")
        else
-          write(*,'(a,i0,2a)') 'ERROR: invalid &poly_spec for species ',is,': ',trim(read_message)
-          write(unit_error,'(a,i0,2a)') 'ERROR: invalid &poly_spec for species ',is,': ',trim(read_message)
+          call poly_input_error(is,'invalid &poly_spec: '//trim(read_message))
        endif
-       call alps_error(10)
     endif
-    poly_kind(is)=kind
+
+    do i=1,len_trim(poly_basis)
+       c=iachar(poly_basis(i:i))
+       if(c>=65.and.c<=90) poly_basis(i:i)=achar(c+32)
+       if(c==9) poly_basis(i:i)=' '
+    enddo
+    poly_basis_id(is)=findloc(poly_basis_names,trim(adjustl(poly_basis)),dim=1)
+    if(poly_basis_id(is)==POLY_INACTIVE) &
+         call poly_input_error(is,"invalid poly_basis '"//trim(poly_basis)//"'.")
+    if(poly_basis_id(is)==POLY_HERMITE_MAXWELLIAN) then
+       if(present(explicit_direct)) then
+          if(relativistic(is)) call poly_input_error(is,"hermite_maxwellian requires nonrelativistic operation (relat=F).")
+          if(.not.explicit_direct) call poly_input_error(is,"hermite_maxwellian requires explicit log_fit=F in &spec_j.")
+       endif
+       if(.not.ieee_is_finite(p_center)) call poly_input_error(is,"hermite_maxwellian requires finite p_center.")
+       if(.not.ieee_is_finite(p_scale)) call poly_input_error(is,"hermite_maxwellian requires finite positive p_scale.")
+       if(p_scale<=0.d0) call poly_input_error(is,"hermite_maxwellian requires positive p_scale.")
+       if(order<0) call poly_input_error(is,"hermite_maxwellian requires order >= 0.")
+       poly_mapping(:,is)=[p_center,p_scale]
+    elseif(present(explicit_direct)) then
+       ! Production units contain one group. A second seed distinguishes
+       ! an omitted field from a supplied NaN, without parsing namelist text.
+       if(.not.ieee_is_nan(p_center).or..not.ieee_is_nan(p_scale)) &
+            call poly_input_error(is,"p_center and p_scale require hermite_maxwellian.")
+       rewind(input)
+       p_center=0.d0
+       p_scale=0.d0
+       read(input,nml=poly_spec)
+       if(ieee_is_nan(p_center).or.ieee_is_nan(p_scale)) &
+            call poly_input_error(is,"p_center and p_scale require hermite_maxwellian.")
+    endif
     poly_order(is)=order
     poly_derivative_type(is)=derivative_type
-
   end subroutine poly_read
 
   subroutine bM_read(is)
@@ -1205,6 +1266,7 @@ subroutine get_indexed_namelist_unit (unit, nml, index_in)
   write (line, *) index_in
   line = nml//"_"//trim(adjustl(line))
   in_file = input_unit_exist(trim(line), exist)
+  if (.not.exist.and.nml=="poly_spec") call poly_input_error(index_in,"missing required &"//trim(line))
 
   if (exist) then
      iunit = input_unit(trim(line))
@@ -1407,7 +1469,7 @@ function input_unit_exist (nml,exist)
 
   subroutine alps_error(error_id)
     !!Error catching subroutine.
-    use alps_var, only : ierror,unit_error,nproc,scan_option
+    use alps_var, only : ierror,unit_error,nproc,scan_option,poly_basis_names
     use mpi
 
     implicit none
@@ -1465,8 +1527,8 @@ function input_unit_exist (nml,exist)
           write(unit_error,'(a)')&
                'ERROR: All roots diverged. Adjustment of initial guesses or step width may resolve this problem.'
        case(10) !seen by proc0
-          write (*,'(a)') "ERROR: Unspecified Orthogonal Representation."
-          write(unit_error,'(a)') "ERROR: Unspecified Orthogonal Representation."
+          write (*,'(a,*(1x,a))') 'Recognized poly_basis names:',poly_basis_names
+          write(unit_error,'(a,*(1x,a))') 'Recognized poly_basis names:',poly_basis_names
       case(11) !seen by proc0
           write (*,'(a)') &
             "ERROR: Polynomial Analytic derivative unavailable for this AC method "

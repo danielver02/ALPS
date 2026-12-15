@@ -111,7 +111,7 @@ use_bM=F !numerically integrate array (F) or use bi-Maxwellian/cold-plasma (T)
 
 !Characteristics of Basis Function Representation
 &poly_spec_1
-kind=1         !Kind of Orthogonal Basis Function (see documentation)
+poly_basis='chebyshev'
 order=30       !Maximum Order of Basis Function
 /
 
@@ -150,7 +150,7 @@ use_bM=F       !numerically integrate array (F) or use bi-Maxwellian/cold-plasma
 
 !Characteristics of Basis Function Representation
 &poly_spec_2
-kind=1         !Kind of Orthogonal Basis Function (see documentation)
+poly_basis='chebyshev'
 order=30       !Maximum Order of Basis Function
 /
 
@@ -189,7 +189,7 @@ use_bM=F       !numerically integrate array (F) or use bi-Maxwellian/cold-plasma
 
 !Characteristics of Basis Function Representation
 &poly_spec_2
-kind=1         !Kind of Orthogonal Basis Function (see documentation)
+poly_basis='chebyshev'
 order=30       !Maximum Order of Basis Function
 /
 

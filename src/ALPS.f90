@@ -40,11 +40,11 @@ program alps
   !! or [[om_double_scan(subroutine)]]
 
   integer :: rel_cheb_status
-  !! Status returned by relativistic Chebyshev initialization on rank 0.
+  !! Status returned by relativistic polynomial initialization on rank 0.
   !! CHEB_SUCCESS allows startup fitting to proceed when NR initialization also succeeds.
 
   integer :: nr_cheb_status
-  !! Status of native nonrelativistic Chebyshev initialization on rank 0,
+  !! Status of native nonrelativistic polynomial initialization on rank 0,
   !! then of collective model transfer and activation on all ranks.
   !! A non-success status after collective initialization aborts the MPI communicator.
 
@@ -121,9 +121,9 @@ program alps
      call complete_nr_cheb_initialization(nr_cheb_status)
      if(nr_cheb_status/=CHEB_SUCCESS) then
         if(proc0)write(*,'(a,i0)') &
-             'ERROR: native NR Chebyshev initialization/transfer failed; status=',nr_cheb_status
+             'ERROR: native NR polynomial initialization/transfer failed; status=',nr_cheb_status
         call mpi_abort(MPI_COMM_WORLD,nr_cheb_status,ierror)
-        error stop 'native NR Chebyshev initialization failed'
+        error stop 'native NR polynomial initialization failed'
      endif
 
   endif !end of use_array loop
