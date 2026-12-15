@@ -167,7 +167,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~7"></span>
+              <span class="anchor" id="variable-a~10"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -197,7 +197,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~14"></span>
+              <span class="anchor" id="variable-value~18"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -212,7 +212,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ok~13"></span>
+              <span class="anchor" id="variable-ok~24"></span>
               logical,
             </td>
 <td>intent(out)</td>
@@ -360,593 +360,650 @@ implementation in a submodule of an interface in a parent module.
 <!-- Title: proc~~cheb_complex_add~~CalledByGraph Pages: 1 -->
 <svg id="proccheb_complex_addCalledByGraph" width="641pt" height="97pt"
  viewBox="0.00 0.00 641.00 97.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="proc~~cheb_complex_add~~CalledByGraph" class="graph" transform="scale(0.291724 0.291724) rotate(0) translate(4 327.27)">
+<g id="proc~~cheb_complex_add~~CalledByGraph" class="graph" transform="scale(0.274895 0.274895) rotate(0) translate(4 349.27)">
 <title>proc~~cheb_complex_add~~CalledByGraph</title>
-<polygon fill="white" stroke="none" points="-4,4 -4,-327.27 2193.28,-327.27 2193.28,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-349.27 2327.8,-349.27 2327.8,4 -4,4"/>
 <!-- proc~cheb_complex_add -->
 <g id="proc~~cheb_complex_add~~CalledByGraph_node1" class="node">
 <title>proc~cheb_complex_add</title>
-<polygon fill="none" stroke="black" points="2189.28,-44.27 2075.76,-44.27 2075.76,-20 2189.28,-20 2189.28,-44.27"/>
-<text xml:space="preserve" text-anchor="middle" x="2132.52" y="-28.53" font-family="Helvetica,sans-Serif" font-size="10.50">cheb_complex_add</text>
+<polygon fill="none" stroke="black" points="2323.8,-66.27 2210.28,-66.27 2210.28,-42 2323.8,-42 2323.8,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="2267.04" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50">cheb_complex_add</text>
 </g>
 <!-- proc~cheb_clenshaw -->
 <g id="proc~~cheb_complex_add~~CalledByGraph_node2" class="node">
 <title>proc~cheb_clenshaw</title>
 <g id="a_proc~~cheb_complex_add~~CalledByGraph_node2"><a xlink:href="../proc/cheb_clenshaw.html" xlink:title="cheb_clenshaw">
-<polygon fill="#d9534f" stroke="#d9534f" points="2039.76,-44.27 1947.24,-44.27 1947.24,-20 2039.76,-20 2039.76,-44.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1993.5" y="-28.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_clenshaw</text>
+<polygon fill="#d9534f" stroke="#d9534f" points="2163.78,-108.27 2071.26,-108.27 2071.26,-84 2163.78,-84 2163.78,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="2117.52" y="-92.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_clenshaw</text>
 </a>
 </g>
 </g>
 <!-- proc~cheb_clenshaw&#45;&gt;proc~cheb_complex_add -->
 <g id="proc~~cheb_complex_add~~CalledByGraph_edge1" class="edge">
 <title>proc~cheb_clenshaw&#45;&gt;proc~cheb_complex_add</title>
-<path fill="none" stroke="#000000" d="M2040.13,-32.13C2047.85,-32.13 2056.02,-32.13 2064.16,-32.13"/>
-<polygon fill="#000000" stroke="#000000" points="2064.09,-35.64 2074.09,-32.14 2064.09,-28.64 2064.09,-35.64"/>
+<path fill="none" stroke="#000000" d="M2162.78,-83.53C2177.95,-79.21 2195.11,-74.33 2211.03,-69.8"/>
+<polygon fill="#000000" stroke="#000000" points="2211.7,-73.25 2220.35,-67.14 2209.78,-66.51 2211.7,-73.25"/>
+</g>
+<!-- proc~hermite_clenshaw -->
+<g id="proc~~cheb_complex_add~~CalledByGraph_node3" class="node">
+<title>proc~hermite_clenshaw</title>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node3"><a xlink:href="../proc/hermite_clenshaw.html" xlink:title="hermite_clenshaw">
+<polygon fill="#d9534f" stroke="#d9534f" points="2171.66,-66.27 2063.39,-66.27 2063.39,-42 2171.66,-42 2171.66,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="2117.52" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hermite_clenshaw</text>
+</a>
+</g>
+</g>
+<!-- proc~hermite_clenshaw&#45;&gt;proc~cheb_complex_add -->
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge2" class="edge">
+<title>proc~hermite_clenshaw&#45;&gt;proc~cheb_complex_add</title>
+<path fill="none" stroke="#000000" d="M2171.78,-54.13C2180.48,-54.13 2189.6,-54.13 2198.59,-54.13"/>
+<polygon fill="#000000" stroke="#000000" points="2198.36,-57.64 2208.36,-54.14 2198.36,-50.64 2198.36,-57.64"/>
+</g>
+<!-- proc~legendre_clenshaw -->
+<g id="proc~~cheb_complex_add~~CalledByGraph_node4" class="node">
+<title>proc~legendre_clenshaw</title>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node4"><a xlink:href="../proc/legendre_clenshaw.html" xlink:title="legendre_clenshaw">
+<polygon fill="#d9534f" stroke="#d9534f" points="2174.28,-24.27 2060.76,-24.27 2060.76,0 2174.28,0 2174.28,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="2117.52" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">legendre_clenshaw</text>
+</a>
+</g>
+</g>
+<!-- proc~legendre_clenshaw&#45;&gt;proc~cheb_complex_add -->
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge3" class="edge">
+<title>proc~legendre_clenshaw&#45;&gt;proc~cheb_complex_add</title>
+<path fill="none" stroke="#000000" d="M2162.78,-24.74C2177.95,-29.06 2195.11,-33.94 2211.03,-38.47"/>
+<polygon fill="#000000" stroke="#000000" points="2209.78,-41.76 2220.35,-41.13 2211.7,-35.02 2209.78,-41.76"/>
+</g>
+<!-- proc~series_value -->
+<g id="proc~~cheb_complex_add~~CalledByGraph_node5" class="node">
+<title>proc~series_value</title>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node5"><a xlink:href="../proc/series_value.html" xlink:title="series_value">
+<polygon fill="#d9534f" stroke="#d9534f" points="2024.76,-66.27 1947.24,-66.27 1947.24,-42 2024.76,-42 2024.76,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1986" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">series_value</text>
+</a>
+</g>
+</g>
+<!-- proc~series_value&#45;&gt;proc~cheb_clenshaw -->
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge4" class="edge">
+<title>proc~series_value&#45;&gt;proc~cheb_clenshaw</title>
+<path fill="none" stroke="#000000" d="M2025.16,-66.51C2038.23,-70.75 2053.05,-75.55 2066.9,-80.04"/>
+<polygon fill="#000000" stroke="#000000" points="2065.7,-83.34 2076.3,-83.09 2067.86,-76.68 2065.7,-83.34"/>
+</g>
+<!-- proc~series_value&#45;&gt;proc~hermite_clenshaw -->
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge5" class="edge">
+<title>proc~series_value&#45;&gt;proc~hermite_clenshaw</title>
+<path fill="none" stroke="#000000" d="M2025.16,-54.13C2033.55,-54.13 2042.67,-54.13 2051.79,-54.13"/>
+<polygon fill="#000000" stroke="#000000" points="2051.77,-57.64 2061.77,-54.14 2051.76,-50.64 2051.77,-57.64"/>
+</g>
+<!-- proc~series_value&#45;&gt;proc~legendre_clenshaw -->
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge6" class="edge">
+<title>proc~series_value&#45;&gt;proc~legendre_clenshaw</title>
+<path fill="none" stroke="#000000" d="M2025.16,-41.76C2038.23,-37.52 2053.05,-32.72 2066.9,-28.23"/>
+<polygon fill="#000000" stroke="#000000" points="2067.86,-31.59 2076.3,-25.18 2065.7,-24.93 2067.86,-31.59"/>
 </g>
 <!-- proc~cheb_polynomial_complex -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node3" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node6" class="node">
 <title>proc~cheb_polynomial_complex</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node3"><a xlink:href="../proc/cheb_polynomial_complex.html" xlink:title="cheb_polynomial_complex">
-<polygon fill="#d9534f" stroke="#d9534f" points="1911.24,-83.27 1758.72,-83.27 1758.72,-59 1911.24,-59 1911.24,-83.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1834.98" y="-67.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_polynomial_complex</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node6"><a xlink:href="../proc/cheb_polynomial_complex.html" xlink:title="cheb_polynomial_complex">
+<polygon fill="#d9534f" stroke="#d9534f" points="1911.24,-105.27 1758.72,-105.27 1758.72,-81 1911.24,-81 1911.24,-105.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1834.98" y="-89.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_polynomial_complex</text>
 </a>
 </g>
 </g>
-<!-- proc~cheb_polynomial_complex&#45;&gt;proc~cheb_clenshaw -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge2" class="edge">
-<title>proc~cheb_polynomial_complex&#45;&gt;proc~cheb_clenshaw</title>
-<path fill="none" stroke="#000000" d="M1886.37,-58.58C1902.19,-54.64 1919.77,-50.26 1936,-46.21"/>
-<polygon fill="#000000" stroke="#000000" points="1936.65,-49.66 1945.51,-43.84 1934.96,-42.87 1936.65,-49.66"/>
+<!-- proc~cheb_polynomial_complex&#45;&gt;proc~series_value -->
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge7" class="edge">
+<title>proc~cheb_polynomial_complex&#45;&gt;proc~series_value</title>
+<path fill="none" stroke="#000000" d="M1883.95,-80.58C1900.7,-76.2 1919.51,-71.27 1936.32,-66.88"/>
+<polygon fill="#000000" stroke="#000000" points="1936.78,-70.37 1945.57,-64.45 1935.01,-63.6 1936.78,-70.37"/>
 </g>
 <!-- proc~cheb_residual_diagnostics -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node4" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node7" class="node">
 <title>proc~cheb_residual_diagnostics</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node4"><a xlink:href="../proc/cheb_residual_diagnostics.html" xlink:title="cheb_residual_diagnostics">
-<polygon fill="#d9534f" stroke="#d9534f" points="1111.14,-24.27 960.87,-24.27 960.87,0 1111.14,0 1111.14,-24.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1036" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_residual_diagnostics</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node7"><a xlink:href="../proc/cheb_residual_diagnostics.html" xlink:title="cheb_residual_diagnostics">
+<polygon fill="#d9534f" stroke="#d9534f" points="1111.14,-46.27 960.87,-46.27 960.87,-22 1111.14,-22 1111.14,-46.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1036.01" y="-30.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_residual_diagnostics</text>
 </a>
 </g>
 </g>
-<!-- proc~cheb_residual_diagnostics&#45;&gt;proc~cheb_clenshaw -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge3" class="edge">
-<title>proc~cheb_residual_diagnostics&#45;&gt;proc~cheb_clenshaw</title>
-<path fill="none" stroke="#000000" d="M1111.48,-12.14C1166.62,-12.14 1243.58,-12.14 1311.17,-12.13 1311.17,-12.13 1311.17,-12.13 1653.83,-12.13 1753.08,-12.14 1868.4,-20.8 1935.64,-26.72"/>
-<polygon fill="#000000" stroke="#000000" points="1935.03,-30.18 1945.3,-27.59 1935.65,-23.21 1935.03,-30.18"/>
+<!-- proc~cheb_residual_diagnostics&#45;&gt;proc~series_value -->
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge8" class="edge">
+<title>proc~cheb_residual_diagnostics&#45;&gt;proc~series_value</title>
+<path fill="none" stroke="#000000" d="M1111.48,-34.14C1166.62,-34.14 1243.58,-34.14 1311.17,-34.13 1311.17,-34.13 1311.17,-34.13 1653.84,-34.13 1754.09,-34.14 1871.1,-43.38 1935.74,-49.3"/>
+<polygon fill="#000000" stroke="#000000" points="1935.01,-52.75 1945.29,-50.19 1935.66,-45.78 1935.01,-52.75"/>
 </g>
 <!-- interface~cheb_evaluate_polynomial -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node5" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node8" class="node">
 <title>interface~cheb_evaluate_polynomial</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node5"><a xlink:href="../interface/cheb_evaluate_polynomial.html" xlink:title="cheb_evaluate_polynomial">
-<polygon fill="#a7506f" stroke="#a7506f" points="1546.95,-83.27 1392.93,-83.27 1392.93,-59 1546.95,-59 1546.95,-83.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1469.94" y="-67.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate_polynomial</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node8"><a xlink:href="../interface/cheb_evaluate_polynomial.html" xlink:title="cheb_evaluate_polynomial">
+<polygon fill="#a7506f" stroke="#a7506f" points="1546.95,-105.27 1392.93,-105.27 1392.93,-81 1546.95,-81 1546.95,-105.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1469.94" y="-89.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate_polynomial</text>
 </a>
 </g>
 </g>
 <!-- interface~cheb_evaluate_polynomial&#45;&gt;proc~cheb_polynomial_complex -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge6" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge11" class="edge">
 <title>interface~cheb_evaluate_polynomial&#45;&gt;proc~cheb_polynomial_complex</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1547.16,-69.59C1559.13,-69.4 1571.38,-69.24 1582.95,-69.13 1645.07,-68.58 1660.6,-68.58 1722.72,-69.13 1730.53,-69.21 1738.65,-69.3 1746.79,-69.42"/>
-<polygon fill="#000000" stroke="#000000" points="1746.71,-72.92 1756.76,-69.57 1746.81,-65.92 1746.71,-72.92"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1547.16,-91.59C1559.13,-91.4 1571.38,-91.24 1582.95,-91.13 1645.07,-90.58 1660.6,-90.58 1722.72,-91.13 1730.53,-91.21 1738.65,-91.3 1746.79,-91.42"/>
+<polygon fill="#000000" stroke="#000000" points="1746.71,-94.92 1756.76,-91.57 1746.81,-87.92 1746.71,-94.92"/>
 </g>
 <!-- proc~cheb_polynomial_real -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node8" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node11" class="node">
 <title>proc~cheb_polynomial_real</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node8"><a xlink:href="../proc/cheb_polynomial_real.html" xlink:title="cheb_polynomial_real">
-<polygon fill="#d9534f" stroke="#d9534f" points="1716.72,-102.27 1588.95,-102.27 1588.95,-78 1716.72,-78 1716.72,-102.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1652.83" y="-86.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_polynomial_real</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node11"><a xlink:href="../proc/cheb_polynomial_real.html" xlink:title="cheb_polynomial_real">
+<polygon fill="#d9534f" stroke="#d9534f" points="1716.72,-124.27 1588.95,-124.27 1588.95,-100 1716.72,-100 1716.72,-124.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1652.84" y="-108.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_polynomial_real</text>
 </a>
 </g>
 </g>
 <!-- interface~cheb_evaluate_polynomial&#45;&gt;proc~cheb_polynomial_real -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge11" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge16" class="edge">
 <title>interface~cheb_evaluate_polynomial&#45;&gt;proc~cheb_polynomial_real</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1547.39,-79.17C1557.24,-80.2 1567.3,-81.26 1577.12,-82.29"/>
-<polygon fill="#000000" stroke="#000000" points="1576.67,-85.76 1586.99,-83.32 1577.41,-78.8 1576.67,-85.76"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1547.39,-101.17C1557.24,-102.2 1567.3,-103.26 1577.12,-104.29"/>
+<polygon fill="#000000" stroke="#000000" points="1576.67,-107.76 1586.99,-105.32 1577.41,-100.8 1576.67,-107.76"/>
 </g>
 <!-- proc~cheb_evaluate_complex -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node6" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node9" class="node">
 <title>proc~cheb_evaluate_complex</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node6"><a xlink:href="../proc/cheb_evaluate_complex.html" xlink:title="cheb_evaluate_complex">
-<polygon fill="#d9534f" stroke="#d9534f" points="1722.72,-144.27 1582.95,-144.27 1582.95,-120 1722.72,-120 1722.72,-144.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1652.83" y="-128.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate_complex</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node9"><a xlink:href="../proc/cheb_evaluate_complex.html" xlink:title="cheb_evaluate_complex">
+<polygon fill="#d9534f" stroke="#d9534f" points="1722.72,-166.27 1582.95,-166.27 1582.95,-142 1722.72,-142 1722.72,-166.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1652.84" y="-150.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate_complex</text>
 </a>
 </g>
 </g>
 <!-- proc~cheb_evaluate_complex&#45;&gt;proc~cheb_polynomial_complex -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge4" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge9" class="edge">
 <title>proc~cheb_evaluate_complex&#45;&gt;proc~cheb_polynomial_complex</title>
-<path fill="none" stroke="#000000" d="M1696.2,-119.58C1704.99,-116.87 1714.18,-113.97 1722.72,-111.13 1745.01,-103.73 1769.61,-94.96 1789.99,-87.51"/>
-<polygon fill="#000000" stroke="#000000" points="1790.93,-90.9 1799.11,-84.17 1788.52,-84.32 1790.93,-90.9"/>
+<path fill="none" stroke="#000000" d="M1696.2,-141.58C1704.99,-138.87 1714.18,-135.97 1722.72,-133.13 1745.01,-125.73 1769.61,-116.96 1789.99,-109.51"/>
+<polygon fill="#000000" stroke="#000000" points="1790.93,-112.9 1799.11,-106.17 1788.52,-106.32 1790.93,-112.9"/>
 </g>
 <!-- proc~cheb_fit_direct -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node7" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node10" class="node">
 <title>proc~cheb_fit_direct</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node7"><a xlink:href="../proc/cheb_fit_direct.html" xlink:title="cheb_fit_direct">
-<polygon fill="#d9534f" stroke="#d9534f" points="649.83,-24.27 561.06,-24.27 561.06,0 649.83,0 649.83,-24.27"/>
-<text xml:space="preserve" text-anchor="middle" x="605.44" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_fit_direct</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node10"><a xlink:href="../proc/cheb_fit_direct.html" xlink:title="cheb_fit_direct">
+<polygon fill="#d9534f" stroke="#d9534f" points="649.83,-46.27 561.06,-46.27 561.06,-22 649.83,-22 649.83,-46.27"/>
+<text xml:space="preserve" text-anchor="middle" x="605.45" y="-30.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_fit_direct</text>
 </a>
 </g>
 </g>
 <!-- proc~cheb_fit_direct&#45;&gt;proc~cheb_residual_diagnostics -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge7" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge12" class="edge">
 <title>proc~cheb_fit_direct&#45;&gt;proc~cheb_residual_diagnostics</title>
-<path fill="none" stroke="#000000" d="M650.29,-12.13C720.36,-12.13 858.85,-12.13 949.14,-12.13"/>
-<polygon fill="#000000" stroke="#000000" points="948.94,-15.64 958.94,-12.14 948.94,-8.64 948.94,-15.64"/>
+<path fill="none" stroke="#000000" d="M650.29,-34.13C720.36,-34.13 858.85,-34.13 949.14,-34.13"/>
+<polygon fill="#000000" stroke="#000000" points="948.94,-37.64 958.94,-34.14 948.94,-30.64 948.94,-37.64"/>
 </g>
 <!-- proc~cheb_polynomial_real&#45;&gt;proc~cheb_polynomial_complex -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge5" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge10" class="edge">
 <title>proc~cheb_polynomial_real&#45;&gt;proc~cheb_polynomial_complex</title>
-<path fill="none" stroke="#000000" d="M1717.09,-83.46C1726.82,-82.44 1737,-81.36 1747.13,-80.3"/>
-<polygon fill="#000000" stroke="#000000" points="1747.43,-83.78 1757,-79.25 1746.69,-76.82 1747.43,-83.78"/>
+<path fill="none" stroke="#000000" d="M1717.09,-105.46C1726.82,-104.44 1737,-103.36 1747.13,-102.3"/>
+<polygon fill="#000000" stroke="#000000" points="1747.43,-105.78 1757,-101.25 1746.69,-98.82 1747.43,-105.78"/>
 </g>
 <!-- interface~cheb_evaluate -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node9" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node12" class="node">
 <title>interface~cheb_evaluate</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node9"><a xlink:href="../interface/cheb_evaluate.html" xlink:title="cheb_evaluate">
-<polygon fill="#a7506f" stroke="#a7506f" points="1356.93,-184.27 1267.41,-184.27 1267.41,-160 1356.93,-160 1356.93,-184.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1312.17" y="-168.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node12"><a xlink:href="../interface/cheb_evaluate.html" xlink:title="cheb_evaluate">
+<polygon fill="#a7506f" stroke="#a7506f" points="1356.93,-206.27 1267.41,-206.27 1267.41,-182 1356.93,-182 1356.93,-206.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1312.17" y="-190.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate</text>
 </a>
 </g>
 </g>
 <!-- interface~cheb_evaluate&#45;&gt;proc~cheb_evaluate_complex -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge9" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge14" class="edge">
 <title>interface~cheb_evaluate&#45;&gt;proc~cheb_evaluate_complex</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1357.29,-170.08C1404.42,-167.54 1481.22,-162.35 1546.95,-153.13 1558.99,-151.45 1571.73,-149.25 1584.02,-146.91"/>
-<polygon fill="#000000" stroke="#000000" points="1584.53,-150.38 1593.67,-145.03 1583.19,-143.51 1584.53,-150.38"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1357.29,-192.08C1404.42,-189.54 1481.22,-184.35 1546.95,-175.13 1558.99,-173.45 1571.73,-171.25 1584.02,-168.91"/>
+<polygon fill="#000000" stroke="#000000" points="1584.53,-172.38 1593.67,-167.03 1583.19,-165.51 1584.53,-172.38"/>
 </g>
 <!-- proc~cheb_evaluate_real -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node10" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node13" class="node">
 <title>proc~cheb_evaluate_real</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node10"><a xlink:href="../proc/cheb_evaluate_real.html" xlink:title="cheb_evaluate_real">
-<polygon fill="#d9534f" stroke="#d9534f" points="1527.45,-144.27 1412.43,-144.27 1412.43,-120 1527.45,-120 1527.45,-144.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1469.94" y="-128.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate_real</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node13"><a xlink:href="../proc/cheb_evaluate_real.html" xlink:title="cheb_evaluate_real">
+<polygon fill="#d9534f" stroke="#d9534f" points="1527.45,-166.27 1412.43,-166.27 1412.43,-142 1527.45,-142 1527.45,-166.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1469.94" y="-150.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate_real</text>
 </a>
 </g>
 </g>
 <!-- interface~cheb_evaluate&#45;&gt;proc~cheb_evaluate_real -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge14" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge19" class="edge">
 <title>interface~cheb_evaluate&#45;&gt;proc~cheb_evaluate_real</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1357.39,-160.78C1373.4,-156.67 1391.76,-151.95 1408.91,-147.55"/>
-<polygon fill="#000000" stroke="#000000" points="1409.68,-150.97 1418.49,-145.09 1407.94,-144.19 1409.68,-150.97"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1357.39,-182.78C1373.4,-178.67 1391.76,-173.95 1408.91,-169.55"/>
+<polygon fill="#000000" stroke="#000000" points="1409.68,-172.97 1418.49,-167.09 1407.94,-166.19 1409.68,-172.97"/>
 </g>
 <!-- proc~cheb_evaluate_real&#45;&gt;proc~cheb_evaluate_complex -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge8" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge13" class="edge">
 <title>proc~cheb_evaluate_real&#45;&gt;proc~cheb_evaluate_complex</title>
-<path fill="none" stroke="#000000" d="M1527.68,-132.13C1541.55,-132.13 1556.66,-132.13 1571.4,-132.13"/>
-<polygon fill="#000000" stroke="#000000" points="1571.07,-135.64 1581.07,-132.14 1571.07,-128.64 1571.07,-135.64"/>
+<path fill="none" stroke="#000000" d="M1527.68,-154.13C1541.55,-154.13 1556.66,-154.13 1571.4,-154.13"/>
+<polygon fill="#000000" stroke="#000000" points="1571.07,-157.64 1581.07,-154.14 1571.07,-150.64 1571.07,-157.64"/>
 </g>
 <!-- proc~cheb_fit -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node11" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node14" class="node">
 <title>proc~cheb_fit</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node11"><a xlink:href="../proc/cheb_fit.html" xlink:title="cheb_fit">
-<polygon fill="#d9534f" stroke="#d9534f" points="517.05,-24.27 463.05,-24.27 463.05,0 517.05,0 517.05,-24.27"/>
-<text xml:space="preserve" text-anchor="middle" x="490.05" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_fit</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node14"><a xlink:href="../proc/cheb_fit.html" xlink:title="cheb_fit">
+<polygon fill="#d9534f" stroke="#d9534f" points="517.05,-46.27 463.05,-46.27 463.05,-22 517.05,-22 517.05,-46.27"/>
+<text xml:space="preserve" text-anchor="middle" x="490.05" y="-30.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_fit</text>
 </a>
 </g>
 </g>
 <!-- proc~cheb_fit&#45;&gt;proc~cheb_fit_direct -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge10" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge15" class="edge">
 <title>proc~cheb_fit&#45;&gt;proc~cheb_fit_direct</title>
-<path fill="none" stroke="#000000" d="M517.35,-12.13C527.07,-12.13 538.47,-12.13 549.77,-12.13"/>
-<polygon fill="#000000" stroke="#000000" points="549.45,-15.64 559.45,-12.14 549.45,-8.64 549.45,-15.64"/>
+<path fill="none" stroke="#000000" d="M517.35,-34.13C527.07,-34.13 538.47,-34.13 549.77,-34.13"/>
+<polygon fill="#000000" stroke="#000000" points="549.45,-37.64 559.45,-34.14 549.45,-30.64 549.45,-37.64"/>
 </g>
 <!-- proc~build_rel_cheb_rows -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node12" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node15" class="node">
 <title>proc~build_rel_cheb_rows</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node12"><a xlink:href="../proc/build_rel_cheb_rows.html" xlink:title="build_rel_cheb_rows">
-<polygon fill="#d9534f" stroke="#d9534f" points="414.16,-33.27 296.89,-33.27 296.89,-9 414.16,-9 414.16,-33.27"/>
-<text xml:space="preserve" text-anchor="middle" x="355.53" y="-17.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">build_rel_cheb_rows</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node15"><a xlink:href="../proc/build_rel_cheb_rows.html" xlink:title="build_rel_cheb_rows">
+<polygon fill="#d9534f" stroke="#d9534f" points="414.17,-55.27 296.9,-55.27 296.9,-31 414.17,-31 414.17,-55.27"/>
+<text xml:space="preserve" text-anchor="middle" x="355.53" y="-39.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">build_rel_cheb_rows</text>
 </a>
 </g>
 </g>
 <!-- proc~build_rel_cheb_rows&#45;&gt;proc~cheb_fit -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge15" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge20" class="edge">
 <title>proc~build_rel_cheb_rows&#45;&gt;proc~cheb_fit</title>
-<path fill="none" stroke="#000000" d="M414.66,-17.19C427.15,-16.34 440.03,-15.46 451.49,-14.69"/>
-<polygon fill="#000000" stroke="#000000" points="451.59,-18.19 461.33,-14.02 451.12,-11.2 451.59,-18.19"/>
+<path fill="none" stroke="#000000" d="M414.66,-39.19C427.15,-38.34 440.03,-37.46 451.49,-36.69"/>
+<polygon fill="#000000" stroke="#000000" points="451.59,-40.19 461.33,-36.02 451.12,-33.2 451.59,-40.19"/>
 </g>
 <!-- proc~eval_nr_cheb -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node13" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node16" class="node">
 <title>proc~eval_nr_cheb</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node13"><a xlink:href="../proc/eval_nr_cheb.html" xlink:title="eval_nr_cheb">
-<polygon fill="#d9534f" stroke="#d9534f" points="1230.28,-226.27 1148.26,-226.27 1148.26,-202 1230.28,-202 1230.28,-226.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1189.27" y="-210.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">eval_nr_cheb</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node16"><a xlink:href="../proc/eval_nr_cheb.html" xlink:title="eval_nr_cheb">
+<polygon fill="#d9534f" stroke="#d9534f" points="1230.29,-248.27 1148.27,-248.27 1148.27,-224 1230.29,-224 1230.29,-248.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1189.28" y="-232.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">eval_nr_cheb</text>
 </a>
 </g>
 </g>
 <!-- proc~eval_nr_cheb&#45;&gt;interface~cheb_evaluate -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge12" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge17" class="edge">
 <title>proc~eval_nr_cheb&#45;&gt;interface~cheb_evaluate</title>
-<path fill="none" stroke="#000000" d="M1226.55,-201.53C1238.38,-197.42 1251.7,-192.8 1264.2,-188.45"/>
-<polygon fill="#000000" stroke="#000000" points="1265.2,-191.81 1273.49,-185.22 1262.9,-185.2 1265.2,-191.81"/>
+<path fill="none" stroke="#000000" d="M1226.55,-223.53C1238.38,-219.42 1251.7,-214.8 1264.2,-210.45"/>
+<polygon fill="#000000" stroke="#000000" points="1265.2,-213.81 1273.49,-207.22 1262.9,-207.2 1265.2,-213.81"/>
 </g>
 <!-- proc~eval_rel_cheb -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node14" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node17" class="node">
 <title>proc~eval_rel_cheb</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node14"><a xlink:href="../proc/eval_rel_cheb.html" xlink:title="eval_rel_cheb">
-<polygon fill="#d9534f" stroke="#d9534f" points="1231.41,-184.27 1147.14,-184.27 1147.14,-160 1231.41,-160 1231.41,-184.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1189.27" y="-168.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">eval_rel_cheb</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node17"><a xlink:href="../proc/eval_rel_cheb.html" xlink:title="eval_rel_cheb">
+<polygon fill="#d9534f" stroke="#d9534f" points="1231.41,-206.27 1147.14,-206.27 1147.14,-182 1231.41,-182 1231.41,-206.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1189.28" y="-190.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">eval_rel_cheb</text>
 </a>
 </g>
 </g>
 <!-- proc~eval_rel_cheb&#45;&gt;interface~cheb_evaluate -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge13" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge18" class="edge">
 <title>proc~eval_rel_cheb&#45;&gt;interface~cheb_evaluate</title>
-<path fill="none" stroke="#000000" d="M1231.88,-172.13C1239.5,-172.13 1247.56,-172.13 1255.51,-172.13"/>
-<polygon fill="#000000" stroke="#000000" points="1255.5,-175.64 1265.5,-172.14 1255.5,-168.64 1255.5,-175.64"/>
+<path fill="none" stroke="#000000" d="M1231.88,-194.13C1239.5,-194.13 1247.56,-194.13 1255.51,-194.13"/>
+<polygon fill="#000000" stroke="#000000" points="1255.5,-197.64 1265.5,-194.14 1255.5,-190.64 1255.5,-197.64"/>
 </g>
 <!-- proc~initialize_nr_cheb_svd -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node15" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node18" class="node">
 <title>proc~initialize_nr_cheb_svd</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node15"><a xlink:href="../proc/initialize_nr_cheb_svd.html" xlink:title="initialize_nr_cheb_svd">
-<polygon fill="#d9534f" stroke="#d9534f" points="419.04,-75.27 292.02,-75.27 292.02,-51 419.04,-51 419.04,-75.27"/>
-<text xml:space="preserve" text-anchor="middle" x="355.53" y="-59.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">initialize_nr_cheb_svd</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node18"><a xlink:href="../proc/initialize_nr_cheb_svd.html" xlink:title="initialize_nr_cheb_svd">
+<polygon fill="#d9534f" stroke="#d9534f" points="419.04,-97.27 292.02,-97.27 292.02,-73 419.04,-73 419.04,-97.27"/>
+<text xml:space="preserve" text-anchor="middle" x="355.53" y="-81.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">initialize_nr_cheb_svd</text>
 </a>
 </g>
 </g>
 <!-- proc~initialize_nr_cheb_svd&#45;&gt;proc~cheb_fit -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge16" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge21" class="edge">
 <title>proc~initialize_nr_cheb_svd&#45;&gt;proc~cheb_fit</title>
-<path fill="none" stroke="#000000" d="M395.72,-50.51C403.49,-47.86 411.55,-44.99 419.04,-42.13 429.97,-37.96 441.72,-33.09 452.4,-28.5"/>
-<polygon fill="#000000" stroke="#000000" points="453.5,-31.84 461.27,-24.64 450.71,-25.42 453.5,-31.84"/>
+<path fill="none" stroke="#000000" d="M395.72,-72.51C403.49,-69.86 411.55,-66.99 419.04,-64.13 429.97,-59.96 441.72,-55.09 452.4,-50.5"/>
+<polygon fill="#000000" stroke="#000000" points="453.5,-53.84 461.27,-46.64 450.71,-47.42 453.5,-53.84"/>
 </g>
 <!-- proc~eval_fit -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node16" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node19" class="node">
 <title>proc~eval_fit</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node16"><a xlink:href="../proc/eval_fit.html" xlink:title="eval_fit">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="1063,-226.27 1009,-226.27 1009,-202 1063,-202 1063,-226.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1036" y="-210.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">eval_fit</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node19"><a xlink:href="../proc/eval_fit.html" xlink:title="eval_fit">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1063.01,-248.27 1009.01,-248.27 1009.01,-224 1063.01,-224 1063.01,-248.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1036.01" y="-232.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">eval_fit</text>
 </a>
 </g>
 </g>
 <!-- proc~eval_fit&#45;&gt;proc~eval_nr_cheb -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge18" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge23" class="edge">
 <title>proc~eval_fit&#45;&gt;proc~eval_nr_cheb</title>
-<path fill="none" stroke="#000000" d="M1063.35,-214.13C1083.52,-214.13 1111.97,-214.13 1136.63,-214.13"/>
-<polygon fill="#000000" stroke="#000000" points="1136.5,-217.64 1146.5,-214.14 1136.5,-210.64 1136.5,-217.64"/>
+<path fill="none" stroke="#000000" d="M1063.35,-236.13C1083.52,-236.13 1111.97,-236.13 1136.63,-236.13"/>
+<polygon fill="#000000" stroke="#000000" points="1136.5,-239.64 1146.5,-236.14 1136.5,-232.64 1136.5,-239.64"/>
 </g>
 <!-- proc~eval_fit&#45;&gt;proc~eval_rel_cheb -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge19" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge24" class="edge">
 <title>proc~eval_fit&#45;&gt;proc~eval_rel_cheb</title>
-<path fill="none" stroke="#000000" d="M1063.35,-206.82C1083.32,-201.28 1111.4,-193.48 1135.89,-186.68"/>
-<polygon fill="#000000" stroke="#000000" points="1136.68,-190.09 1145.38,-184.04 1134.81,-183.35 1136.68,-190.09"/>
+<path fill="none" stroke="#000000" d="M1063.35,-228.82C1083.32,-223.28 1111.4,-215.48 1135.89,-208.68"/>
+<polygon fill="#000000" stroke="#000000" points="1136.68,-212.09 1145.38,-206.04 1134.81,-205.35 1136.68,-212.09"/>
 </g>
 <!-- proc~initialize_nr_cheb_production -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node17" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node20" class="node">
 <title>proc~initialize_nr_cheb_production</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node17"><a xlink:href="../proc/initialize_nr_cheb_production.html" xlink:title="initialize_nr_cheb_production">
-<polygon fill="#d9534f" stroke="#d9534f" points="256.02,-76.27 90,-76.27 90,-52 256.02,-52 256.02,-76.27"/>
-<text xml:space="preserve" text-anchor="middle" x="173.01" y="-60.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">initialize_nr_cheb_production</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node20"><a xlink:href="../proc/initialize_nr_cheb_production.html" xlink:title="initialize_nr_cheb_production">
+<polygon fill="#d9534f" stroke="#d9534f" points="256.02,-98.27 90,-98.27 90,-74 256.02,-74 256.02,-98.27"/>
+<text xml:space="preserve" text-anchor="middle" x="173.01" y="-82.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">initialize_nr_cheb_production</text>
 </a>
 </g>
 </g>
 <!-- proc~initialize_nr_cheb_production&#45;&gt;proc~initialize_nr_cheb_svd -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge20" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge25" class="edge">
 <title>proc~initialize_nr_cheb_production&#45;&gt;proc~initialize_nr_cheb_svd</title>
-<path fill="none" stroke="#000000" d="M256.35,-63.68C264.34,-63.63 272.42,-63.59 280.33,-63.55"/>
-<polygon fill="#000000" stroke="#000000" points="280.28,-67.05 290.26,-63.49 280.24,-60.05 280.28,-67.05"/>
+<path fill="none" stroke="#000000" d="M256.35,-85.68C264.34,-85.63 272.42,-85.59 280.33,-85.55"/>
+<polygon fill="#000000" stroke="#000000" points="280.28,-89.05 290.26,-85.49 280.24,-82.05 280.28,-89.05"/>
 </g>
 <!-- proc~initialize_rel_cheb -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node18" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node21" class="node">
 <title>proc~initialize_rel_cheb</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node18"><a xlink:href="../proc/initialize_rel_cheb.html" xlink:title="initialize_rel_cheb">
-<polygon fill="#d9534f" stroke="#d9534f" points="226.02,-33.27 120,-33.27 120,-9 226.02,-9 226.02,-33.27"/>
-<text xml:space="preserve" text-anchor="middle" x="173.01" y="-17.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">initialize_rel_cheb</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node21"><a xlink:href="../proc/initialize_rel_cheb.html" xlink:title="initialize_rel_cheb">
+<polygon fill="#d9534f" stroke="#d9534f" points="226.02,-55.27 120,-55.27 120,-31 226.02,-31 226.02,-55.27"/>
+<text xml:space="preserve" text-anchor="middle" x="173.01" y="-39.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">initialize_rel_cheb</text>
 </a>
 </g>
 </g>
 <!-- proc~initialize_rel_cheb&#45;&gt;proc~build_rel_cheb_rows -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge17" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge22" class="edge">
 <title>proc~initialize_rel_cheb&#45;&gt;proc~build_rel_cheb_rows</title>
-<path fill="none" stroke="#000000" d="M226.22,-21.13C244.59,-21.13 265.53,-21.13 285.09,-21.13"/>
-<polygon fill="#000000" stroke="#000000" points="284.9,-24.64 294.9,-21.14 284.9,-17.64 284.9,-24.64"/>
+<path fill="none" stroke="#000000" d="M226.22,-43.13C244.59,-43.13 265.53,-43.13 285.09,-43.13"/>
+<polygon fill="#000000" stroke="#000000" points="284.9,-46.64 294.9,-43.14 284.9,-39.64 284.9,-46.64"/>
 </g>
 <!-- proc~landau_integrate -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node19" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node22" class="node">
 <title>proc~landau_integrate</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node19"><a xlink:href="../proc/landau_integrate.html" xlink:title="landau_integrate">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="915.49,-184.27 813.22,-184.27 813.22,-160 915.49,-160 915.49,-184.27"/>
-<text xml:space="preserve" text-anchor="middle" x="864.36" y="-168.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">landau_integrate</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node22"><a xlink:href="../proc/landau_integrate.html" xlink:title="landau_integrate">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="915.5,-206.27 813.23,-206.27 813.23,-182 915.5,-182 915.5,-206.27"/>
+<text xml:space="preserve" text-anchor="middle" x="864.36" y="-190.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">landau_integrate</text>
 </a>
 </g>
 </g>
 <!-- proc~landau_integrate&#45;&gt;proc~eval_fit -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge21" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge26" class="edge">
 <title>proc~landau_integrate&#45;&gt;proc~eval_fit</title>
-<path fill="none" stroke="#000000" d="M915.8,-184.62C941.99,-191.11 973.44,-198.89 997.46,-204.84"/>
-<polygon fill="#000000" stroke="#000000" points="996.58,-208.23 1007.13,-207.23 998.26,-201.43 996.58,-208.23"/>
+<path fill="none" stroke="#000000" d="M915.8,-206.62C941.99,-213.11 973.44,-220.89 997.46,-226.84"/>
+<polygon fill="#000000" stroke="#000000" points="996.58,-230.23 1007.13,-229.23 998.26,-223.43 996.58,-230.23"/>
 </g>
 <!-- proc~landau_integrate_rel -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node20" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node23" class="node">
 <title>proc~landau_integrate_rel</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node20"><a xlink:href="../proc/landau_integrate_rel.html" xlink:title="landau_integrate_rel">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="924.87,-226.27 803.85,-226.27 803.85,-202 924.87,-202 924.87,-226.27"/>
-<text xml:space="preserve" text-anchor="middle" x="864.36" y="-210.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">landau_integrate_rel</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node23"><a xlink:href="../proc/landau_integrate_rel.html" xlink:title="landau_integrate_rel">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="924.87,-248.27 803.85,-248.27 803.85,-224 924.87,-224 924.87,-248.27"/>
+<text xml:space="preserve" text-anchor="middle" x="864.36" y="-232.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">landau_integrate_rel</text>
 </a>
 </g>
 </g>
 <!-- proc~landau_integrate_rel&#45;&gt;proc~eval_fit -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge22" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge27" class="edge">
 <title>proc~landau_integrate_rel&#45;&gt;proc~eval_fit</title>
-<path fill="none" stroke="#000000" d="M925.17,-214.13C949.21,-214.13 976.18,-214.13 997.39,-214.13"/>
-<polygon fill="#000000" stroke="#000000" points="997.31,-217.64 1007.31,-214.14 997.31,-210.64 997.31,-217.64"/>
+<path fill="none" stroke="#000000" d="M925.17,-236.13C949.21,-236.13 976.18,-236.13 997.39,-236.13"/>
+<polygon fill="#000000" stroke="#000000" points="997.31,-239.64 1007.31,-236.14 997.31,-232.64 997.31,-239.64"/>
 </g>
 <!-- proc~output_fit -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node21" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node24" class="node">
 <title>proc~output_fit</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node21"><a xlink:href="../proc/output_fit.html" xlink:title="output_fit">
-<polygon fill="#d9534f" stroke="#d9534f" points="636.33,-323.27 574.56,-323.27 574.56,-299 636.33,-299 636.33,-323.27"/>
-<text xml:space="preserve" text-anchor="middle" x="605.44" y="-307.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">output_fit</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node24"><a xlink:href="../proc/output_fit.html" xlink:title="output_fit">
+<polygon fill="#d9534f" stroke="#d9534f" points="636.33,-345.27 574.56,-345.27 574.56,-321 636.33,-321 636.33,-345.27"/>
+<text xml:space="preserve" text-anchor="middle" x="605.45" y="-329.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">output_fit</text>
 </a>
 </g>
 </g>
 <!-- proc~output_fit&#45;&gt;proc~eval_fit -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge23" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge28" class="edge">
 <title>proc~output_fit&#45;&gt;proc~eval_fit</title>
-<path fill="none" stroke="#000000" d="M636.58,-304.31C712.92,-287.04 913.76,-241.58 997.5,-222.62"/>
-<polygon fill="#000000" stroke="#000000" points="998.06,-226.09 1007.04,-220.46 996.51,-219.26 998.06,-226.09"/>
+<path fill="none" stroke="#000000" d="M636.58,-326.31C712.92,-309.04 913.76,-263.58 997.5,-244.62"/>
+<polygon fill="#000000" stroke="#000000" points="998.06,-248.09 1007.04,-242.46 996.51,-241.26 998.06,-248.09"/>
 </g>
 <!-- program~alps -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node22" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node25" class="node">
 <title>program~alps</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node22"><a xlink:href="../program/alps.html" xlink:title="alps">
-<polygon fill="#f0ad4e" stroke="#f0ad4e" points="54,-166.27 0,-166.27 0,-142 54,-142 54,-166.27"/>
-<text xml:space="preserve" text-anchor="middle" x="27" y="-150.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">alps</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node25"><a xlink:href="../program/alps.html" xlink:title="alps">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="54,-188.27 0,-188.27 0,-164 54,-164 54,-188.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-172.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">alps</text>
 </a>
 </g>
 </g>
 <!-- program~alps&#45;&gt;proc~initialize_nr_cheb_production -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge24" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge29" class="edge">
 <title>program~alps&#45;&gt;proc~initialize_nr_cheb_production</title>
-<path fill="none" stroke="#000000" d="M39.93,-141.76C51.8,-129.95 70.95,-112.21 90,-100.13 101.38,-92.92 114.44,-86.47 126.75,-81.09"/>
-<polygon fill="#000000" stroke="#000000" points="128.06,-84.33 135.92,-77.23 125.35,-77.88 128.06,-84.33"/>
+<path fill="none" stroke="#000000" d="M39.93,-163.76C51.8,-151.95 70.95,-134.21 90,-122.13 101.38,-114.92 114.44,-108.47 126.75,-103.09"/>
+<polygon fill="#000000" stroke="#000000" points="128.06,-106.33 135.92,-99.23 125.35,-99.88 128.06,-106.33"/>
 </g>
 <!-- program~alps&#45;&gt;proc~initialize_rel_cheb -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge25" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge30" class="edge">
 <title>program~alps&#45;&gt;proc~initialize_rel_cheb</title>
-<path fill="none" stroke="#000000" d="M31.42,-141.67C38.41,-118.59 56.57,-69.18 90,-43.13 95.65,-38.74 102.1,-35.21 108.86,-32.4"/>
-<polygon fill="#000000" stroke="#000000" points="109.99,-35.71 118.22,-29.03 107.63,-29.12 109.99,-35.71"/>
+<path fill="none" stroke="#000000" d="M31.42,-163.67C38.41,-140.59 56.57,-91.18 90,-65.13 95.65,-60.74 102.1,-57.21 108.86,-54.4"/>
+<polygon fill="#000000" stroke="#000000" points="109.99,-57.71 118.22,-51.03 107.63,-51.12 109.99,-57.71"/>
 </g>
 <!-- proc~determine_param_fit -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node23" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node26" class="node">
 <title>proc~determine_param_fit</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node23"><a xlink:href="../proc/determine_param_fit.html" xlink:title="determine_param_fit">
-<polygon fill="#d9534f" stroke="#d9534f" points="234.64,-314.27 111.38,-314.27 111.38,-290 234.64,-290 234.64,-314.27"/>
-<text xml:space="preserve" text-anchor="middle" x="173.01" y="-298.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">determine_param_fit</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node26"><a xlink:href="../proc/determine_param_fit.html" xlink:title="determine_param_fit">
+<polygon fill="#d9534f" stroke="#d9534f" points="234.65,-336.27 111.38,-336.27 111.38,-312 234.65,-312 234.65,-336.27"/>
+<text xml:space="preserve" text-anchor="middle" x="173.01" y="-320.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">determine_param_fit</text>
 </a>
 </g>
 </g>
 <!-- program~alps&#45;&gt;proc~determine_param_fit -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge29" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge34" class="edge">
 <title>program~alps&#45;&gt;proc~determine_param_fit</title>
-<path fill="none" stroke="#000000" d="M33.48,-166.7C42.75,-186.87 63.19,-226.89 90,-253.13 102.71,-265.58 119.16,-276.2 133.99,-284.34"/>
-<polygon fill="#000000" stroke="#000000" points="132.12,-287.3 142.6,-288.86 135.38,-281.11 132.12,-287.3"/>
+<path fill="none" stroke="#000000" d="M33.48,-188.7C42.75,-208.87 63.19,-248.89 90,-275.13 102.71,-287.58 119.16,-298.2 133.99,-306.34"/>
+<polygon fill="#000000" stroke="#000000" points="132.12,-309.3 142.6,-310.86 135.38,-303.11 132.12,-309.3"/>
 </g>
 <!-- proc~map_search -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node27" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node30" class="node">
 <title>proc~map_search</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node27"><a xlink:href="../proc/map_search.html" xlink:title="map_search">
-<polygon fill="#d9534f" stroke="#d9534f" points="211.02,-244.27 135,-244.27 135,-220 211.02,-220 211.02,-244.27"/>
-<text xml:space="preserve" text-anchor="middle" x="173.01" y="-228.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">map_search</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node30"><a xlink:href="../proc/map_search.html" xlink:title="map_search">
+<polygon fill="#d9534f" stroke="#d9534f" points="211.02,-266.27 135,-266.27 135,-242 211.02,-242 211.02,-266.27"/>
+<text xml:space="preserve" text-anchor="middle" x="173.01" y="-250.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">map_search</text>
 </a>
 </g>
 </g>
 <!-- program~alps&#45;&gt;proc~map_search -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge40" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge45" class="edge">
 <title>program~alps&#45;&gt;proc~map_search</title>
-<path fill="none" stroke="#000000" d="M39.75,-166.46C51.49,-178.14 70.55,-195.45 90,-206.13 100.52,-211.91 112.51,-216.62 124.01,-220.37"/>
-<polygon fill="#000000" stroke="#000000" points="122.8,-223.66 133.38,-223.23 124.84,-216.96 122.8,-223.66"/>
+<path fill="none" stroke="#000000" d="M39.75,-188.46C51.49,-200.14 70.55,-217.45 90,-228.13 100.52,-233.91 112.51,-238.62 124.01,-242.37"/>
+<polygon fill="#000000" stroke="#000000" points="122.8,-245.66 133.38,-245.23 124.84,-238.96 122.8,-245.66"/>
 </g>
 <!-- proc~om_double_scan -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node28" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node31" class="node">
 <title>proc~om_double_scan</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node28"><a xlink:href="../proc/om_double_scan.html" xlink:title="om_double_scan">
-<polygon fill="#d9534f" stroke="#d9534f" points="405.91,-125.27 305.14,-125.27 305.14,-101 405.91,-101 405.91,-125.27"/>
-<text xml:space="preserve" text-anchor="middle" x="355.53" y="-109.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">om_double_scan</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node31"><a xlink:href="../proc/om_double_scan.html" xlink:title="om_double_scan">
+<polygon fill="#d9534f" stroke="#d9534f" points="405.92,-147.27 305.15,-147.27 305.15,-123 405.92,-123 405.92,-147.27"/>
+<text xml:space="preserve" text-anchor="middle" x="355.53" y="-131.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">om_double_scan</text>
 </a>
 </g>
 </g>
 <!-- program~alps&#45;&gt;proc~om_double_scan -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge41" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge46" class="edge">
 <title>program~alps&#45;&gt;proc~om_double_scan</title>
-<path fill="none" stroke="#000000" d="M54.44,-150.81C106.18,-144.32 221.98,-129.78 293.65,-120.78"/>
-<polygon fill="#000000" stroke="#000000" points="293.77,-124.29 303.25,-119.57 292.9,-117.35 293.77,-124.29"/>
+<path fill="none" stroke="#000000" d="M54.44,-172.81C106.18,-166.32 221.98,-151.78 293.65,-142.78"/>
+<polygon fill="#000000" stroke="#000000" points="293.77,-146.29 303.25,-141.57 292.9,-139.35 293.77,-146.29"/>
 </g>
 <!-- proc~om_scan -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node29" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node32" class="node">
 <title>proc~om_scan</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node29"><a xlink:href="../proc/om_scan.html" xlink:title="om_scan">
-<polygon fill="#d9534f" stroke="#d9534f" points="384.91,-167.27 326.14,-167.27 326.14,-143 384.91,-143 384.91,-167.27"/>
-<text xml:space="preserve" text-anchor="middle" x="355.53" y="-151.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">om_scan</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node32"><a xlink:href="../proc/om_scan.html" xlink:title="om_scan">
+<polygon fill="#d9534f" stroke="#d9534f" points="384.92,-189.27 326.15,-189.27 326.15,-165 384.92,-165 384.92,-189.27"/>
+<text xml:space="preserve" text-anchor="middle" x="355.53" y="-173.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">om_scan</text>
 </a>
 </g>
 </g>
 <!-- program~alps&#45;&gt;proc~om_scan -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge42" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge47" class="edge">
 <title>program~alps&#45;&gt;proc~om_scan</title>
-<path fill="none" stroke="#000000" d="M54.44,-154.22C111.59,-154.39 246.9,-154.81 314.56,-155.01"/>
-<polygon fill="#000000" stroke="#000000" points="314.46,-158.51 324.47,-155.04 314.48,-151.51 314.46,-158.51"/>
+<path fill="none" stroke="#000000" d="M54.44,-176.22C111.59,-176.39 246.9,-176.81 314.56,-177.01"/>
+<polygon fill="#000000" stroke="#000000" points="314.46,-180.51 324.47,-177.04 314.48,-173.51 314.46,-180.51"/>
 </g>
 <!-- proc~refine_guess -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node30" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node33" class="node">
 <title>proc~refine_guess</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node30"><a xlink:href="../proc/refine_guess.html" xlink:title="refine_guess">
-<polygon fill="#d9534f" stroke="#d9534f" points="394.66,-226.27 316.39,-226.27 316.39,-202 394.66,-202 394.66,-226.27"/>
-<text xml:space="preserve" text-anchor="middle" x="355.53" y="-210.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">refine_guess</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node33"><a xlink:href="../proc/refine_guess.html" xlink:title="refine_guess">
+<polygon fill="#d9534f" stroke="#d9534f" points="394.67,-248.27 316.4,-248.27 316.4,-224 394.67,-224 394.67,-248.27"/>
+<text xml:space="preserve" text-anchor="middle" x="355.53" y="-232.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">refine_guess</text>
 </a>
 </g>
 </g>
 <!-- program~alps&#45;&gt;proc~refine_guess -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge44" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge49" class="edge">
 <title>program~alps&#45;&gt;proc~refine_guess</title>
-<path fill="none" stroke="#000000" d="M54.49,-160.42C65.45,-162.94 78.31,-165.8 90,-168.13 164.74,-183.06 251.92,-197.69 305.15,-206.3"/>
-<polygon fill="#000000" stroke="#000000" points="304.38,-209.73 314.81,-207.86 305.5,-202.81 304.38,-209.73"/>
+<path fill="none" stroke="#000000" d="M54.49,-182.42C65.45,-184.94 78.31,-187.8 90,-190.13 164.74,-205.06 251.92,-219.69 305.15,-228.3"/>
+<polygon fill="#000000" stroke="#000000" points="304.38,-231.73 314.81,-229.86 305.5,-224.81 304.38,-231.73"/>
 </g>
 <!-- proc~determine_param_fit&#45;&gt;proc~output_fit -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge28" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge33" class="edge">
 <title>proc~determine_param_fit&#45;&gt;proc~output_fit</title>
-<path fill="none" stroke="#000000" d="M234.95,-304.41C253.29,-305.04 273.47,-305.67 292.02,-306.13 389.13,-308.56 503.24,-310.04 563.06,-310.71"/>
-<polygon fill="#000000" stroke="#000000" points="562.73,-314.2 572.77,-310.81 562.81,-307.2 562.73,-314.2"/>
+<path fill="none" stroke="#000000" d="M234.95,-326.41C253.29,-327.04 273.47,-327.67 292.02,-328.13 389.13,-330.56 503.24,-332.04 563.06,-332.71"/>
+<polygon fill="#000000" stroke="#000000" points="562.73,-336.2 572.77,-332.81 562.81,-329.2 562.73,-336.2"/>
 </g>
 <!-- proc~full_integrate -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node24" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node27" class="node">
 <title>proc~full_integrate</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node24"><a xlink:href="../proc/full_integrate.html" xlink:title="full_integrate">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="767.85,-184.27 685.83,-184.27 685.83,-160 767.85,-160 767.85,-184.27"/>
-<text xml:space="preserve" text-anchor="middle" x="726.84" y="-168.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">full_integrate</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node27"><a xlink:href="../proc/full_integrate.html" xlink:title="full_integrate">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="767.85,-206.27 685.83,-206.27 685.83,-182 767.85,-182 767.85,-206.27"/>
+<text xml:space="preserve" text-anchor="middle" x="726.84" y="-190.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">full_integrate</text>
 </a>
 </g>
 </g>
 <!-- proc~full_integrate&#45;&gt;proc~landau_integrate -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge26" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge31" class="edge">
 <title>proc~full_integrate&#45;&gt;proc~landau_integrate</title>
-<path fill="none" stroke="#000000" d="M768.13,-172.13C778.67,-172.13 790.27,-172.13 801.64,-172.13"/>
-<polygon fill="#000000" stroke="#000000" points="801.37,-175.64 811.37,-172.14 801.37,-168.64 801.37,-175.64"/>
+<path fill="none" stroke="#000000" d="M768.13,-194.13C778.67,-194.13 790.27,-194.13 801.64,-194.13"/>
+<polygon fill="#000000" stroke="#000000" points="801.37,-197.64 811.37,-194.14 801.37,-190.64 801.37,-197.64"/>
 </g>
 <!-- proc~full_integrate&#45;&gt;proc~landau_integrate_rel -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge27" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge32" class="edge">
 <title>proc~full_integrate&#45;&gt;proc~landau_integrate_rel</title>
-<path fill="none" stroke="#000000" d="M768.13,-184.62C781.94,-188.9 797.57,-193.75 812.12,-198.25"/>
-<polygon fill="#000000" stroke="#000000" points="810.95,-201.56 821.54,-201.17 813.03,-194.87 810.95,-201.56"/>
+<path fill="none" stroke="#000000" d="M768.13,-206.62C781.94,-210.9 797.57,-215.75 812.12,-220.25"/>
+<polygon fill="#000000" stroke="#000000" points="810.95,-223.56 821.54,-223.17 813.03,-216.87 810.95,-223.56"/>
 </g>
 <!-- proc~disp -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node25" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node28" class="node">
 <title>proc~disp</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node25"><a xlink:href="../proc/disp.html" xlink:title="disp">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="632.44,-184.27 578.44,-184.27 578.44,-160 632.44,-160 632.44,-184.27"/>
-<text xml:space="preserve" text-anchor="middle" x="605.44" y="-168.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">disp</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node28"><a xlink:href="../proc/disp.html" xlink:title="disp">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="632.45,-206.27 578.45,-206.27 578.45,-182 632.45,-182 632.45,-206.27"/>
+<text xml:space="preserve" text-anchor="middle" x="605.45" y="-190.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">disp</text>
 </a>
 </g>
 </g>
 <!-- proc~disp&#45;&gt;proc~full_integrate -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge30" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge35" class="edge">
 <title>proc~disp&#45;&gt;proc~full_integrate</title>
-<path fill="none" stroke="#000000" d="M632.94,-172.13C645.09,-172.13 659.92,-172.13 674.13,-172.13"/>
-<polygon fill="#000000" stroke="#000000" points="673.82,-175.64 683.82,-172.14 673.82,-168.64 673.82,-175.64"/>
+<path fill="none" stroke="#000000" d="M632.94,-194.13C645.09,-194.13 659.92,-194.13 674.13,-194.13"/>
+<polygon fill="#000000" stroke="#000000" points="673.82,-197.64 683.82,-194.14 673.82,-190.64 673.82,-197.64"/>
 </g>
 <!-- proc~calc_eigen -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node26" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node29" class="node">
 <title>proc~calc_eigen</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node26"><a xlink:href="../proc/calc_eigen.html" xlink:title="calc_eigen">
-<polygon fill="#d9534f" stroke="#d9534f" points="524.31,-104.27 455.79,-104.27 455.79,-80 524.31,-80 524.31,-104.27"/>
-<text xml:space="preserve" text-anchor="middle" x="490.05" y="-88.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">calc_eigen</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node29"><a xlink:href="../proc/calc_eigen.html" xlink:title="calc_eigen">
+<polygon fill="#d9534f" stroke="#d9534f" points="524.31,-126.27 455.79,-126.27 455.79,-102 524.31,-102 524.31,-126.27"/>
+<text xml:space="preserve" text-anchor="middle" x="490.05" y="-110.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">calc_eigen</text>
 </a>
 </g>
 </g>
 <!-- proc~calc_eigen&#45;&gt;proc~disp -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge31" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge36" class="edge">
 <title>proc~calc_eigen&#45;&gt;proc~disp</title>
-<path fill="none" stroke="#000000" d="M508.77,-104.63C527.24,-117.67 556.42,-138.25 577.7,-153.26"/>
-<polygon fill="#000000" stroke="#000000" points="575.43,-155.95 585.61,-158.85 579.46,-150.23 575.43,-155.95"/>
+<path fill="none" stroke="#000000" d="M508.77,-126.63C527.24,-139.67 556.42,-160.25 577.7,-175.26"/>
+<polygon fill="#000000" stroke="#000000" points="575.43,-177.95 585.61,-180.85 579.46,-172.23 575.43,-177.95"/>
 </g>
 <!-- proc~map_search&#45;&gt;proc~disp -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge32" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge37" class="edge">
 <title>proc~map_search&#45;&gt;proc~disp</title>
-<path fill="none" stroke="#000000" d="M211.17,-244.72C277.29,-264.91 418.39,-297.95 525.06,-253.13 553.35,-241.25 576.61,-213.82 590.49,-194.17"/>
-<polygon fill="#000000" stroke="#000000" points="593.32,-196.23 596.02,-185.99 587.52,-192.32 593.32,-196.23"/>
+<path fill="none" stroke="#000000" d="M211.17,-266.72C277.29,-286.91 418.39,-319.95 525.06,-275.13 553.35,-263.25 576.61,-235.82 590.49,-216.17"/>
+<polygon fill="#000000" stroke="#000000" points="593.32,-218.23 596.02,-207.99 587.52,-214.32 593.32,-218.23"/>
 </g>
 <!-- proc~map_search&#45;&gt;proc~refine_guess -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge43" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge48" class="edge">
 <title>proc~map_search&#45;&gt;proc~refine_guess</title>
-<path fill="none" stroke="#000000" d="M211.41,-228.41C238.4,-225.71 275.12,-222.05 304.61,-219.11"/>
-<polygon fill="#000000" stroke="#000000" points="304.82,-222.61 314.42,-218.13 304.12,-215.64 304.82,-222.61"/>
+<path fill="none" stroke="#000000" d="M211.41,-250.41C238.4,-247.71 275.12,-244.05 304.61,-241.11"/>
+<polygon fill="#000000" stroke="#000000" points="304.82,-244.61 314.42,-240.13 304.12,-237.64 304.82,-244.61"/>
 </g>
 <!-- proc~om_double_scan&#45;&gt;proc~disp -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge33" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge38" class="edge">
 <title>proc~om_double_scan&#45;&gt;proc~disp</title>
-<path fill="none" stroke="#000000" d="M382.46,-100.68C406.5,-89.38 440.65,-74.07 455.04,-71.13 485.53,-64.91 497.07,-57.53 525.06,-71.13 558.29,-87.28 581.75,-124.81 594.17,-149.3"/>
-<polygon fill="#000000" stroke="#000000" points="590.94,-150.66 598.44,-158.15 597.25,-147.62 590.94,-150.66"/>
+<path fill="none" stroke="#000000" d="M382.46,-122.68C406.5,-111.38 440.65,-96.07 455.04,-93.13 485.53,-86.91 497.07,-79.53 525.06,-93.13 558.29,-109.28 581.75,-146.81 594.17,-171.3"/>
+<polygon fill="#000000" stroke="#000000" points="590.94,-172.66 598.44,-180.15 597.25,-169.62 590.94,-172.66"/>
 </g>
 <!-- proc~om_double_scan&#45;&gt;proc~calc_eigen -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge38" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge43" class="edge">
 <title>proc~om_double_scan&#45;&gt;proc~calc_eigen</title>
-<path fill="none" stroke="#000000" d="M406.25,-105.26C418.72,-103.28 432.02,-101.17 444.23,-99.24"/>
-<polygon fill="#000000" stroke="#000000" points="444.72,-102.7 454.05,-97.68 443.63,-95.79 444.72,-102.7"/>
+<path fill="none" stroke="#000000" d="M406.25,-127.26C418.72,-125.28 432.02,-123.17 444.23,-121.24"/>
+<polygon fill="#000000" stroke="#000000" points="444.72,-124.7 454.05,-119.68 443.63,-117.79 444.72,-124.7"/>
 </g>
 <!-- proc~secant -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node31" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node34" class="node">
 <title>proc~secant</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node31"><a xlink:href="../proc/secant.html" xlink:title="secant">
-<polygon fill="#d9534f" stroke="#d9534f" points="517.05,-226.27 463.05,-226.27 463.05,-202 517.05,-202 517.05,-226.27"/>
-<text xml:space="preserve" text-anchor="middle" x="490.05" y="-210.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">secant</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node34"><a xlink:href="../proc/secant.html" xlink:title="secant">
+<polygon fill="#d9534f" stroke="#d9534f" points="517.05,-248.27 463.05,-248.27 463.05,-224 517.05,-224 517.05,-248.27"/>
+<text xml:space="preserve" text-anchor="middle" x="490.05" y="-232.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">secant</text>
 </a>
 </g>
 </g>
 <!-- proc~om_double_scan&#45;&gt;proc~secant -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge45" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge50" class="edge">
 <title>proc~om_double_scan&#45;&gt;proc~secant</title>
-<path fill="none" stroke="#000000" d="M405.4,-125.71C410.27,-128.07 414.92,-130.85 419.04,-134.13 443.05,-153.3 433.38,-171.36 455.04,-193.13 455.63,-193.73 456.23,-194.31 456.86,-194.88"/>
-<polygon fill="#000000" stroke="#000000" points="454.41,-197.41 464.45,-200.8 458.71,-191.89 454.41,-197.41"/>
+<path fill="none" stroke="#000000" d="M405.4,-147.71C410.27,-150.07 414.92,-152.85 419.04,-156.13 443.05,-175.3 433.38,-193.36 455.04,-215.13 455.63,-215.73 456.23,-216.31 456.86,-216.88"/>
+<polygon fill="#000000" stroke="#000000" points="454.41,-219.41 464.45,-222.8 458.71,-213.89 454.41,-219.41"/>
 </g>
 <!-- proc~secant_osc -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_node32" class="node">
+<g id="proc~~cheb_complex_add~~CalledByGraph_node35" class="node">
 <title>proc~secant_osc</title>
-<g id="a_proc~~cheb_complex_add~~CalledByGraph_node32"><a xlink:href="../proc/secant_osc.html" xlink:title="secant_osc">
-<polygon fill="#d9534f" stroke="#d9534f" points="525.06,-184.27 455.04,-184.27 455.04,-160 525.06,-160 525.06,-184.27"/>
-<text xml:space="preserve" text-anchor="middle" x="490.05" y="-168.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">secant_osc</text>
+<g id="a_proc~~cheb_complex_add~~CalledByGraph_node35"><a xlink:href="../proc/secant_osc.html" xlink:title="secant_osc">
+<polygon fill="#d9534f" stroke="#d9534f" points="525.06,-206.27 455.04,-206.27 455.04,-182 525.06,-182 525.06,-206.27"/>
+<text xml:space="preserve" text-anchor="middle" x="490.05" y="-190.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">secant_osc</text>
 </a>
 </g>
 </g>
 <!-- proc~om_double_scan&#45;&gt;proc~secant_osc -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge48" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge53" class="edge">
 <title>proc~om_double_scan&#45;&gt;proc~secant_osc</title>
-<path fill="none" stroke="#000000" d="M397.27,-125.68C404.6,-128.26 412.11,-131.12 419.04,-134.13 432.18,-139.86 446.16,-147.17 458.14,-153.86"/>
-<polygon fill="#000000" stroke="#000000" points="456.34,-156.86 466.77,-158.76 459.8,-150.78 456.34,-156.86"/>
+<path fill="none" stroke="#000000" d="M397.27,-147.68C404.6,-150.26 412.11,-153.12 419.04,-156.13 432.18,-161.86 446.16,-169.17 458.14,-175.86"/>
+<polygon fill="#000000" stroke="#000000" points="456.34,-178.86 466.77,-180.76 459.8,-172.78 456.34,-178.86"/>
 </g>
 <!-- proc~om_scan&#45;&gt;proc~disp -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge34" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge39" class="edge">
 <title>proc~om_scan&#45;&gt;proc~disp</title>
-<path fill="none" stroke="#000000" d="M385.3,-151.79C418.96,-148.5 476.3,-144.79 525.06,-151.13 538.95,-152.94 553.86,-156.45 566.98,-160.1"/>
-<polygon fill="#000000" stroke="#000000" points="565.93,-163.44 576.51,-162.87 567.89,-156.71 565.93,-163.44"/>
+<path fill="none" stroke="#000000" d="M385.3,-173.79C418.96,-170.5 476.3,-166.79 525.06,-173.13 538.95,-174.94 553.86,-178.45 566.98,-182.1"/>
+<polygon fill="#000000" stroke="#000000" points="565.93,-185.44 576.51,-184.87 567.89,-178.71 565.93,-185.44"/>
 </g>
 <!-- proc~om_scan&#45;&gt;proc~calc_eigen -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge39" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge44" class="edge">
 <title>proc~om_scan&#45;&gt;proc~calc_eigen</title>
-<path fill="none" stroke="#000000" d="M385.35,-146.89C396.12,-143.44 408.33,-139.07 419.04,-134.13 433.46,-127.48 448.67,-118.61 461.21,-110.73"/>
-<polygon fill="#000000" stroke="#000000" points="462.83,-113.85 469.36,-105.5 459.06,-107.96 462.83,-113.85"/>
+<path fill="none" stroke="#000000" d="M385.35,-168.89C396.12,-165.44 408.33,-161.07 419.04,-156.13 433.46,-149.48 448.67,-140.61 461.21,-132.73"/>
+<polygon fill="#000000" stroke="#000000" points="462.83,-135.85 469.36,-127.5 459.06,-129.96 462.83,-135.85"/>
 </g>
 <!-- proc~om_scan&#45;&gt;proc~secant -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge46" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge51" class="edge">
 <title>proc~om_scan&#45;&gt;proc~secant</title>
-<path fill="none" stroke="#000000" d="M384.63,-167.65C404.39,-176.44 431.02,-188.3 452.44,-197.83"/>
-<polygon fill="#000000" stroke="#000000" points="450.85,-200.96 461.41,-201.83 453.69,-194.56 450.85,-200.96"/>
+<path fill="none" stroke="#000000" d="M384.63,-189.65C404.39,-198.44 431.02,-210.3 452.44,-219.83"/>
+<polygon fill="#000000" stroke="#000000" points="450.85,-222.96 461.41,-223.83 453.69,-216.56 450.85,-222.96"/>
 </g>
 <!-- proc~om_scan&#45;&gt;proc~secant_osc -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge49" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge54" class="edge">
 <title>proc~om_scan&#45;&gt;proc~secant_osc</title>
-<path fill="none" stroke="#000000" d="M385.28,-158.82C402.26,-161 424.13,-163.81 443.41,-166.28"/>
-<polygon fill="#000000" stroke="#000000" points="442.85,-169.74 453.21,-167.54 443.74,-162.79 442.85,-169.74"/>
+<path fill="none" stroke="#000000" d="M385.28,-180.82C402.26,-183 424.13,-185.81 443.41,-188.28"/>
+<polygon fill="#000000" stroke="#000000" points="442.85,-191.74 453.21,-189.54 443.74,-184.79 442.85,-191.74"/>
 </g>
 <!-- proc~refine_guess&#45;&gt;proc~disp -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge35" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge40" class="edge">
 <title>proc~refine_guess&#45;&gt;proc~disp</title>
-<path fill="none" stroke="#000000" d="M389.13,-226.7C423.76,-238.12 479.68,-250.95 525.06,-235.13 549.09,-226.76 571.3,-207.74 586.08,-192.78"/>
-<polygon fill="#000000" stroke="#000000" points="588.5,-195.31 592.84,-185.65 583.42,-190.5 588.5,-195.31"/>
+<path fill="none" stroke="#000000" d="M389.13,-248.7C423.76,-260.12 479.68,-272.95 525.06,-257.13 549.09,-248.76 571.3,-229.74 586.08,-214.78"/>
+<polygon fill="#000000" stroke="#000000" points="588.5,-217.31 592.84,-207.65 583.42,-212.5 588.5,-217.31"/>
 </g>
 <!-- proc~refine_guess&#45;&gt;proc~secant -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge47" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge52" class="edge">
 <title>proc~refine_guess&#45;&gt;proc~secant</title>
-<path fill="none" stroke="#000000" d="M394.86,-214.13C412.58,-214.13 433.57,-214.13 451.23,-214.13"/>
-<polygon fill="#000000" stroke="#000000" points="451.05,-217.64 461.05,-214.14 451.05,-210.64 451.05,-217.64"/>
+<path fill="none" stroke="#000000" d="M394.86,-236.13C412.58,-236.13 433.57,-236.13 451.23,-236.13"/>
+<polygon fill="#000000" stroke="#000000" points="451.05,-239.64 461.05,-236.14 451.05,-232.64 451.05,-239.64"/>
 </g>
 <!-- proc~refine_guess&#45;&gt;proc~secant_osc -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge50" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge55" class="edge">
 <title>proc~refine_guess&#45;&gt;proc~secant_osc</title>
-<path fill="none" stroke="#000000" d="M394.86,-201.99C410.26,-197.11 428.13,-191.44 444.14,-186.37"/>
-<polygon fill="#000000" stroke="#000000" points="444.95,-189.78 453.43,-183.43 442.84,-183.11 444.95,-189.78"/>
+<path fill="none" stroke="#000000" d="M394.86,-223.99C410.26,-219.11 428.13,-213.44 444.14,-208.37"/>
+<polygon fill="#000000" stroke="#000000" points="444.95,-211.78 453.43,-205.43 442.84,-205.11 444.95,-211.78"/>
 </g>
 <!-- proc~secant&#45;&gt;proc~disp -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge36" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge41" class="edge">
 <title>proc~secant&#45;&gt;proc~disp</title>
-<path fill="none" stroke="#000000" d="M517.35,-204.39C532.38,-198.83 551.45,-191.76 567.91,-185.67"/>
-<polygon fill="#000000" stroke="#000000" points="568.71,-189.1 576.87,-182.35 566.28,-182.54 568.71,-189.1"/>
+<path fill="none" stroke="#000000" d="M517.35,-226.39C532.38,-220.83 551.45,-213.76 567.91,-207.67"/>
+<polygon fill="#000000" stroke="#000000" points="568.71,-211.1 576.87,-204.35 566.28,-204.54 568.71,-211.1"/>
 </g>
 <!-- proc~secant_osc&#45;&gt;proc~disp -->
-<g id="proc~~cheb_complex_add~~CalledByGraph_edge37" class="edge">
+<g id="proc~~cheb_complex_add~~CalledByGraph_edge42" class="edge">
 <title>proc~secant_osc&#45;&gt;proc~disp</title>
-<path fill="none" stroke="#000000" d="M525.38,-172.13C538.49,-172.13 553.5,-172.13 566.89,-172.13"/>
-<polygon fill="#000000" stroke="#000000" points="566.64,-175.64 576.64,-172.14 566.64,-168.64 566.64,-175.64"/>
+<path fill="none" stroke="#000000" d="M525.38,-194.13C538.49,-194.13 553.5,-194.13 566.89,-194.13"/>
+<polygon fill="#000000" stroke="#000000" points="566.64,-197.64 576.64,-194.14 566.64,-190.64 566.64,-197.64"/>
 </g>
 </g>
 </svg>

@@ -92,7 +92,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.5% of total for procedures.">40 statements</a>
+                 title=" 0.4% of total for procedures.">40 statements</a>
             </li>
 
         </ul>
@@ -272,7 +272,7 @@ modules which it uses.
 
     <p>One contiguous column per row, Gamma-major then packed-species order.
 Minimal evaluator metadata: species/state/status/requested/effective/rank/
-sample_count/representation. Mapping: center/scale/Gamma. Two padded
+sample_count/representation/basis. Mapping: center/scale/Gamma. Two padded
 coefficient blocks hold c(0:Nmax) and d(0:Nmax). No fit diagnostics/workspaces.</p>
 
 
@@ -289,7 +289,7 @@ coefficient blocks hold c(0:Nmax) and d(0:Nmax). No fit diagnostics/workspaces.<
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-metadata~3"></span>
+              <span class="anchor" id="variable-metadata"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -304,7 +304,7 @@ coefficient blocks hold c(0:Nmax) and d(0:Nmax). No fit diagnostics/workspaces.<
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-mapping~3"></span>
+              <span class="anchor" id="variable-mapping"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -319,7 +319,7 @@ coefficient blocks hold c(0:Nmax) and d(0:Nmax). No fit diagnostics/workspaces.<
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-coefficients~4"></span>
+              <span class="anchor" id="variable-coefficients~2"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -334,7 +334,7 @@ coefficient blocks hold c(0:Nmax) and d(0:Nmax). No fit diagnostics/workspaces.<
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~7"></span>
+              <span class="anchor" id="variable-status~4"></span>
               integer,
             </td>
 <td>intent(out)</td>

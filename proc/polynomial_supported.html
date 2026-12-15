@@ -1,0 +1,1122 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Documentation for ALPS">
+    <meta name="author" content="Kristopher Klein, Daniel Verscharen" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>polynomial_supported &ndash; ALPS</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">ALPS </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="../page/index.html">Readme</a></li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/namelists.html">Namelists</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>polynomial_supported
+      <small>Function</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.0% of total for procedures.">4 statements</a>
+            </li>
+
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../module/alps_var.html'>alps_var</a></li>
+            <li class="breadcrumb-item active" aria-current="page">polynomial_supported</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>public pure function polynomial_supported(basis)  
+</h2>
+    
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~7"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+      <h3>Return Value
+        <small>
+          <span class="anchor" id="variable-polynomial_supported"></span>
+          logical
+        </small>
+      </h3>
+      
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Called by</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: proc~~polynomial_supported~~CalledByGraph Pages: 1 -->
+<svg id="procpolynomial_supportedCalledByGraph" width="641pt" height="134pt"
+ viewBox="0.00 0.00 641.00 134.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~polynomial_supported~~CalledByGraph" class="graph" transform="scale(0.26845 0.26845) rotate(0) translate(4 496.27)">
+<title>proc~~polynomial_supported~~CalledByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-496.27 2383.78,-496.27 2383.78,4 -4,4"/>
+<!-- proc~polynomial_supported -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node1" class="node">
+<title>proc~polynomial_supported</title>
+<polygon fill="none" stroke="black" points="2379.78,-334.27 2249.76,-334.27 2249.76,-310 2379.78,-310 2379.78,-334.27"/>
+<text xml:space="preserve" text-anchor="middle" x="2314.77" y="-318.53" font-family="Helvetica,sans-Serif" font-size="10.50">polynomial_supported</text>
+</g>
+<!-- proc~build_rel_cheb_rows -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node2" class="node">
+<title>proc~build_rel_cheb_rows</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node2"><a xlink:href="../proc/build_rel_cheb_rows.html" xlink:title="build_rel_cheb_rows">
+<polygon fill="#d9534f" stroke="#d9534f" points="1278.28,-492.27 1161.01,-492.27 1161.01,-468 1278.28,-468 1278.28,-492.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1219.65" y="-476.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">build_rel_cheb_rows</text>
+</a>
+</g>
+</g>
+<!-- proc~build_rel_cheb_rows&#45;&gt;proc~polynomial_supported -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge1" class="edge">
+<title>proc~build_rel_cheb_rows&#45;&gt;proc~polynomial_supported</title>
+<path fill="none" stroke="#000000" d="M1278.63,-480.13C1353.21,-480.13 1486.72,-480.13 1600.94,-480.13 1600.94,-480.13 1600.94,-480.13 1967.98,-480.13 2078.45,-480.13 2117.61,-497.52 2213.76,-443.13 2254.81,-419.92 2286.06,-372.81 2302,-344.71"/>
+<polygon fill="#000000" stroke="#000000" points="2305.06,-346.4 2306.8,-335.95 2298.92,-343.04 2305.06,-346.4"/>
+</g>
+<!-- proc~cheb_fit -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node3" class="node">
+<title>proc~cheb_fit</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node3"><a xlink:href="../proc/cheb_fit.html" xlink:title="cheb_fit">
+<polygon fill="#d9534f" stroke="#d9534f" points="1444.17,-452.27 1390.17,-452.27 1390.17,-428 1444.17,-428 1444.17,-452.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1417.17" y="-436.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_fit</text>
+</a>
+</g>
+</g>
+<!-- proc~build_rel_cheb_rows&#45;&gt;proc~cheb_fit -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge11" class="edge">
+<title>proc~build_rel_cheb_rows&#45;&gt;proc~cheb_fit</title>
+<path fill="none" stroke="#000000" d="M1278.78,-468.24C1311.13,-461.62 1350.46,-453.58 1378.73,-447.79"/>
+<polygon fill="#000000" stroke="#000000" points="1379.16,-451.28 1388.26,-445.85 1377.76,-444.42 1379.16,-451.28"/>
+</g>
+<!-- proc~cheb_fit&#45;&gt;proc~polynomial_supported -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge2" class="edge">
+<title>proc~cheb_fit&#45;&gt;proc~polynomial_supported</title>
+<path fill="none" stroke="#000000" d="M1444.33,-440.01C1504.34,-439.75 1656.55,-439.13 1783.83,-439.13 1783.83,-439.13 1783.83,-439.13 1967.98,-439.13 2077.78,-439.13 2113.62,-459.16 2213.76,-414.13 2248.81,-398.38 2279.75,-365.42 2297.62,-343.54"/>
+<polygon fill="#000000" stroke="#000000" points="2300.26,-345.84 2303.72,-335.83 2294.77,-341.49 2300.26,-345.84"/>
+</g>
+<!-- proc~cheb_from_coefficients -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node4" class="node">
+<title>proc~cheb_from_coefficients</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node4"><a xlink:href="../proc/cheb_from_coefficients.html" xlink:title="cheb_from_coefficients">
+<polygon fill="#d9534f" stroke="#d9534f" points="2213.76,-294.27 2079.24,-294.27 2079.24,-270 2213.76,-270 2213.76,-294.27"/>
+<text xml:space="preserve" text-anchor="middle" x="2146.5" y="-278.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_from_coefficients</text>
+</a>
+</g>
+</g>
+<!-- proc~cheb_from_coefficients&#45;&gt;proc~polynomial_supported -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge3" class="edge">
+<title>proc~cheb_from_coefficients&#45;&gt;proc~polynomial_supported</title>
+<path fill="none" stroke="#000000" d="M2199.65,-294.68C2215.82,-298.57 2233.82,-302.9 2250.65,-306.95"/>
+<polygon fill="#000000" stroke="#000000" points="2249.5,-310.27 2260.05,-309.21 2251.14,-303.47 2249.5,-310.27"/>
+</g>
+<!-- proc~cheb_model_valid -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node5" class="node">
+<title>proc~cheb_model_valid</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node5"><a xlink:href="../proc/cheb_model_valid.html" xlink:title="cheb_model_valid">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="2200.26,-249.27 2092.74,-249.27 2092.74,-225 2200.26,-225 2200.26,-249.27"/>
+<text xml:space="preserve" text-anchor="middle" x="2146.5" y="-233.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_model_valid</text>
+</a>
+</g>
+</g>
+<!-- proc~cheb_model_valid&#45;&gt;proc~polynomial_supported -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge4" class="edge">
+<title>proc~cheb_model_valid&#45;&gt;proc~polynomial_supported</title>
+<path fill="none" stroke="#000000" d="M2186.23,-249.69C2195.4,-253.06 2205.05,-256.95 2213.76,-261.13 2239.21,-273.35 2266.46,-290.25 2286.08,-303.17"/>
+<polygon fill="#000000" stroke="#000000" points="2284.07,-306.04 2294.34,-308.67 2287.96,-300.21 2284.07,-306.04"/>
+</g>
+<!-- proc~eval_fit -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node6" class="node">
+<title>proc~eval_fit</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node6"><a xlink:href="../proc/eval_fit.html" xlink:title="eval_fit">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1037.88,-248.27 983.88,-248.27 983.88,-224 1037.88,-224 1037.88,-248.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1010.88" y="-232.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">eval_fit</text>
+</a>
+</g>
+</g>
+<!-- proc~eval_fit&#45;&gt;proc~polynomial_supported -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge5" class="edge">
+<title>proc~eval_fit&#45;&gt;proc~polynomial_supported</title>
+<path fill="none" stroke="#000000" d="M1029.64,-223.52C1051.88,-208.49 1091.7,-184.05 1129.89,-173.13 1252.5,-138.1 1288.65,-154.13 1416.17,-154.13 1416.17,-154.13 1416.17,-154.13 1967.98,-154.13 2080.64,-154.13 2116.6,-159.11 2213.76,-216.13 2250.23,-237.54 2281.7,-276.17 2299.16,-300.42"/>
+<polygon fill="#000000" stroke="#000000" points="2296.29,-302.41 2304.89,-308.6 2302.02,-298.4 2296.29,-302.41"/>
+</g>
+<!-- proc~nr_cheb_evaluation_active -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node18" class="node">
+<title>proc~nr_cheb_evaluation_active</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node18"><a xlink:href="../proc/nr_cheb_evaluation_active.html" xlink:title="nr_cheb_evaluation_active">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1296.28,-290.27 1143.01,-290.27 1143.01,-266 1296.28,-266 1296.28,-290.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1219.65" y="-274.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">nr_cheb_evaluation_active</text>
+</a>
+</g>
+</g>
+<!-- proc~eval_fit&#45;&gt;proc~nr_cheb_evaluation_active -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge37" class="edge">
+<title>proc~eval_fit&#45;&gt;proc~nr_cheb_evaluation_active</title>
+<path fill="none" stroke="#000000" d="M1038.07,-241.45C1065.07,-246.94 1108.39,-255.74 1145.84,-263.34"/>
+<polygon fill="#000000" stroke="#000000" points="1144.75,-266.7 1155.25,-265.26 1146.15,-259.84 1144.75,-266.7"/>
+</g>
+<!-- proc~eval_nr_cheb -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node33" class="node">
+<title>proc~eval_nr_cheb</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node33"><a xlink:href="../proc/eval_nr_cheb.html" xlink:title="eval_nr_cheb">
+<polygon fill="#d9534f" stroke="#d9534f" points="1260.66,-248.27 1178.64,-248.27 1178.64,-224 1260.66,-224 1260.66,-248.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1219.65" y="-232.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">eval_nr_cheb</text>
+</a>
+</g>
+</g>
+<!-- proc~eval_fit&#45;&gt;proc~eval_nr_cheb -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge60" class="edge">
+<title>proc~eval_fit&#45;&gt;proc~eval_nr_cheb</title>
+<path fill="none" stroke="#000000" d="M1038.07,-236.13C1070.38,-236.13 1126.07,-236.13 1167.08,-236.13"/>
+<polygon fill="#000000" stroke="#000000" points="1166.98,-239.64 1176.98,-236.14 1166.98,-232.64 1166.98,-239.64"/>
+</g>
+<!-- proc~eval_rel_cheb -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node34" class="node">
+<title>proc~eval_rel_cheb</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node34"><a xlink:href="../proc/eval_rel_cheb.html" xlink:title="eval_rel_cheb">
+<polygon fill="#d9534f" stroke="#d9534f" points="1261.78,-206.27 1177.51,-206.27 1177.51,-182 1261.78,-182 1261.78,-206.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1219.65" y="-190.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">eval_rel_cheb</text>
+</a>
+</g>
+</g>
+<!-- proc~eval_fit&#45;&gt;proc~eval_rel_cheb -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge61" class="edge">
+<title>proc~eval_fit&#45;&gt;proc~eval_rel_cheb</title>
+<path fill="none" stroke="#000000" d="M1038.07,-230.82C1070.15,-224.3 1125.28,-213.1 1166.21,-204.79"/>
+<polygon fill="#000000" stroke="#000000" points="1166.76,-208.25 1175.86,-202.83 1165.36,-201.39 1166.76,-208.25"/>
+</g>
+<!-- proc~initialize_nr_cheb_svd -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node7" class="node">
+<title>proc~initialize_nr_cheb_svd</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node7"><a xlink:href="../proc/initialize_nr_cheb_svd.html" xlink:title="initialize_nr_cheb_svd">
+<polygon fill="#d9534f" stroke="#d9534f" points="1283.16,-450.27 1156.14,-450.27 1156.14,-426 1283.16,-426 1283.16,-450.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1219.65" y="-434.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">initialize_nr_cheb_svd</text>
+</a>
+</g>
+</g>
+<!-- proc~initialize_nr_cheb_svd&#45;&gt;proc~polynomial_supported -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge6" class="edge">
+<title>proc~initialize_nr_cheb_svd&#45;&gt;proc~polynomial_supported</title>
+<path fill="none" stroke="#000000" d="M1283.35,-427.62C1303.16,-424.56 1325.16,-421.43 1345.41,-419.13 1458.57,-406.33 1487.06,-400.13 1600.94,-400.13 1600.94,-400.13 1600.94,-400.13 1967.98,-400.13 2078.58,-400.13 2107.01,-390.06 2213.76,-361.13 2234.71,-355.46 2257.3,-346.87 2275.7,-339.2"/>
+<polygon fill="#000000" stroke="#000000" points="2277.06,-342.43 2284.9,-335.29 2274.32,-335.99 2277.06,-342.43"/>
+</g>
+<!-- proc~initialize_nr_cheb_svd&#45;&gt;proc~cheb_fit -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge12" class="edge">
+<title>proc~initialize_nr_cheb_svd&#45;&gt;proc~cheb_fit</title>
+<path fill="none" stroke="#000000" d="M1283.59,-438.78C1314.9,-439.1 1351.7,-439.48 1378.57,-439.75"/>
+<polygon fill="#000000" stroke="#000000" points="1378.25,-443.25 1388.28,-439.85 1378.32,-436.25 1378.25,-443.25"/>
+</g>
+<!-- proc~nr_cheb_species_eligible -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node9" class="node">
+<title>proc~nr_cheb_species_eligible</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node9"><a xlink:href="../proc/nr_cheb_species_eligible.html" xlink:title="nr_cheb_species_eligible">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1488.93,-372.27 1345.41,-372.27 1345.41,-348 1488.93,-348 1488.93,-372.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1417.17" y="-356.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">nr_cheb_species_eligible</text>
+</a>
+</g>
+</g>
+<!-- proc~initialize_nr_cheb_svd&#45;&gt;proc~nr_cheb_species_eligible -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge24" class="edge">
+<title>proc~initialize_nr_cheb_svd&#45;&gt;proc~nr_cheb_species_eligible</title>
+<path fill="none" stroke="#000000" d="M1274.33,-425.61C1286.17,-421.97 1298.45,-417.5 1309.41,-412.13 1327.14,-403.46 1327.98,-395.4 1345.41,-386.13 1351.7,-382.79 1358.52,-379.69 1365.36,-376.88"/>
+<polygon fill="#000000" stroke="#000000" points="1366.58,-380.16 1374.63,-373.27 1364.04,-373.64 1366.58,-380.16"/>
+</g>
+<!-- proc~nr_cheb_import -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node8" class="node">
+<title>proc~nr_cheb_import</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node8"><a xlink:href="../proc/nr_cheb_import.html" xlink:title="nr_cheb_import">
+<polygon fill="#d9534f" stroke="#d9534f" points="2014.36,-332.27 1919.59,-332.27 1919.59,-308 2014.36,-308 2014.36,-332.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1966.98" y="-316.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">nr_cheb_import</text>
+</a>
+</g>
+</g>
+<!-- proc~nr_cheb_import&#45;&gt;proc~polynomial_supported -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge7" class="edge">
+<title>proc~nr_cheb_import&#45;&gt;proc~polynomial_supported</title>
+<path fill="none" stroke="#000000" d="M2014.61,-320.4C2071.98,-320.74 2170.12,-321.3 2238.28,-321.7"/>
+<polygon fill="#000000" stroke="#000000" points="2237.84,-325.2 2247.86,-321.75 2237.88,-318.2 2237.84,-325.2"/>
+</g>
+<!-- proc~nr_cheb_import&#45;&gt;proc~cheb_from_coefficients -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge13" class="edge">
+<title>proc~nr_cheb_import&#45;&gt;proc~cheb_from_coefficients</title>
+<path fill="none" stroke="#000000" d="M2014.62,-310.15C2033.26,-306.16 2055.12,-301.48 2075.58,-297.1"/>
+<polygon fill="#000000" stroke="#000000" points="2076.24,-300.54 2085.29,-295.02 2074.78,-293.69 2076.24,-300.54"/>
+</g>
+<!-- proc~nr_cheb_species_eligible&#45;&gt;proc~polynomial_supported -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge8" class="edge">
+<title>proc~nr_cheb_species_eligible&#45;&gt;proc~polynomial_supported</title>
+<path fill="none" stroke="#000000" d="M1489.3,-360.13C1562.98,-360.13 1681.47,-360.13 1783.83,-360.13 1783.83,-360.13 1783.83,-360.13 1967.98,-360.13 2061.37,-360.13 2168.11,-346.27 2238,-335.29"/>
+<polygon fill="#000000" stroke="#000000" points="2238.5,-338.75 2247.82,-333.72 2237.39,-331.84 2238.5,-338.75"/>
+</g>
+<!-- proc~rel_cheb_import -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node10" class="node">
+<title>proc~rel_cheb_import</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node10"><a xlink:href="../proc/rel_cheb_import.html" xlink:title="rel_cheb_import">
+<polygon fill="#d9534f" stroke="#d9534f" points="2015.49,-126.27 1918.47,-126.27 1918.47,-102 2015.49,-102 2015.49,-126.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1966.98" y="-110.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">rel_cheb_import</text>
+</a>
+</g>
+</g>
+<!-- proc~rel_cheb_import&#45;&gt;proc~polynomial_supported -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge9" class="edge">
+<title>proc~rel_cheb_import&#45;&gt;proc~polynomial_supported</title>
+<path fill="none" stroke="#000000" d="M2015.76,-106.89C2068.71,-101.47 2154.45,-100.69 2213.76,-140.13 2270.35,-177.77 2297.83,-258.66 2308.38,-298.7"/>
+<polygon fill="#000000" stroke="#000000" points="2304.95,-299.39 2310.76,-308.25 2311.74,-297.7 2304.95,-299.39"/>
+</g>
+<!-- proc~rel_cheb_import&#45;&gt;proc~cheb_model_valid -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge16" class="edge">
+<title>proc~rel_cheb_import&#45;&gt;proc~cheb_model_valid</title>
+<path fill="none" stroke="#000000" d="M1985.98,-126.61C2017.21,-148.25 2081.62,-192.87 2118.32,-218.3"/>
+<polygon fill="#000000" stroke="#000000" points="2116,-220.95 2126.21,-223.77 2119.98,-215.2 2116,-220.95"/>
+</g>
+<!-- proc~cheb_polynomial_complex -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node11" class="node">
+<title>proc~cheb_polynomial_complex</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node11"><a xlink:href="../proc/cheb_polynomial_complex.html" xlink:title="cheb_polynomial_complex">
+<polygon fill="#d9534f" stroke="#d9534f" points="2043.24,-245.27 1890.72,-245.27 1890.72,-221 2043.24,-221 2043.24,-245.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1966.98" y="-229.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_polynomial_complex</text>
+</a>
+</g>
+</g>
+<!-- proc~cheb_polynomial_complex&#45;&gt;proc~cheb_model_valid -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge14" class="edge">
+<title>proc~cheb_polynomial_complex&#45;&gt;proc~cheb_model_valid</title>
+<path fill="none" stroke="#000000" d="M2043.52,-234.84C2055.97,-235.12 2068.76,-235.41 2080.91,-235.68"/>
+<polygon fill="#000000" stroke="#000000" points="2080.73,-239.18 2090.8,-235.9 2080.89,-232.18 2080.73,-239.18"/>
+</g>
+<!-- proc~complete_nr_cheb_initialization -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node12" class="node">
+<title>proc~complete_nr_cheb_initialization</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node12"><a xlink:href="../proc/complete_nr_cheb_initialization.html" xlink:title="complete_nr_cheb_initialization">
+<polygon fill="#d9534f" stroke="#d9534f" points="1309.41,-332.27 1129.89,-332.27 1129.89,-308 1309.41,-308 1309.41,-332.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1219.65" y="-316.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">complete_nr_cheb_initialization</text>
+</a>
+</g>
+</g>
+<!-- proc~complete_nr_cheb_initialization&#45;&gt;proc~nr_cheb_species_eligible -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge22" class="edge">
+<title>proc~complete_nr_cheb_initialization&#45;&gt;proc~nr_cheb_species_eligible</title>
+<path fill="none" stroke="#000000" d="M1282.25,-332.74C1301.7,-336.72 1323.38,-341.15 1343.53,-345.27"/>
+<polygon fill="#000000" stroke="#000000" points="1342.57,-348.65 1353.07,-347.22 1343.97,-341.79 1342.57,-348.65"/>
+</g>
+<!-- proc~pass_nr_cheb_models -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node20" class="node">
+<title>proc~pass_nr_cheb_models</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node20"><a xlink:href="../proc/pass_nr_cheb_models.html" xlink:title="pass_nr_cheb_models">
+<polygon fill="#d9534f" stroke="#d9534f" points="1665.82,-332.27 1538.05,-332.27 1538.05,-308 1665.82,-308 1665.82,-332.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1601.94" y="-316.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pass_nr_cheb_models</text>
+</a>
+</g>
+</g>
+<!-- proc~complete_nr_cheb_initialization&#45;&gt;proc~pass_nr_cheb_models -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge40" class="edge">
+<title>proc~complete_nr_cheb_initialization&#45;&gt;proc~pass_nr_cheb_models</title>
+<path fill="none" stroke="#000000" d="M1309.81,-320.13C1375.64,-320.13 1464.21,-320.13 1526.31,-320.13"/>
+<polygon fill="#000000" stroke="#000000" points="1526.07,-323.64 1536.07,-320.14 1526.07,-316.64 1526.07,-323.64"/>
+</g>
+<!-- proc~initialize_nr_cheb_production -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node13" class="node">
+<title>proc~initialize_nr_cheb_production</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node13"><a xlink:href="../proc/initialize_nr_cheb_production.html" xlink:title="initialize_nr_cheb_production">
+<polygon fill="#d9534f" stroke="#d9534f" points="1093.89,-413.27 927.87,-413.27 927.87,-389 1093.89,-389 1093.89,-413.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1010.88" y="-397.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">initialize_nr_cheb_production</text>
+</a>
+</g>
+</g>
+<!-- proc~initialize_nr_cheb_production&#45;&gt;proc~initialize_nr_cheb_svd -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge20" class="edge">
+<title>proc~initialize_nr_cheb_production&#45;&gt;proc~initialize_nr_cheb_svd</title>
+<path fill="none" stroke="#000000" d="M1082.46,-413.76C1102.5,-417.35 1124.37,-421.26 1144.61,-424.89"/>
+<polygon fill="#000000" stroke="#000000" points="1143.71,-428.28 1154.17,-426.6 1144.94,-421.39 1143.71,-428.28"/>
+</g>
+<!-- proc~initialize_nr_cheb_production&#45;&gt;proc~nr_cheb_species_eligible -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge23" class="edge">
+<title>proc~initialize_nr_cheb_production&#45;&gt;proc~nr_cheb_species_eligible</title>
+<path fill="none" stroke="#000000" d="M1094.37,-394.54C1154.14,-389.54 1236.85,-382.18 1309.41,-374.13 1317.33,-373.26 1325.57,-372.28 1333.81,-371.27"/>
+<polygon fill="#000000" stroke="#000000" points="1334.02,-374.77 1343.51,-370.06 1333.15,-367.82 1334.02,-374.77"/>
+</g>
+<!-- proc~initialize_rel_cheb -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node14" class="node">
+<title>proc~initialize_rel_cheb</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node14"><a xlink:href="../proc/initialize_rel_cheb.html" xlink:title="initialize_rel_cheb">
+<polygon fill="#d9534f" stroke="#d9534f" points="598.08,-472.27 492.06,-472.27 492.06,-448 598.08,-448 598.08,-472.27"/>
+<text xml:space="preserve" text-anchor="middle" x="545.07" y="-456.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">initialize_rel_cheb</text>
+</a>
+</g>
+</g>
+<!-- proc~initialize_rel_cheb&#45;&gt;proc~build_rel_cheb_rows -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge10" class="edge">
+<title>proc~initialize_rel_cheb&#45;&gt;proc~build_rel_cheb_rows</title>
+<path fill="none" stroke="#000000" d="M598.57,-461.7C718.88,-465.27 1014.53,-474.07 1149.47,-478.08"/>
+<polygon fill="#000000" stroke="#000000" points="1149.24,-481.57 1159.34,-478.37 1149.45,-474.58 1149.24,-481.57"/>
+</g>
+<!-- proc~landau_integrate -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node15" class="node">
+<title>proc~landau_integrate</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node15"><a xlink:href="../proc/landau_integrate.html" xlink:title="landau_integrate">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="882.49,-268.27 780.22,-268.27 780.22,-244 882.49,-244 882.49,-268.27"/>
+<text xml:space="preserve" text-anchor="middle" x="831.36" y="-252.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">landau_integrate</text>
+</a>
+</g>
+</g>
+<!-- proc~landau_integrate&#45;&gt;proc~eval_fit -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge17" class="edge">
+<title>proc~landau_integrate&#45;&gt;proc~eval_fit</title>
+<path fill="none" stroke="#000000" d="M882.76,-250.46C911.2,-247.25 946.16,-243.31 972.21,-240.38"/>
+<polygon fill="#000000" stroke="#000000" points="972.45,-243.87 981.99,-239.28 971.66,-236.92 972.45,-243.87"/>
+</g>
+<!-- proc~landau_integrate&#45;&gt;proc~nr_cheb_evaluation_active -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge38" class="edge">
+<title>proc~landau_integrate&#45;&gt;proc~nr_cheb_evaluation_active</title>
+<path fill="none" stroke="#000000" d="M882.86,-259.01C945.92,-262.6 1054.81,-268.8 1131.46,-273.17"/>
+<polygon fill="#000000" stroke="#000000" points="1130.83,-276.64 1141.01,-273.71 1131.23,-269.65 1130.83,-276.64"/>
+</g>
+<!-- proc~landau_integrate_rel -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node16" class="node">
+<title>proc~landau_integrate_rel</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node16"><a xlink:href="../proc/landau_integrate_rel.html" xlink:title="landau_integrate_rel">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="891.87,-226.27 770.85,-226.27 770.85,-202 891.87,-202 891.87,-226.27"/>
+<text xml:space="preserve" text-anchor="middle" x="831.36" y="-210.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">landau_integrate_rel</text>
+</a>
+</g>
+</g>
+<!-- proc~landau_integrate_rel&#45;&gt;proc~eval_fit -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge18" class="edge">
+<title>proc~landau_integrate_rel&#45;&gt;proc~eval_fit</title>
+<path fill="none" stroke="#000000" d="M891.97,-221.52C918.51,-224.81 948.96,-228.58 972.27,-231.47"/>
+<polygon fill="#000000" stroke="#000000" points="971.56,-234.91 981.91,-232.67 972.42,-227.97 971.56,-234.91"/>
+</g>
+<!-- proc~maxwellian_evaluate -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node17" class="node">
+<title>proc~maxwellian_evaluate</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node17"><a xlink:href="../proc/maxwellian_evaluate.html" xlink:title="maxwellian_evaluate">
+<polygon fill="#d9534f" stroke="#d9534f" points="2028.99,-287.27 1904.97,-287.27 1904.97,-263 2028.99,-263 2028.99,-287.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1966.98" y="-271.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">maxwellian_evaluate</text>
+</a>
+</g>
+</g>
+<!-- proc~maxwellian_evaluate&#45;&gt;proc~cheb_model_valid -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge15" class="edge">
+<title>proc~maxwellian_evaluate&#45;&gt;proc~cheb_model_valid</title>
+<path fill="none" stroke="#000000" d="M2026.6,-262.59C2044.08,-258.85 2063.33,-254.72 2081.15,-250.91"/>
+<polygon fill="#000000" stroke="#000000" points="2081.81,-254.35 2090.85,-248.83 2080.34,-247.5 2081.81,-254.35"/>
+</g>
+<!-- proc~nr_cheb_evaluation_active&#45;&gt;proc~nr_cheb_species_eligible -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge25" class="edge">
+<title>proc~nr_cheb_evaluation_active&#45;&gt;proc~nr_cheb_species_eligible</title>
+<path fill="none" stroke="#000000" d="M1283.9,-290.73C1292.59,-293.15 1301.31,-295.94 1309.41,-299.13 1337.74,-310.31 1367.65,-327.97 1388.58,-341.42"/>
+<polygon fill="#000000" stroke="#000000" points="1386.53,-344.27 1396.82,-346.81 1390.36,-338.41 1386.53,-344.27"/>
+</g>
+<!-- proc~output_fit -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node19" class="node">
+<title>proc~output_fit</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node19"><a xlink:href="../proc/output_fit.html" xlink:title="output_fit">
+<polygon fill="#d9534f" stroke="#d9534f" points="862.24,-373.27 800.47,-373.27 800.47,-349 862.24,-349 862.24,-373.27"/>
+<text xml:space="preserve" text-anchor="middle" x="831.36" y="-357.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">output_fit</text>
+</a>
+</g>
+</g>
+<!-- proc~output_fit&#45;&gt;proc~eval_fit -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge19" class="edge">
+<title>proc~output_fit&#45;&gt;proc~eval_fit</title>
+<path fill="none" stroke="#000000" d="M850.03,-348.69C881.19,-326.75 946.06,-281.07 982.87,-255.16"/>
+<polygon fill="#000000" stroke="#000000" points="984.62,-258.2 990.78,-249.58 980.59,-252.48 984.62,-258.2"/>
+</g>
+<!-- proc~output_fit&#45;&gt;proc~nr_cheb_species_eligible -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge26" class="edge">
+<title>proc~output_fit&#45;&gt;proc~nr_cheb_species_eligible</title>
+<path fill="none" stroke="#000000" d="M862.52,-361.08C949.3,-360.93 1201.84,-360.5 1333.75,-360.28"/>
+<polygon fill="#000000" stroke="#000000" points="1333.46,-363.78 1343.46,-360.26 1333.45,-356.78 1333.46,-363.78"/>
+</g>
+<!-- proc~pass_nr_cheb_models&#45;&gt;proc~nr_cheb_import -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge21" class="edge">
+<title>proc~pass_nr_cheb_models&#45;&gt;proc~nr_cheb_import</title>
+<path fill="none" stroke="#000000" d="M1666.18,-320.13C1734.31,-320.13 1841.81,-320.13 1907.88,-320.13"/>
+<polygon fill="#000000" stroke="#000000" points="1907.8,-323.64 1917.8,-320.14 1907.8,-316.64 1907.8,-323.64"/>
+</g>
+<!-- proc~pass_rel_cheb_models -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node21" class="node">
+<title>proc~pass_rel_cheb_models</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node21"><a xlink:href="../proc/pass_rel_cheb_models.html" xlink:title="pass_rel_cheb_models">
+<polygon fill="#d9534f" stroke="#d9534f" points="1075.89,-44.27 945.87,-44.27 945.87,-20 1075.89,-20 1075.89,-44.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1010.88" y="-28.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pass_rel_cheb_models</text>
+</a>
+</g>
+</g>
+<!-- proc~pass_rel_cheb_models&#45;&gt;proc~rel_cheb_import -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge27" class="edge">
+<title>proc~pass_rel_cheb_models&#45;&gt;proc~rel_cheb_import</title>
+<path fill="none" stroke="#000000" d="M1076.21,-39.09C1155.9,-47.09 1295.88,-59.13 1416.17,-59.13 1416.17,-59.13 1416.17,-59.13 1602.94,-59.13 1711.25,-59.13 1835.71,-83.36 1907.17,-99.66"/>
+<polygon fill="#000000" stroke="#000000" points="1906.17,-103.02 1916.7,-101.86 1907.75,-96.2 1906.17,-103.02"/>
+</g>
+<!-- interface~cheb_evaluate_polynomial -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node22" class="node">
+<title>interface~cheb_evaluate_polynomial</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node22"><a xlink:href="../interface/cheb_evaluate_polynomial.html" xlink:title="cheb_evaluate_polynomial">
+<polygon fill="#a7506f" stroke="#a7506f" points="1678.95,-206.27 1524.93,-206.27 1524.93,-182 1678.95,-182 1678.95,-206.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1601.94" y="-190.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate_polynomial</text>
+</a>
+</g>
+</g>
+<!-- interface~cheb_evaluate_polynomial&#45;&gt;proc~cheb_polynomial_complex -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge30" class="edge">
+<title>interface~cheb_evaluate_polynomial&#45;&gt;proc~cheb_polynomial_complex</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1663.2,-206.73C1679.9,-209.87 1698.08,-212.96 1714.95,-215.13 1769.21,-222.14 1830.44,-226.6 1878.85,-229.33"/>
+<polygon fill="#000000" stroke="#000000" points="1878.55,-232.82 1888.72,-229.87 1878.93,-225.83 1878.55,-232.82"/>
+</g>
+<!-- proc~cheb_polynomial_real -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node24" class="node">
+<title>proc~cheb_polynomial_real</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node24"><a xlink:href="../proc/cheb_polynomial_real.html" xlink:title="cheb_polynomial_real">
+<polygon fill="#d9534f" stroke="#d9534f" points="1848.72,-206.27 1720.95,-206.27 1720.95,-182 1848.72,-182 1848.72,-206.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1784.83" y="-190.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_polynomial_real</text>
+</a>
+</g>
+</g>
+<!-- interface~cheb_evaluate_polynomial&#45;&gt;proc~cheb_polynomial_real -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge44" class="edge">
+<title>interface~cheb_evaluate_polynomial&#45;&gt;proc~cheb_polynomial_real</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1679.39,-194.13C1689.24,-194.13 1699.3,-194.13 1709.12,-194.13"/>
+<polygon fill="#000000" stroke="#000000" points="1708.98,-197.64 1718.98,-194.14 1708.98,-190.64 1708.98,-197.64"/>
+</g>
+<!-- proc~cheb_evaluate_complex -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node23" class="node">
+<title>proc~cheb_evaluate_complex</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node23"><a xlink:href="../proc/cheb_evaluate_complex.html" xlink:title="cheb_evaluate_complex">
+<polygon fill="#d9534f" stroke="#d9534f" points="1854.72,-286.27 1714.95,-286.27 1714.95,-262 1854.72,-262 1854.72,-286.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1784.83" y="-270.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate_complex</text>
+</a>
+</g>
+</g>
+<!-- proc~cheb_evaluate_complex&#45;&gt;proc~cheb_polynomial_complex -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge28" class="edge">
+<title>proc~cheb_evaluate_complex&#45;&gt;proc~cheb_polynomial_complex</title>
+<path fill="none" stroke="#000000" d="M1840.86,-261.61C1859.37,-257.4 1880.22,-252.65 1899.52,-248.26"/>
+<polygon fill="#000000" stroke="#000000" points="1900.22,-251.69 1909.19,-246.06 1898.66,-244.87 1900.22,-251.69"/>
+</g>
+<!-- proc~cheb_evaluate_complex&#45;&gt;proc~maxwellian_evaluate -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge36" class="edge">
+<title>proc~cheb_evaluate_complex&#45;&gt;proc~maxwellian_evaluate</title>
+<path fill="none" stroke="#000000" d="M1854.97,-274.52C1867.5,-274.59 1880.61,-274.66 1893.24,-274.73"/>
+<polygon fill="#000000" stroke="#000000" points="1893.15,-278.23 1903.17,-274.79 1893.19,-271.23 1893.15,-278.23"/>
+</g>
+<!-- proc~cheb_polynomial_real&#45;&gt;proc~cheb_polynomial_complex -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge29" class="edge">
+<title>proc~cheb_polynomial_real&#45;&gt;proc~cheb_polynomial_complex</title>
+<path fill="none" stroke="#000000" d="M1843.83,-206.69C1860.78,-210.36 1879.47,-214.41 1897.03,-218.21"/>
+<polygon fill="#000000" stroke="#000000" points="1895.8,-221.52 1906.31,-220.22 1897.28,-214.68 1895.8,-221.52"/>
+</g>
+<!-- proc~determine_param_fit -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node25" class="node">
+<title>proc~determine_param_fit</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node25"><a xlink:href="../proc/determine_param_fit.html" xlink:title="determine_param_fit">
+<polygon fill="#d9534f" stroke="#d9534f" points="213.27,-373.27 90,-373.27 90,-349 213.27,-349 213.27,-373.27"/>
+<text xml:space="preserve" text-anchor="middle" x="151.63" y="-357.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">determine_param_fit</text>
+</a>
+</g>
+</g>
+<!-- proc~determine_param_fit&#45;&gt;proc~output_fit -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge39" class="edge">
+<title>proc~determine_param_fit&#45;&gt;proc~output_fit</title>
+<path fill="none" stroke="#000000" d="M213.7,-361.13C267.91,-361.13 349.25,-361.13 420.05,-361.13 420.05,-361.13 420.05,-361.13 546.07,-361.13 632.29,-361.13 733.21,-361.13 788.63,-361.13"/>
+<polygon fill="#000000" stroke="#000000" points="788.55,-364.64 798.55,-361.14 788.55,-357.64 788.55,-364.64"/>
+</g>
+<!-- proc~full_integrate -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node26" class="node">
+<title>proc~full_integrate</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node26"><a xlink:href="../proc/full_integrate.html" xlink:title="full_integrate">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="725.47,-226.27 643.45,-226.27 643.45,-202 725.47,-202 725.47,-226.27"/>
+<text xml:space="preserve" text-anchor="middle" x="684.46" y="-210.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">full_integrate</text>
+</a>
+</g>
+</g>
+<!-- proc~full_integrate&#45;&gt;proc~landau_integrate -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge34" class="edge">
+<title>proc~full_integrate&#45;&gt;proc~landau_integrate</title>
+<path fill="none" stroke="#000000" d="M725.83,-225.83C741.42,-230.35 759.5,-235.59 776.19,-240.43"/>
+<polygon fill="#000000" stroke="#000000" points="774.89,-243.7 785.47,-243.12 776.84,-236.98 774.89,-243.7"/>
+</g>
+<!-- proc~full_integrate&#45;&gt;proc~landau_integrate_rel -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge35" class="edge">
+<title>proc~full_integrate&#45;&gt;proc~landau_integrate_rel</title>
+<path fill="none" stroke="#000000" d="M725.83,-214.13C736.19,-214.13 747.65,-214.13 759.07,-214.13"/>
+<polygon fill="#000000" stroke="#000000" points="758.92,-217.64 768.92,-214.14 758.92,-210.64 758.92,-217.64"/>
+</g>
+<!-- proc~pass_distribution -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node27" class="node">
+<title>proc~pass_distribution</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node27"><a xlink:href="../proc/pass_distribution.html" xlink:title="pass_distribution">
+<polygon fill="#d9534f" stroke="#d9534f" points="734.85,-24.27 634.08,-24.27 634.08,0 734.85,0 734.85,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="684.46" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pass_distribution</text>
+</a>
+</g>
+</g>
+<!-- proc~pass_distribution&#45;&gt;proc~pass_rel_cheb_models -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge41" class="edge">
+<title>proc~pass_distribution&#45;&gt;proc~pass_rel_cheb_models</title>
+<path fill="none" stroke="#000000" d="M735.09,-15.19C788.14,-18.47 872.9,-23.69 934.27,-27.47"/>
+<polygon fill="#000000" stroke="#000000" points="933.73,-30.95 943.93,-28.07 934.16,-23.96 933.73,-30.95"/>
+</g>
+<!-- program~alps -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node28" class="node">
+<title>program~alps</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node28"><a xlink:href="../program/alps.html" xlink:title="alps">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="54,-293.27 0,-293.27 0,-269 54,-269 54,-293.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-277.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">alps</text>
+</a>
+</g>
+</g>
+<!-- program~alps&#45;&gt;proc~complete_nr_cheb_initialization -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge31" class="edge">
+<title>program~alps&#45;&gt;proc~complete_nr_cheb_initialization</title>
+<path fill="none" stroke="#000000" d="M54.47,-291.64C65.32,-295.53 78.1,-299.62 90,-302.13 181.1,-321.43 205.54,-321.13 298.65,-321.13 298.65,-321.13 298.65,-321.13 832.36,-321.13 929.52,-321.13 1040.42,-320.81 1118.4,-320.54"/>
+<polygon fill="#000000" stroke="#000000" points="1118.16,-324.04 1128.15,-320.5 1118.14,-317.04 1118.16,-324.04"/>
+</g>
+<!-- program~alps&#45;&gt;proc~initialize_nr_cheb_production -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge32" class="edge">
+<title>program~alps&#45;&gt;proc~initialize_nr_cheb_production</title>
+<path fill="none" stroke="#000000" d="M31.62,-293.7C38.72,-315.87 56.79,-361.52 90,-382.13 169.12,-431.25 205.54,-401.13 298.65,-401.13 298.65,-401.13 298.65,-401.13 685.46,-401.13 763.17,-401.13 851.35,-401.13 916.14,-401.13"/>
+<polygon fill="#000000" stroke="#000000" points="916.03,-404.64 926.03,-401.14 916.03,-397.64 916.03,-404.64"/>
+</g>
+<!-- program~alps&#45;&gt;proc~initialize_rel_cheb -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge33" class="edge">
+<title>program~alps&#45;&gt;proc~initialize_rel_cheb</title>
+<path fill="none" stroke="#000000" d="M29.67,-293.71C34.02,-321 48.43,-385.57 90,-415.13 207.1,-498.4 386.2,-486.27 480.67,-472.12"/>
+<polygon fill="#000000" stroke="#000000" points="480.92,-475.62 490.26,-470.62 479.84,-468.7 480.92,-475.62"/>
+</g>
+<!-- program~alps&#45;&gt;proc~determine_param_fit -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge45" class="edge">
+<title>program~alps&#45;&gt;proc~determine_param_fit</title>
+<path fill="none" stroke="#000000" d="M39.9,-293.54C51.76,-305.38 70.9,-323.14 90,-335.13 95.09,-338.33 100.65,-341.31 106.26,-344.03"/>
+<polygon fill="#000000" stroke="#000000" points="104.41,-347.03 114.96,-348 107.31,-340.66 104.41,-347.03"/>
+</g>
+<!-- program~alps&#45;&gt;proc~pass_distribution -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge47" class="edge">
+<title>program~alps&#45;&gt;proc~pass_distribution</title>
+<path fill="none" stroke="#000000" d="M30.49,-268.65C36.47,-241.31 53.92,-175.23 90,-133.13 160.8,-50.53 189.86,-5.13 298.65,-5.13 298.65,-5.13 298.65,-5.13 422.05,-5.13 490.78,-5.13 569.64,-7.58 622.62,-9.58"/>
+<polygon fill="#000000" stroke="#000000" points="622.21,-13.07 632.33,-9.96 622.48,-6.08 622.21,-13.07"/>
+</g>
+<!-- proc~map_search -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node35" class="node">
+<title>proc~map_search</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node35"><a xlink:href="../proc/map_search.html" xlink:title="map_search">
+<polygon fill="#d9534f" stroke="#d9534f" points="189.64,-293.27 113.62,-293.27 113.62,-269 189.64,-269 189.64,-293.27"/>
+<text xml:space="preserve" text-anchor="middle" x="151.63" y="-277.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">map_search</text>
+</a>
+</g>
+</g>
+<!-- program~alps&#45;&gt;proc~map_search -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge62" class="edge">
+<title>program~alps&#45;&gt;proc~map_search</title>
+<path fill="none" stroke="#000000" d="M54.31,-281.13C68.13,-281.13 85.51,-281.13 101.7,-281.13"/>
+<polygon fill="#000000" stroke="#000000" points="101.69,-284.64 111.69,-281.14 101.69,-277.64 101.69,-284.64"/>
+</g>
+<!-- proc~om_double_scan -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node36" class="node">
+<title>proc~om_double_scan</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node36"><a xlink:href="../proc/om_double_scan.html" xlink:title="om_double_scan">
+<polygon fill="#d9534f" stroke="#d9534f" points="350.04,-178.27 249.27,-178.27 249.27,-154 350.04,-154 350.04,-178.27"/>
+<text xml:space="preserve" text-anchor="middle" x="299.65" y="-162.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">om_double_scan</text>
+</a>
+</g>
+</g>
+<!-- program~alps&#45;&gt;proc~om_double_scan -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge63" class="edge">
+<title>program~alps&#45;&gt;proc~om_double_scan</title>
+<path fill="none" stroke="#000000" d="M45.01,-268.65C57.13,-260.14 74.04,-249.02 90,-241.13 140.32,-216.27 201,-195.4 243.93,-182.04"/>
+<polygon fill="#000000" stroke="#000000" points="244.74,-185.45 253.27,-179.17 242.68,-178.76 244.74,-185.45"/>
+</g>
+<!-- proc~om_scan -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node37" class="node">
+<title>proc~om_scan</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node37"><a xlink:href="../proc/om_scan.html" xlink:title="om_scan">
+<polygon fill="#d9534f" stroke="#d9534f" points="329.04,-136.27 270.27,-136.27 270.27,-112 329.04,-112 329.04,-136.27"/>
+<text xml:space="preserve" text-anchor="middle" x="299.65" y="-120.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">om_scan</text>
+</a>
+</g>
+</g>
+<!-- program~alps&#45;&gt;proc~om_scan -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge64" class="edge">
+<title>program~alps&#45;&gt;proc~om_scan</title>
+<path fill="none" stroke="#000000" d="M33.02,-268.59C41.65,-248.6 61.21,-209.58 90,-188.13 140.63,-150.42 213.74,-134.69 258.62,-128.3"/>
+<polygon fill="#000000" stroke="#000000" points="258.98,-131.78 268.44,-127 258.07,-124.84 258.98,-131.78"/>
+</g>
+<!-- proc~refine_guess -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node38" class="node">
+<title>proc~refine_guess</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node38"><a xlink:href="../proc/refine_guess.html" xlink:title="refine_guess">
+<polygon fill="#d9534f" stroke="#d9534f" points="338.79,-253.27 260.52,-253.27 260.52,-229 338.79,-229 338.79,-253.27"/>
+<text xml:space="preserve" text-anchor="middle" x="299.65" y="-237.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">refine_guess</text>
+</a>
+</g>
+</g>
+<!-- program~alps&#45;&gt;proc~refine_guess -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge66" class="edge">
+<title>program~alps&#45;&gt;proc~refine_guess</title>
+<path fill="none" stroke="#000000" d="M54.47,-270.63C65.32,-266.74 78.1,-262.65 90,-260.13 143.51,-248.8 206.14,-244.23 248.72,-242.38"/>
+<polygon fill="#000000" stroke="#000000" points="248.81,-245.88 258.66,-241.99 248.53,-238.89 248.81,-245.88"/>
+</g>
+<!-- interface~cheb_evaluate -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node29" class="node">
+<title>interface~cheb_evaluate</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node29"><a xlink:href="../interface/cheb_evaluate.html" xlink:title="cheb_evaluate">
+<polygon fill="#a7506f" stroke="#a7506f" points="1461.93,-248.27 1372.41,-248.27 1372.41,-224 1461.93,-224 1461.93,-248.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1417.17" y="-232.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate</text>
+</a>
+</g>
+</g>
+<!-- interface~cheb_evaluate&#45;&gt;proc~cheb_evaluate_complex -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge43" class="edge">
+<title>interface~cheb_evaluate&#45;&gt;proc~cheb_evaluate_complex</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1462.37,-246.15C1481.51,-250.15 1504.23,-254.43 1524.93,-257.13 1584.42,-264.91 1652.08,-269.19 1703.31,-271.52"/>
+<polygon fill="#000000" stroke="#000000" points="1702.99,-275.01 1713.13,-271.94 1703.29,-268.01 1702.99,-275.01"/>
+</g>
+<!-- proc~cheb_evaluate_real -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node30" class="node">
+<title>proc~cheb_evaluate_real</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node30"><a xlink:href="../proc/cheb_evaluate_real.html" xlink:title="cheb_evaluate_real">
+<polygon fill="#d9534f" stroke="#d9534f" points="1659.45,-248.27 1544.43,-248.27 1544.43,-224 1659.45,-224 1659.45,-248.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1601.94" y="-232.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cheb_evaluate_real</text>
+</a>
+</g>
+</g>
+<!-- interface~cheb_evaluate&#45;&gt;proc~cheb_evaluate_real -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge50" class="edge">
+<title>interface~cheb_evaluate&#45;&gt;proc~cheb_evaluate_real</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M1462.41,-236.13C1483.48,-236.13 1509.14,-236.13 1532.63,-236.13"/>
+<polygon fill="#000000" stroke="#000000" points="1532.44,-239.64 1542.44,-236.14 1532.44,-232.64 1532.44,-239.64"/>
+</g>
+<!-- proc~cheb_evaluate_real&#45;&gt;proc~cheb_evaluate_complex -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge42" class="edge">
+<title>proc~cheb_evaluate_real&#45;&gt;proc~cheb_evaluate_complex</title>
+<path fill="none" stroke="#000000" d="M1659.68,-248.05C1676.5,-251.59 1695.14,-255.5 1712.76,-259.2"/>
+<polygon fill="#000000" stroke="#000000" points="1711.87,-262.59 1722.37,-261.22 1713.31,-255.74 1711.87,-262.59"/>
+</g>
+<!-- proc~disp -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node31" class="node">
+<title>proc~disp</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node31"><a xlink:href="../proc/disp.html" xlink:title="disp">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="572.07,-197.27 518.07,-197.27 518.07,-173 572.07,-173 572.07,-197.27"/>
+<text xml:space="preserve" text-anchor="middle" x="545.07" y="-181.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">disp</text>
+</a>
+</g>
+</g>
+<!-- proc~disp&#45;&gt;proc~full_integrate -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge46" class="edge">
+<title>proc~disp&#45;&gt;proc~full_integrate</title>
+<path fill="none" stroke="#000000" d="M572.56,-190.73C589.33,-194.27 611.57,-198.96 631.73,-203.22"/>
+<polygon fill="#000000" stroke="#000000" points="631,-206.64 641.5,-205.28 632.44,-199.79 631,-206.64"/>
+</g>
+<!-- proc~calc_eigen -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node32" class="node">
+<title>proc~calc_eigen</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node32"><a xlink:href="../proc/calc_eigen.html" xlink:title="calc_eigen">
+<polygon fill="#d9534f" stroke="#d9534f" points="455.31,-95.27 386.79,-95.27 386.79,-71 455.31,-71 455.31,-95.27"/>
+<text xml:space="preserve" text-anchor="middle" x="421.05" y="-79.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">calc_eigen</text>
+</a>
+</g>
+</g>
+<!-- proc~calc_eigen&#45;&gt;proc~disp -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge51" class="edge">
+<title>proc~calc_eigen&#45;&gt;proc~disp</title>
+<path fill="none" stroke="#000000" d="M443.69,-95.64C447.89,-98.3 452.19,-101.2 456.06,-104.13 480.95,-123 506.97,-147.65 524.2,-164.78"/>
+<polygon fill="#000000" stroke="#000000" points="521.31,-166.84 530.84,-171.46 526.27,-161.9 521.31,-166.84"/>
+</g>
+<!-- proc~eval_nr_cheb&#45;&gt;interface~cheb_evaluate -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge48" class="edge">
+<title>proc~eval_nr_cheb&#45;&gt;interface~cheb_evaluate</title>
+<path fill="none" stroke="#000000" d="M1260.69,-236.13C1289.54,-236.13 1328.85,-236.13 1360.73,-236.13"/>
+<polygon fill="#000000" stroke="#000000" points="1360.59,-239.64 1370.59,-236.14 1360.59,-232.64 1360.59,-239.64"/>
+</g>
+<!-- proc~eval_rel_cheb&#45;&gt;interface~cheb_evaluate -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge49" class="edge">
+<title>proc~eval_rel_cheb&#45;&gt;interface~cheb_evaluate</title>
+<path fill="none" stroke="#000000" d="M1262.11,-203.04C1290.87,-209.22 1329.48,-217.51 1360.85,-224.25"/>
+<polygon fill="#000000" stroke="#000000" points="1360.06,-227.66 1370.57,-226.34 1361.53,-220.82 1360.06,-227.66"/>
+</g>
+<!-- proc~map_search&#45;&gt;proc~disp -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge52" class="edge">
+<title>proc~map_search&#45;&gt;proc~disp</title>
+<path fill="none" stroke="#000000" d="M190.1,-282.94C248.94,-284.46 365.62,-282.04 456.06,-246.13 480.55,-236.41 504.91,-218.75 521.76,-204.93"/>
+<polygon fill="#000000" stroke="#000000" points="523.77,-207.82 529.15,-198.69 519.25,-202.47 523.77,-207.82"/>
+</g>
+<!-- proc~map_search&#45;&gt;proc~refine_guess -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge65" class="edge">
+<title>proc~map_search&#45;&gt;proc~refine_guess</title>
+<path fill="none" stroke="#000000" d="M189.86,-270.94C207.87,-266 229.74,-260.01 249.14,-254.7"/>
+<polygon fill="#000000" stroke="#000000" points="250.05,-258.08 258.77,-252.06 248.2,-251.33 250.05,-258.08"/>
+</g>
+<!-- proc~om_double_scan&#45;&gt;proc~disp -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge53" class="edge">
+<title>proc~om_double_scan&#45;&gt;proc~disp</title>
+<path fill="none" stroke="#000000" d="M350.5,-170.03C396.68,-173.63 464.36,-178.91 506.24,-182.18"/>
+<polygon fill="#000000" stroke="#000000" points="505.84,-185.66 516.08,-182.95 506.38,-178.68 505.84,-185.66"/>
+</g>
+<!-- proc~om_double_scan&#45;&gt;proc~calc_eigen -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge58" class="edge">
+<title>proc~om_double_scan&#45;&gt;proc~calc_eigen</title>
+<path fill="none" stroke="#000000" d="M335.73,-153.56C340.73,-151.11 345.66,-148.3 350.04,-145.13 369.69,-130.92 367.52,-119.79 386.04,-104.13 386.83,-103.47 387.64,-102.81 388.47,-102.16"/>
+<polygon fill="#000000" stroke="#000000" points="390.42,-105.06 396.56,-96.42 386.38,-99.35 390.42,-105.06"/>
+</g>
+<!-- proc~secant -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node39" class="node">
+<title>proc~secant</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node39"><a xlink:href="../proc/secant.html" xlink:title="secant">
+<polygon fill="#d9534f" stroke="#d9534f" points="448.05,-137.27 394.05,-137.27 394.05,-113 448.05,-113 448.05,-137.27"/>
+<text xml:space="preserve" text-anchor="middle" x="421.05" y="-121.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">secant</text>
+</a>
+</g>
+</g>
+<!-- proc~om_double_scan&#45;&gt;proc~secant -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge67" class="edge">
+<title>proc~om_double_scan&#45;&gt;proc~secant</title>
+<path fill="none" stroke="#000000" d="M337.13,-153.61C351.66,-148.62 368.38,-142.88 382.97,-137.87"/>
+<polygon fill="#000000" stroke="#000000" points="383.9,-141.25 392.22,-134.69 381.62,-134.63 383.9,-141.25"/>
+</g>
+<!-- proc~secant_osc -->
+<g id="proc~~polynomial_supported~~CalledByGraph_node40" class="node">
+<title>proc~secant_osc</title>
+<g id="a_proc~~polynomial_supported~~CalledByGraph_node40"><a xlink:href="../proc/secant_osc.html" xlink:title="secant_osc">
+<polygon fill="#d9534f" stroke="#d9534f" points="456.06,-217.27 386.04,-217.27 386.04,-193 456.06,-193 456.06,-217.27"/>
+<text xml:space="preserve" text-anchor="middle" x="421.05" y="-201.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">secant_osc</text>
+</a>
+</g>
+</g>
+<!-- proc~om_double_scan&#45;&gt;proc~secant_osc -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge70" class="edge">
+<title>proc~om_double_scan&#45;&gt;proc~secant_osc</title>
+<path fill="none" stroke="#000000" d="M339.09,-178.69C350.57,-182.44 363.26,-186.59 375.12,-190.46"/>
+<polygon fill="#000000" stroke="#000000" points="373.69,-193.67 384.28,-193.45 375.86,-187.02 373.69,-193.67"/>
+</g>
+<!-- proc~om_scan&#45;&gt;proc~disp -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge54" class="edge">
+<title>proc~om_scan&#45;&gt;proc~disp</title>
+<path fill="none" stroke="#000000" d="M312.52,-111.63C327.83,-96.51 356.07,-71.87 386.04,-62.13 415.64,-52.52 428.38,-47.91 456.06,-62.13 496.88,-83.12 522.99,-132.79 535.44,-162.19"/>
+<polygon fill="#000000" stroke="#000000" points="532.13,-163.35 539.12,-171.31 538.63,-160.73 532.13,-163.35"/>
+</g>
+<!-- proc~om_scan&#45;&gt;proc~calc_eigen -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge59" class="edge">
+<title>proc~om_scan&#45;&gt;proc~calc_eigen</title>
+<path fill="none" stroke="#000000" d="M329.25,-114.31C343.27,-109.5 360.45,-103.6 376.09,-98.23"/>
+<polygon fill="#000000" stroke="#000000" points="376.85,-101.67 385.17,-95.11 374.58,-95.05 376.85,-101.67"/>
+</g>
+<!-- proc~om_scan&#45;&gt;proc~secant -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge68" class="edge">
+<title>proc~om_scan&#45;&gt;proc~secant</title>
+<path fill="none" stroke="#000000" d="M329.25,-124.37C345.17,-124.51 365.18,-124.68 382.37,-124.82"/>
+<polygon fill="#000000" stroke="#000000" points="382.18,-128.32 392.21,-124.9 382.24,-121.32 382.18,-128.32"/>
+</g>
+<!-- proc~om_scan&#45;&gt;proc~secant_osc -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge71" class="edge">
+<title>proc~om_scan&#45;&gt;proc~secant_osc</title>
+<path fill="none" stroke="#000000" d="M329.35,-134.58C336.33,-137.59 343.63,-141.16 350.04,-145.13 368.34,-156.49 386.74,-172.48 400.08,-185.1"/>
+<polygon fill="#000000" stroke="#000000" points="397.36,-187.33 406.98,-191.77 402.22,-182.3 397.36,-187.33"/>
+</g>
+<!-- proc~refine_guess&#45;&gt;proc~disp -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge55" class="edge">
+<title>proc~refine_guess&#45;&gt;proc~disp</title>
+<path fill="none" stroke="#000000" d="M338.99,-241.03C370.84,-240.09 417.09,-236.76 456.06,-226.13 475.54,-220.83 496.05,-211.51 512.37,-203.1"/>
+<polygon fill="#000000" stroke="#000000" points="513.91,-206.25 521.1,-198.46 510.63,-200.06 513.91,-206.25"/>
+</g>
+<!-- proc~refine_guess&#45;&gt;proc~secant -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge69" class="edge">
+<title>proc~refine_guess&#45;&gt;proc~secant</title>
+<path fill="none" stroke="#000000" d="M313.43,-228.72C333.99,-208.75 374.6,-169.3 399.34,-145.26"/>
+<polygon fill="#000000" stroke="#000000" points="401.55,-147.99 406.28,-138.51 396.67,-142.97 401.55,-147.99"/>
+</g>
+<!-- proc~refine_guess&#45;&gt;proc~secant_osc -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge72" class="edge">
+<title>proc~refine_guess&#45;&gt;proc~secant_osc</title>
+<path fill="none" stroke="#000000" d="M339.09,-229.55C350.45,-226.12 363,-222.34 374.76,-218.79"/>
+<polygon fill="#000000" stroke="#000000" points="375.71,-222.16 384.27,-215.92 373.69,-215.46 375.71,-222.16"/>
+</g>
+<!-- proc~secant&#45;&gt;proc~disp -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge56" class="edge">
+<title>proc~secant&#45;&gt;proc~disp</title>
+<path fill="none" stroke="#000000" d="M447.63,-137.71C465.2,-146.35 488.77,-157.94 508.21,-167.5"/>
+<polygon fill="#000000" stroke="#000000" points="506.65,-170.63 517.17,-171.91 509.74,-164.35 506.65,-170.63"/>
+</g>
+<!-- proc~secant_osc&#45;&gt;proc~disp -->
+<g id="proc~~polynomial_supported~~CalledByGraph_edge57" class="edge">
+<title>proc~secant_osc&#45;&gt;proc~disp</title>
+<path fill="none" stroke="#000000" d="M456.36,-199.51C472.02,-196.94 490.6,-193.9 506.61,-191.27"/>
+<polygon fill="#000000" stroke="#000000" points="506.95,-194.77 516.25,-189.69 505.82,-187.86 506.95,-194.77"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panprocpolynomial_supportedCalledByGraph = svgPanZoom('#procpolynomial_supportedCalledByGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CalledByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CalledByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              ALPS
+ was developed by Kristopher Klein, Daniel Verscharen<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

@@ -92,7 +92,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="29.6% of total for modules and submodules.">2477 statements</a>
+                 title="33.2% of total for modules and submodules.">2957 statements</a>
             </li>
 
         </ul>
@@ -129,6 +129,7 @@
       <div id="vars-0" class="collapse">
         <div class="list-group list-group-flush">
             <a class="list-group-item" href="../module/alps_analyt.html#variable-cheb_dp">cheb_dp</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#variable-wide">wide</a>
             <a class="list-group-item" href="../module/alps_analyt.html#variable-cheb_success">CHEB_SUCCESS</a>
             <a class="list-group-item" href="../module/alps_analyt.html#variable-cheb_reduced">CHEB_REDUCED</a>
             <a class="list-group-item" href="../module/alps_analyt.html#variable-cheb_no_samples">CHEB_NO_SAMPLES</a>
@@ -237,6 +238,8 @@
       <div id="funcs-0" class="collapse">
         <div class="list-group list-group-flush">
             <a class="list-group-item" href="../module/alps_analyt.html#proc-rel_cheb_initialization_status">rel_cheb_initialization_status</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-legendre_a">legendre_a</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-legendre_b">legendre_b</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-nr_cheb_species_eligible">nr_cheb_species_eligible</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-nr_cheb_evaluation_active">nr_cheb_evaluation_active</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-cheb_model_valid">cheb_model_valid</a>
@@ -263,6 +266,19 @@
             <a class="list-group-item" href="../module/alps_analyt.html#proc-rel_cheb_collection_info">rel_cheb_collection_info</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-release_rel_cheb_rows">release_rel_cheb_rows</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-cheb_fit">cheb_fit</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-series_derivative">series_derivative</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-series_value">series_value</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-maxwellian_design">maxwellian_design</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-weighted_series">weighted_series</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-weighted_product">weighted_product</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-maxwellian_series">maxwellian_series</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-maxwellian_evaluate">maxwellian_evaluate</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-hermite_design">hermite_design</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-hermite_differentiate">hermite_differentiate</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-hermite_clenshaw">hermite_clenshaw</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-legendre_design">legendre_design</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-legendre_differentiate">legendre_differentiate</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-legendre_clenshaw">legendre_clenshaw</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-cheb_differentiate">cheb_differentiate</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-cheb_from_coefficients">cheb_from_coefficients</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-release_nr_cheb">release_nr_cheb</a>
@@ -313,7 +329,140 @@
 
     <div class="col-md-9" id='text'>
       <p>This module contains functions and subroutines for the hybrid analytical continuation.</p>
-<br>      
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='alps_var.html'>alps_var</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: module~~alps_analyt~~UsesGraph Pages: 1 -->
+<svg id="modulealps_analytUsesGraph" width="261pt" height="32pt"
+ viewBox="0.00 0.00 261.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~alps_analyt~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>module~~alps_analyt~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 257.29,-28.27 257.29,4 -4,4"/>
+<!-- module~alps_analyt -->
+<g id="module~~alps_analyt~~UsesGraph_node1" class="node">
+<title>module~alps_analyt</title>
+<polygon fill="none" stroke="black" points="253.29,-24.27 181.77,-24.27 181.77,0 253.29,0 253.29,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="217.53" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">alps_analyt</text>
+</g>
+<!-- module~alps_var -->
+<g id="module~~alps_analyt~~UsesGraph_node2" class="node">
+<title>module~alps_var</title>
+<g id="a_module~~alps_analyt~~UsesGraph_node2"><a xlink:href="../module/alps_var.html" xlink:title="alps_var">
+<polygon fill="#337ab7" stroke="#337ab7" points="145.77,-24.27 90,-24.27 90,0 145.77,0 145.77,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117.88" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">alps_var</text>
+</a>
+</g>
+</g>
+<!-- module~alps_analyt&#45;&gt;module~alps_var -->
+<g id="module~~alps_analyt~~UsesGraph_edge1" class="edge">
+<title>module~alps_analyt&#45;&gt;module~alps_var</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M181.28,-12.13C173.59,-12.13 165.41,-12.13 157.59,-12.13"/>
+<polygon fill="#000000" stroke="#000000" points="157.63,-8.64 147.63,-12.14 157.63,-15.64 157.63,-8.64"/>
+</g>
+<!-- mpi -->
+<g id="module~~alps_analyt~~UsesGraph_node3" class="node">
+<title>mpi</title>
+<g id="a_module~~alps_analyt~~UsesGraph_node3"><a xlink:href="http://www.mpi-forum.org/docs/mpi-3.1/mpi31-report/node410.htm" xlink:title="mpi">
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">mpi</text>
+</a>
+</g>
+</g>
+<!-- module~alps_var&#45;&gt;mpi -->
+<g id="module~~alps_analyt~~UsesGraph_edge2" class="edge">
+<title>module~alps_var&#45;&gt;mpi</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M89.73,-12.13C82.19,-12.13 73.85,-12.13 65.81,-12.13"/>
+<polygon fill="#000000" stroke="#000000" points="65.89,-8.64 55.89,-12.14 65.89,-15.64 65.89,-8.64"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="511pt" height="32pt"
+ viewBox="0.00 0.00 511.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 506.88,-28.27 506.88,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="144.13,-24.27 71.87,-24.27 71.87,0 144.13,0 144.13,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="231.63,-24.27 162.37,-24.27 162.37,0 231.63,0 231.63,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="197" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="306.26,-24.27 249.74,-24.27 249.74,0 306.26,0 306.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="381.26,-24.27 324.74,-24.27 324.74,0 381.26,0 381.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="502.88,-24.27 399.12,-24.27 399.12,0 502.88,0 502.88,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="451" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to 
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
           <div class="card">
       <h3 class="card-header card-title bg-light">Used by</h3>
       <div class="card-body">
@@ -531,6 +680,23 @@ parameter
             <td><strong>cheb_dp</strong></td>
 <td> =</td>
                 <td>kind(1.d0)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wide"></span>
+              integer,
+            </td>
+              <td>private,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>wide</strong></td>
+<td> =</td>
+                <td>selected_real_kind(18, 4000)</td>
             <td>
                 
             </td>
@@ -1592,7 +1758,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~7"></span>
+              <span class="anchor" id="variable-model~9"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(in)</td>
@@ -1607,7 +1773,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-u~5"></span>
+              <span class="anchor" id="variable-u~10"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -1622,7 +1788,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~4"></span>
+              <span class="anchor" id="variable-value~8"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -1637,7 +1803,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~22"></span>
+              <span class="anchor" id="variable-status~21"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1652,7 +1818,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-derivative~3"></span>
+              <span class="anchor" id="variable-derivative~4"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -1726,7 +1892,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~8"></span>
+              <span class="anchor" id="variable-model~10"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(in)</td>
@@ -1741,7 +1907,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-u~6"></span>
+              <span class="anchor" id="variable-u~11"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -1756,7 +1922,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~5"></span>
+              <span class="anchor" id="variable-value~9"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -1771,7 +1937,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~23"></span>
+              <span class="anchor" id="variable-status~22"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1786,7 +1952,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-derivative~4"></span>
+              <span class="anchor" id="variable-derivative~5"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -1865,7 +2031,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~9"></span>
+              <span class="anchor" id="variable-model~11"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(in)</td>
@@ -1880,7 +2046,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-u~7"></span>
+              <span class="anchor" id="variable-u~12"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -1895,7 +2061,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~8"></span>
+              <span class="anchor" id="variable-value~12"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -1910,7 +2076,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~26"></span>
+              <span class="anchor" id="variable-status~25"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1925,7 +2091,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-derivative~6"></span>
+              <span class="anchor" id="variable-derivative~7"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -1967,7 +2133,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~10"></span>
+              <span class="anchor" id="variable-model~12"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(in)</td>
@@ -1982,7 +2148,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-u~8"></span>
+              <span class="anchor" id="variable-u~13"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -1997,7 +2163,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~9"></span>
+              <span class="anchor" id="variable-value~13"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -2012,7 +2178,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~27"></span>
+              <span class="anchor" id="variable-status~26"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -2027,7 +2193,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-derivative~7"></span>
+              <span class="anchor" id="variable-derivative~8"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -2263,7 +2429,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~2"></span>
+              <span class="anchor" id="variable-a"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(inout)</td>
@@ -2323,7 +2489,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~2"></span>
+              <span class="anchor" id="variable-s"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -2450,7 +2616,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
       </h3>
     </div>
     <div class="card-body">
-      <p>First-kind series, with full-weight c(0); no species/global state.</p>
+      <p>Self-contained evaluation model. Target and polynomial family are independent.</p>
 
         <h4>Components</h4>
           <table class="table table-striped varlist">
@@ -2463,6 +2629,23 @@ before a status is returned. The caller's FP environment is never changed.</p>
 <th></th><th scope="col">Initial</th>        <th scope="col"></th>
     </thead>
     <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+<td> =</td>
+                <td>POLY_CHEBYSHEV</td>
+            <td>
+
+            </td>
+        </tr>
         <tr>
             <td>
               <span class="anchor" id="variable-coefficients_imported"></span>
@@ -2499,7 +2682,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-coefficients~3"></span>
+              <span class="anchor" id="variable-coefficients"></span>
               real(kind=cheb_dp),
             </td>
               <td>public,</td>
@@ -3359,6 +3542,96 @@ before a status is returned. The caller's FP environment is never changed.</p>
   </div>
 
               <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-legendre_a"></span> <h3>private pure function <a href='../proc/legendre_a.html'>legendre_a</a>(k)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-k~6"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>k</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>real(kind=cheb_dp)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-legendre_b"></span> <h3>private pure function <a href='../proc/legendre_b.html'>legendre_b</a>(k)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-k~7"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>k</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>real(kind=cheb_dp)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
     <div class="card-header codesum"><span class="anchor" id="proc-nr_cheb_species_eligible"></span> <h3>public  function <a href='../proc/nr_cheb_species_eligible.html'>nr_cheb_species_eligible</a>(species)  
 </h3></div>
     <div class="card-body">
@@ -3468,7 +3741,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~11"></span>
+              <span class="anchor" id="variable-model~13"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(in)</td>
@@ -3515,7 +3788,7 @@ by the subroutine <a href="../proc/determine_param_fit.html">determine_param_fit
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~7"></span>
+              <span class="anchor" id="variable-is~2"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -3530,7 +3803,7 @@ by the subroutine <a href="../proc/determine_param_fit.html">determine_param_fit
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iperp~2"></span>
+              <span class="anchor" id="variable-iperp"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -3575,7 +3848,7 @@ by the subroutine <a href="../proc/determine_param_fit.html">determine_param_fit
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~28"></span>
+              <span class="anchor" id="variable-status~27"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -3653,7 +3926,7 @@ use <a href="../proc/eval_fit.html">eval_fit</a>.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~8"></span>
+              <span class="anchor" id="variable-is~3"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -3809,7 +4082,7 @@ Supported relativistic method-2 input and validation use this same hook.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~4"></span>
+              <span class="anchor" id="variable-status"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -3911,7 +4184,7 @@ get_rel_cheb_row instead. The counter is for lifecycle validation only.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~6"></span>
+              <span class="anchor" id="variable-status~3"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -3983,7 +4256,7 @@ get_rel_cheb_row instead. The counter is for lifecycle validation only.</p>
           
   <p>One contiguous column per row, Gamma-major then packed-species order.
 Minimal evaluator metadata: species/state/status/requested/effective/rank/
-sample_count/representation. Mapping: center/scale/Gamma. Two padded
+sample_count/representation/basis. Mapping: center/scale/Gamma. Two padded
 coefficient blocks hold c(0:Nmax) and d(0:Nmax). No fit diagnostics/workspaces.</p>
 
   <h4>Arguments</h4>
@@ -3999,7 +4272,7 @@ coefficient blocks hold c(0:Nmax) and d(0:Nmax). No fit diagnostics/workspaces.<
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-metadata~3"></span>
+              <span class="anchor" id="variable-metadata"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -4014,7 +4287,7 @@ coefficient blocks hold c(0:Nmax) and d(0:Nmax). No fit diagnostics/workspaces.<
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-mapping~3"></span>
+              <span class="anchor" id="variable-mapping"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -4029,7 +4302,7 @@ coefficient blocks hold c(0:Nmax) and d(0:Nmax). No fit diagnostics/workspaces.<
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-coefficients~4"></span>
+              <span class="anchor" id="variable-coefficients~2"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -4044,7 +4317,7 @@ coefficient blocks hold c(0:Nmax) and d(0:Nmax). No fit diagnostics/workspaces.<
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~7"></span>
+              <span class="anchor" id="variable-status~4"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -4115,7 +4388,7 @@ explicitly UNAVAILABLE/NaN; omitted sample-selection counts are -1.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-metadata~4"></span>
+              <span class="anchor" id="variable-metadata~2"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -4130,7 +4403,7 @@ explicitly UNAVAILABLE/NaN; omitted sample-selection counts are -1.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-mapping~4"></span>
+              <span class="anchor" id="variable-mapping~2"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -4145,7 +4418,7 @@ explicitly UNAVAILABLE/NaN; omitted sample-selection counts are -1.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-coefficients~5"></span>
+              <span class="anchor" id="variable-coefficients~3"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -4160,7 +4433,7 @@ explicitly UNAVAILABLE/NaN; omitted sample-selection counts are -1.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~8"></span>
+              <span class="anchor" id="variable-status~5"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -4181,7 +4454,7 @@ explicitly UNAVAILABLE/NaN; omitted sample-selection counts are -1.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-build_rel_cheb_rows"></span> <h3>public  subroutine <a href='../proc/build_rel_cheb_rows.html'>build_rel_cheb_rows</a>(gamma, parallel, distribution, species, degrees, status, selected, diagnostic_unit)  
+    <div class="card-header codesum"><span class="anchor" id="proc-build_rel_cheb_rows"></span> <h3>public  subroutine <a href='../proc/build_rel_cheb_rows.html'>build_rel_cheb_rows</a>(gamma, parallel, distribution, species, degrees, status, selected, diagnostic_unit, bases)  
 </h3></div>
     <div class="card-body">
           
@@ -4189,6 +4462,7 @@ explicitly UNAVAILABLE/NaN; omitted sample-selection counts are -1.</p>
 loaded/constructed and normalized the transformed tables. The conditional
 initialization hook is shared by supported production and validation input.
 species maps packed slots to original species; degrees=poly_order(species).
+bases, if supplied, is in packed species order.
 selected optionally restricts applicable slots, without changing packing.
 Rebuilding first releases this collection only. Inputs are never modified.
 SUCCESS means construction completed without unexpected row failures;
@@ -4239,7 +4513,7 @@ for every row, and report each failure. Diagnostics remain in log10 space.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-distribution~2"></span>
+              <span class="anchor" id="variable-distribution"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -4284,7 +4558,7 @@ for every row, and report each failure. Diagnostics remain in log10 space.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~9"></span>
+              <span class="anchor" id="variable-status~6"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -4299,7 +4573,7 @@ for every row, and report each failure. Diagnostics remain in log10 space.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-selected~3"></span>
+              <span class="anchor" id="variable-selected~2"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -4323,6 +4597,21 @@ for every row, and report each failure. Diagnostics remain in log10 space.</p>
             </td>
             <td>::</td>
             <td><strong>diagnostic_unit</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bases"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>bases</strong>(:)</td>
             <td>
 
             </td>
@@ -4416,7 +4705,7 @@ absent collections/invalid indices return INVALID_MODEL, NOT_BUILT.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~10"></span>
+              <span class="anchor" id="variable-status~7"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -4566,11 +4855,12 @@ overhead and counts both value and derivative payloads. No fitting occurs.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-cheb_fit"></span> <h3>public  subroutine <a href='../proc/cheb_fit.html'>cheb_fit</a>(u, values, requested_degree, model, status, rcond, representation)  
+    <div class="card-header codesum"><span class="anchor" id="proc-cheb_fit"></span> <h3>public  subroutine <a href='../proc/cheb_fit.html'>cheb_fit</a>(u, values, requested_degree, model, status, rcond, representation, basis, p_center, p_scale)  
 </h3></div>
     <div class="card-body">
           
-  <p>Default DIRECT fits values; LOG10 fits log10 of strictly positive samples.
+  <p>The optional basis defaults to first-kind Chebyshev with full-weight c(0).
+Default DIRECT fits values; LOG10 fits log10 of strictly positive samples.
 Only exact zeros strictly outside the positive coordinate interval are
 excluded. A zero coincident with a positive sample is an interior zero.
 No floors, physical support selection, or extrapolation cutoff is applied.
@@ -4651,7 +4941,7 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~11"></span>
+              <span class="anchor" id="variable-status~8"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -4694,6 +4984,51 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
 
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~2"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-p_center"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>p_center</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-p_scale"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>p_scale</strong></td>
+            <td>
+
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -4702,7 +5037,7 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-cheb_differentiate"></span> <h3>private pure subroutine <a href='../proc/cheb_differentiate.html'>cheb_differentiate</a>(c, d, ok)  
+    <div class="card-header codesum"><span class="anchor" id="proc-series_derivative"></span> <h3>private pure subroutine <a href='../proc/series_derivative.html'>series_derivative</a>(model, ok)  
 </h3></div>
     <div class="card-body">
           
@@ -4721,30 +5056,15 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-c"></span>
-              real(kind=cheb_dp),
+              <span class="anchor" id="variable-model~3"></span>
+              type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
-<td>intent(in)</td>
+<td>intent(inout)</td>
               <td></td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>c</strong>(0:)</td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-d~2"></span>
-              real(kind=cheb_dp),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>d</strong>(0:)</td>
+            <td><strong>model</strong></td>
             <td>
 
             </td>
@@ -4772,7 +5092,1145 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-cheb_from_coefficients"></span> <h3>public  subroutine <a href='../proc/cheb_from_coefficients.html'>cheb_from_coefficients</a>(coefficients, degree, center, scale, representation, model, status)  
+    <div class="card-header codesum"><span class="anchor" id="proc-series_value"></span> <h3>private pure subroutine <a href='../proc/series_value.html'>series_value</a>(basis, c, z, value, ok)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~3"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-z"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>z</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-value~2"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>value</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ok~2"></span>
+              logical,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ok</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-maxwellian_design"></span> <h3>public pure subroutine <a href='../proc/maxwellian_design.html'>maxwellian_design</a>(x, a)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Carry half the Gaussian in each recurrence term and apply the other
+half only at storage. A binary64 exp(-x*x) seed can vanish too early.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~2"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(:,0:)</td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-weighted_series"></span> <h3>private pure subroutine <a href='../proc/weighted_series.html'>weighted_series</a>(c, z, q, ok)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Same normalized Clenshaw recurrence as hermite_clenshaw, with
+exponent headroom for the product rule and final Gaussian.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~2"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-z~3"></span>
+              complex(kind=wide),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>z</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-q"></span>
+              complex(kind=wide),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>q</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ok~3"></span>
+              logical,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ok</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-weighted_product"></span> <h3>private pure subroutine <a href='../proc/weighted_product.html'>weighted_product</a>(q, phase, power, v, status)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Classify each rotated component after combining its binary exponent
+with the real Gaussian exponent. Preserve structural zeros exactly.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-q~2"></span>
+              complex(kind=wide),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>q</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-phase"></span>
+              complex(kind=wide),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>phase</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-power"></span>
+              real(kind=wide),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>power</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-v"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>v</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-status~9"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>status</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-maxwellian_series"></span> <h3>private pure subroutine <a href='../proc/maxwellian_series.html'>maxwellian_series</a>(c, x, v, vs, dc, width, d, ds)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~3"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~2"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-v~2"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>v</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vs"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vs</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dc"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>dc</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-width"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>width</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-d~2"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>d</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ds"></span>
+              integer,
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ds</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-maxwellian_evaluate"></span> <h3>private pure subroutine <a href='../proc/maxwellian_evaluate.html'>maxwellian_evaluate</a>(model, u, value, status, derivative, vs, ds)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-model~4"></span>
+              type(<a href='../type/cheb_model.html'>cheb_model</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>model</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-u~3"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>u</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-value~3"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>value</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-status~10"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>status</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-derivative~2"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(inout),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>derivative</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vs~2"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vs</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ds~2"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ds</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-hermite_design"></span> <h3>public pure subroutine <a href='../proc/hermite_design.html'>hermite_design</a>(x, a, ok)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Columns on the normalized retained nodes, with unit sample weights.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~4"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~4"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(:,0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ok~6"></span>
+              logical,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ok</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-hermite_differentiate"></span> <h3>public pure subroutine <a href='../proc/hermite_differentiate.html'>hermite_differentiate</a>(c, d, ok)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~4"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-d~4"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>d</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ok~7"></span>
+              logical,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ok</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-hermite_clenshaw"></span> <h3>public pure subroutine <a href='../proc/hermite_clenshaw.html'>hermite_clenshaw</a>(coeff, x, value, ok)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-coeff"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>coeff</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~5"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-value~4"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>value</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ok~8"></span>
+              logical,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ok</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-legendre_design"></span> <h3>public pure subroutine <a href='../proc/legendre_design.html'>legendre_design</a>(x, a, ok)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Columns on the normalized retained nodes, with unit sample weights.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~6"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~5"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(:,0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ok~9"></span>
+              logical,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ok</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-legendre_differentiate"></span> <h3>public pure subroutine <a href='../proc/legendre_differentiate.html'>legendre_differentiate</a>(c, d, ok)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~5"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-d~5"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>d</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ok~10"></span>
+              logical,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ok</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-legendre_clenshaw"></span> <h3>public pure subroutine <a href='../proc/legendre_clenshaw.html'>legendre_clenshaw</a>(coeff, x, value, ok)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-coeff~2"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>coeff</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~7"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-value~5"></span>
+              complex(kind=cheb_dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>value</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ok~11"></span>
+              logical,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ok</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-cheb_differentiate"></span> <h3>private pure subroutine <a href='../proc/cheb_differentiate.html'>cheb_differentiate</a>(c, d, ok)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~6"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-d~6"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>d</strong>(0:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ok~12"></span>
+              logical,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ok</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-cheb_from_coefficients"></span> <h3>public  subroutine <a href='../proc/cheb_from_coefficients.html'>cheb_from_coefficients</a>(coefficients, degree, center, scale, representation, model, status, basis)  
 </h3></div>
     <div class="card-body">
           
@@ -4791,7 +6249,7 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-coefficients~6"></span>
+              <span class="anchor" id="variable-coefficients~4"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -4866,7 +6324,7 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~3"></span>
+              <span class="anchor" id="variable-model~5"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(out)</td>
@@ -4881,7 +6339,7 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~12"></span>
+              <span class="anchor" id="variable-status~11"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -4890,6 +6348,21 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
             </td>
             <td>::</td>
             <td><strong>status</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~4"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
             <td>
 
             </td>
@@ -4974,7 +6447,7 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~13"></span>
+              <span class="anchor" id="variable-status~12"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -5044,7 +6517,7 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-u~3"></span>
+              <span class="anchor" id="variable-u~8"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5059,7 +6532,7 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~2"></span>
+              <span class="anchor" id="variable-value~6"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -5074,7 +6547,7 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~14"></span>
+              <span class="anchor" id="variable-status~13"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -5089,7 +6562,7 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-derivative~2"></span>
+              <span class="anchor" id="variable-derivative~3"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -5175,7 +6648,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~15"></span>
+              <span class="anchor" id="variable-status~14"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -5260,7 +6733,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~4"></span>
+              <span class="anchor" id="variable-model~6"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(out)</td>
@@ -5290,7 +6763,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~16"></span>
+              <span class="anchor" id="variable-status~15"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -5345,7 +6818,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rows~4"></span>
+              <span class="anchor" id="variable-rows~2"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -5360,7 +6833,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-builds~2"></span>
+              <span class="anchor" id="variable-builds"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -5375,7 +6848,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-fits~2"></span>
+              <span class="anchor" id="variable-fits"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -5430,7 +6903,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
 </h3></div>
     <div class="card-body">
           
-  
+  <p>Field 18 identifies the family for worker-side derivative regeneration.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -5445,7 +6918,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-metadata~5"></span>
+              <span class="anchor" id="variable-metadata~3"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -5460,7 +6933,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-mapping~5"></span>
+              <span class="anchor" id="variable-mapping~3"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -5475,7 +6948,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-coefficients~7"></span>
+              <span class="anchor" id="variable-coefficients~5"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -5490,7 +6963,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~17"></span>
+              <span class="anchor" id="variable-status~16"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -5560,7 +7033,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-metadata~6"></span>
+              <span class="anchor" id="variable-metadata~4"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -5575,7 +7048,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-mapping~6"></span>
+              <span class="anchor" id="variable-mapping~4"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5590,7 +7063,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-coefficients~8"></span>
+              <span class="anchor" id="variable-coefficients~6"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5605,7 +7078,7 @@ with their own status; an actual solver/allocation failure fails setup.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~18"></span>
+              <span class="anchor" id="variable-status~17"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -5626,13 +7099,13 @@ with their own status; an actual solver/allocation failure fails setup.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-cheb_fit_direct"></span> <h3>private  subroutine <a href='../proc/cheb_fit_direct.html'>cheb_fit_direct</a>(u, values, requested_degree, model, status, rcond)  
+    <div class="card-header codesum"><span class="anchor" id="proc-cheb_fit_direct"></span> <h3>private  subroutine <a href='../proc/cheb_fit_direct.html'>cheb_fit_direct</a>(u, values, requested_degree, model, status, rcond, basis, p_center, p_scale)  
 </h3></div>
     <div class="card-body">
           
   <p>Unweighted rectangular SVD fit on actual, possibly repeated/unsorted nodes.
 The default RCOND is max(number of samples,initial columns)*epsilon.
-A degenerate interval has center=u(1), scale=1 and is fitted as a constant.
+Coincident samples use a unit scale except for a prescribed physical Gaussian.
 Rank loss causes a new lower-degree least-squares solve, never truncation.
 Input contract (also cheb_evaluate): finite data are supported; quiet NaNs
 and infinities are rejected by status. Signaling NaNs are not trap-safe:
@@ -5652,7 +7125,7 @@ or exception traps are changed by this kernel.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-u~4"></span>
+              <span class="anchor" id="variable-u~9"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5697,7 +7170,7 @@ or exception traps are changed by this kernel.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~5"></span>
+              <span class="anchor" id="variable-model~7"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(out)</td>
@@ -5712,7 +7185,7 @@ or exception traps are changed by this kernel.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~19"></span>
+              <span class="anchor" id="variable-status~18"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -5736,6 +7209,51 @@ or exception traps are changed by this kernel.</p>
             </td>
             <td>::</td>
             <td><strong>rcond</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~5"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-p_center~2"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>p_center</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-p_scale~2"></span>
+              real(kind=cheb_dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>p_scale</strong></td>
             <td>
 
             </td>
@@ -5769,7 +7287,7 @@ an out-of-range L2 norm need not prevent a finite RMS or relative residual.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~2"></span>
+              <span class="anchor" id="variable-x~9"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5799,7 +7317,7 @@ an out-of-range L2 norm need not prevent a finite RMS or relative residual.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~6"></span>
+              <span class="anchor" id="variable-model~8"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(inout)</td>
@@ -5871,7 +7389,7 @@ at working precision; FAILED means computation/inputs were unavailable.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~3"></span>
+              <span class="anchor" id="variable-value~7"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -5886,7 +7404,7 @@ at working precision; FAILED means computation/inputs were unavailable.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~20"></span>
+              <span class="anchor" id="variable-status~19"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -5907,7 +7425,7 @@ at working precision; FAILED means computation/inputs were unavailable.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-cheb_svd"></span> <h3>private  subroutine <a href='../proc/cheb_svd.html'>cheb_svd</a>(x, y, degree, tolerance, coeff, rank, smin, smax, lapack_info, status)  
+    <div class="card-header codesum"><span class="anchor" id="proc-cheb_svd"></span> <h3>private  subroutine <a href='../proc/cheb_svd.html'>cheb_svd</a>(x, y, degree, tolerance, coeff, rank, smin, smax, lapack_info, status, basis, shift)  
 </h3></div>
     <div class="card-body">
           
@@ -5927,7 +7445,7 @@ DGELSD integer workspace: 3<em>n</em>NLVL+11*n, NLVL from ILAENV(9).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~3"></span>
+              <span class="anchor" id="variable-x~10"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5942,7 +7460,7 @@ DGELSD integer workspace: 3<em>n</em>NLVL+11*n, NLVL from ILAENV(9).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-y~2"></span>
+              <span class="anchor" id="variable-y~3"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5987,7 +7505,7 @@ DGELSD integer workspace: 3<em>n</em>NLVL+11*n, NLVL from ILAENV(9).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-coeff~3"></span>
+              <span class="anchor" id="variable-coeff~5"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -6062,7 +7580,7 @@ DGELSD integer workspace: 3<em>n</em>NLVL+11*n, NLVL from ILAENV(9).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~21"></span>
+              <span class="anchor" id="variable-status~20"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -6071,6 +7589,36 @@ DGELSD integer workspace: 3<em>n</em>NLVL+11*n, NLVL from ILAENV(9).</p>
             </td>
             <td>::</td>
             <td><strong>status</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~6"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-shift~2"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>shift</strong></td>
             <td>
 
             </td>
@@ -6102,7 +7650,7 @@ DGELSD integer workspace: 3<em>n</em>NLVL+11*n, NLVL from ILAENV(9).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~7"></span>
+              <span class="anchor" id="variable-model~9"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(in)</td>
@@ -6117,7 +7665,7 @@ DGELSD integer workspace: 3<em>n</em>NLVL+11*n, NLVL from ILAENV(9).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-u~5"></span>
+              <span class="anchor" id="variable-u~10"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -6132,7 +7680,7 @@ DGELSD integer workspace: 3<em>n</em>NLVL+11*n, NLVL from ILAENV(9).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~4"></span>
+              <span class="anchor" id="variable-value~8"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -6147,7 +7695,7 @@ DGELSD integer workspace: 3<em>n</em>NLVL+11*n, NLVL from ILAENV(9).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~22"></span>
+              <span class="anchor" id="variable-status~21"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -6162,7 +7710,7 @@ DGELSD integer workspace: 3<em>n</em>NLVL+11*n, NLVL from ILAENV(9).</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-derivative~3"></span>
+              <span class="anchor" id="variable-derivative~4"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -6237,7 +7785,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~8"></span>
+              <span class="anchor" id="variable-model~10"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(in)</td>
@@ -6252,7 +7800,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-u~6"></span>
+              <span class="anchor" id="variable-u~11"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -6267,7 +7815,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~5"></span>
+              <span class="anchor" id="variable-value~9"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -6282,7 +7830,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~23"></span>
+              <span class="anchor" id="variable-status~22"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -6297,7 +7845,7 @@ Hard failures publish only quiet NaNs; the fitted model remains valid.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-derivative~4"></span>
+              <span class="anchor" id="variable-derivative~5"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -6372,7 +7920,7 @@ accuracy. This numerical reliability limit is unrelated to physical support.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-p~2"></span>
+              <span class="anchor" id="variable-p~3"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -6387,7 +7935,7 @@ accuracy. This numerical reliability limit is unrelated to physical support.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~6"></span>
+              <span class="anchor" id="variable-value~10"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -6402,7 +7950,7 @@ accuracy. This numerical reliability limit is unrelated to physical support.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~24"></span>
+              <span class="anchor" id="variable-status~23"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -6432,7 +7980,7 @@ accuracy. This numerical reliability limit is unrelated to physical support.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-derivative~5"></span>
+              <span class="anchor" id="variable-derivative~6"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -6520,7 +8068,7 @@ no boundary value is clamped and no overflowing SCALE is ever attempted.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~7"></span>
+              <span class="anchor" id="variable-value~11"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -6535,7 +8083,7 @@ no boundary value is clamped and no overflowing SCALE is ever attempted.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~25"></span>
+              <span class="anchor" id="variable-status~24"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -6575,7 +8123,7 @@ no boundary value is clamped and no overflowing SCALE is ever attempted.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~9"></span>
+              <span class="anchor" id="variable-model~11"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(in)</td>
@@ -6590,7 +8138,7 @@ no boundary value is clamped and no overflowing SCALE is ever attempted.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-u~7"></span>
+              <span class="anchor" id="variable-u~12"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -6605,7 +8153,7 @@ no boundary value is clamped and no overflowing SCALE is ever attempted.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~8"></span>
+              <span class="anchor" id="variable-value~12"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -6620,7 +8168,7 @@ no boundary value is clamped and no overflowing SCALE is ever attempted.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~26"></span>
+              <span class="anchor" id="variable-status~25"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -6635,7 +8183,7 @@ no boundary value is clamped and no overflowing SCALE is ever attempted.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-derivative~6"></span>
+              <span class="anchor" id="variable-derivative~7"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -6678,7 +8226,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-model~10"></span>
+              <span class="anchor" id="variable-model~12"></span>
               type(<a href='../type/cheb_model.html'>cheb_model</a>),
             </td>
 <td>intent(in)</td>
@@ -6693,7 +8241,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-u~8"></span>
+              <span class="anchor" id="variable-u~13"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -6708,7 +8256,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~9"></span>
+              <span class="anchor" id="variable-value~13"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -6723,7 +8271,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-status~27"></span>
+              <span class="anchor" id="variable-status~26"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -6738,7 +8286,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-derivative~7"></span>
+              <span class="anchor" id="variable-derivative~8"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out),</td>
@@ -6778,7 +8326,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-coeff~4"></span>
+              <span class="anchor" id="variable-coeff~6"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -6793,7 +8341,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~5"></span>
+              <span class="anchor" id="variable-x~12"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -6808,7 +8356,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~10"></span>
+              <span class="anchor" id="variable-value~14"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -6823,7 +8371,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ok~9"></span>
+              <span class="anchor" id="variable-ok~20"></span>
               logical,
             </td>
 <td>intent(out)</td>
@@ -6866,7 +8414,7 @@ such as (H-spacing(H))+spacing(H) remain accepted. Opposite signs are safe.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~4"></span>
+              <span class="anchor" id="variable-a~7"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -6896,7 +8444,7 @@ such as (H-spacing(H))+spacing(H) remain accepted. Opposite signs are safe.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~11"></span>
+              <span class="anchor" id="variable-value~15"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -6911,7 +8459,7 @@ such as (H-spacing(H))+spacing(H) remain accepted. Opposite signs are safe.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ok~10"></span>
+              <span class="anchor" id="variable-ok~21"></span>
               logical,
             </td>
 <td>intent(out)</td>
@@ -6953,7 +8501,7 @@ no potentially upward-rounded H/abs(b) threshold is used.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~5"></span>
+              <span class="anchor" id="variable-a~8"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -6983,7 +8531,7 @@ no potentially upward-rounded H/abs(b) threshold is used.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~12"></span>
+              <span class="anchor" id="variable-value~16"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -6998,7 +8546,7 @@ no potentially upward-rounded H/abs(b) threshold is used.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ok~11"></span>
+              <span class="anchor" id="variable-ok~22"></span>
               logical,
             </td>
 <td>intent(out)</td>
@@ -7040,7 +8588,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~6"></span>
+              <span class="anchor" id="variable-a~9"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -7070,7 +8618,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~13"></span>
+              <span class="anchor" id="variable-value~17"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -7085,7 +8633,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ok~12"></span>
+              <span class="anchor" id="variable-ok~23"></span>
               logical,
             </td>
 <td>intent(out)</td>
@@ -7125,7 +8673,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~7"></span>
+              <span class="anchor" id="variable-a~10"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -7155,7 +8703,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~14"></span>
+              <span class="anchor" id="variable-value~18"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -7170,7 +8718,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ok~13"></span>
+              <span class="anchor" id="variable-ok~24"></span>
               logical,
             </td>
 <td>intent(out)</td>
@@ -7210,7 +8758,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~8"></span>
+              <span class="anchor" id="variable-a~11"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -7240,7 +8788,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-value~15"></span>
+              <span class="anchor" id="variable-value~19"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -7255,7 +8803,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ok~14"></span>
+              <span class="anchor" id="variable-ok~25"></span>
               logical,
             </td>
 <td>intent(out)</td>
@@ -7350,7 +8898,7 @@ fit parameter array.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~11"></span>
+              <span class="anchor" id="variable-is~6"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -7425,7 +8973,7 @@ fit parameter array.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iperp~5"></span>
+              <span class="anchor" id="variable-iperp~4"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -7497,7 +9045,7 @@ The variable quality is the sum of the squares of all residuals.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~12"></span>
+              <span class="anchor" id="variable-is~7"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -7512,7 +9060,7 @@ The variable quality is the sum of the squares of all residuals.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-g~6"></span>
+              <span class="anchor" id="variable-g~7"></span>
               double precision,
             </td>
 <td>intent(in)</td>
@@ -7587,7 +9135,7 @@ The variable quality is the sum of the squares of all residuals.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iperp~6"></span>
+              <span class="anchor" id="variable-iperp~5"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -7602,7 +9150,7 @@ The variable quality is the sum of the squares of all residuals.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-npar~2"></span>
+              <span class="anchor" id="variable-npar"></span>
               integer,
             </td>
 <td>intent(in)</td>

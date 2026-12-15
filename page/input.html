@@ -328,7 +328,7 @@ Treat $f_{j}$ as non-relativistic or relativistic.
 Analytic bimaxwellian species (<code>use_bM=T</code>) require <code>relat=F</code>.</p>
 <p><strong><code>log_fit</code></strong><br>
 Use linear or $\log_{10}$ fitting routine. 
-Relativistic numerical Chebyshev
+Relativistic numerical polynomial
 continuation (<code>relat=T</code>, <code>AC_method=2</code>) supports only <code>log_fit=T</code>.</p>
 <p><strong><code>use_bM</code></strong><br>
 Use actual numerical integration (F) or 
@@ -343,7 +343,7 @@ Choose the method for the evaluation of the analytic continuation:</p>
 <em>The limits of this analytic continuation for 
 $|\gamma|\gtsrim |\omega_{r}|$ are being investigated</em>.</li>
 </ul>
-<p>Relativistic numerical method 2 uses native SVD/Clenshaw models at fixed Lorentz factor, with <code>kind=1</code>, positive requested <code>order</code>, and <code>log_fit=T</code>. 
+<p>Relativistic numerical method 2 uses native SVD/Clenshaw models at fixed Lorentz factor, with Chebyshev, Legendre or Hermite, positive requested <code>order</code>, and <code>log_fit=T</code>.
 Original source samples must be finite and strictly positive on a finite, increasing
 rectangular momentum grid.
 Zeros are rejected before the log-TPS transformation,
@@ -421,19 +421,120 @@ $T_{\perp,j}/T_{\parallel,j}$ of bi-Maxwellian distribution $f_{j}$.</p>
 <p><strong><code>bM_pdrifts</code></strong><br>
 Relative drift of bi-Maxwellian distribution $f_{j}$ or the cold plasma species in units of $m_{ref} v_{A,ref}$.</p>
 <h3><em>&amp;poly_spec_j</em></h3>
-<p>Input for the polynomial representation of the input distribution for the analytical continuation.
-Only used if <code>AC_method=2</code>.</p>
-<p><strong><code>kind</code></strong><br>
-Type of the basis polynomial:</p>
-<ul>
-<li>1: Chebychev</li>
-</ul>
-<p><strong><code>order</code></strong><br>
-Maximum order of the basis polynomial.</p>
-<p>Native LOG10 continuation reconstructs the physical distribution using the shared
-Chebyshev kernel. Overflow, underflow and invalid evaluations have explicit
-numerical statuses; there is no adjustable logarithmic suppression threshold.
+<p>Supply one group for each numerical species with <code>AC_method=2</code> and <code>use_bM=F</code>.
+Use the original species index even for relativistic species. Other species need no polynomial group.</p>
+<p><strong><code>poly_basis</code></strong> selects the basis independently for each species. Names are
+case-insensitive and surrounding spaces are ignored. Omission selects
+<code>'chebyshev'</code>. Select <code>'legendre'</code> for orthonormal Legendre polynomials.
+Select <code>'hermite'</code> for normalized physicists' Hermite polynomials.
+Select <code>'hermite_maxwellian'</code> for a Gaussian envelope with explicit physical coordinates (below).</p>
+<p>The old polynomial parameter <code>kind</code> has been removed. Replace <code>kind=1</code> with
+<code>poly_basis='chebyshev'</code> or delete the assignment. The following example mixes the three ordinary polynomial bases.</p>
+<div class="codehilite"><pre><span></span><code><span class="p">&amp;</span><span class="n">poly_spec_1</span>
+<span class="w">  </span><span class="n">poly_basis</span><span class="o">=</span><span class="s1">'chebyshev'</span>
+<span class="w">  </span><span class="n">order</span><span class="o">=</span><span class="mi">30</span>
+<span class="w">  </span><span class="n">derivative_type</span><span class="o">=</span><span class="mi">1</span>
+<span class="o">/</span>
+<span class="p">&amp;</span><span class="n">poly_spec_2</span>
+<span class="w">  </span><span class="n">poly_basis</span><span class="o">=</span><span class="s1">'legendre'</span>
+<span class="w">  </span><span class="n">order</span><span class="o">=</span><span class="mi">30</span>
+<span class="w">  </span><span class="n">derivative_type</span><span class="o">=</span><span class="mi">1</span>
+<span class="o">/</span>
+<span class="p">&amp;</span><span class="n">poly_spec_3</span>
+<span class="w">  </span><span class="n">poly_basis</span><span class="o">=</span><span class="s1">'hermite'</span>
+<span class="w">  </span><span class="n">order</span><span class="o">=</span><span class="mi">16</span>
+<span class="w">  </span><span class="n">derivative_type</span><span class="o">=</span><span class="mi">1</span>
+<span class="o">/</span>
+</code></pre></div>
+
+<p><strong><code>order</code></strong> is the requested maximum polynomial degree (up to <code>order+1</code> coefficients).</p>
+<p>For the three ordinary bases each row maps its retained parallel coordinates to $x=(u-c)/s$, where $c$ is
+the midpoint and $s$ the half-width of the retained interval. A coincident
+interval uses $s=1$. The Chebyshev series uses $T_n$ with full constant weight.
+Legendre uses $L_n=\sqrt{(2n+1)/2}\,P_n$, orthonormal on $[-1,1]$ with unit weight.</p>
+<p>Hermite uses $h_n=H_n/\sqrt{2^n n!}$ with $H_1=2x$. For this family alone,
+replace the retained half-width $s$ by $s_H=s/\alpha$ for noncoincident rows.
+With $M$ retained samples and $d_0=\min(\mathrm{order},M-1)$, ALPS fixes
+$\alpha=\min(6,0.6\sqrt{2d_0+1})$ before any rank retries. This numerical
+scaling improves conditioning on many grids. It has no thermal meaning.
+There is no Gaussian envelope or Gaussian residual weight.</p>
+<p>The three ordinary fits minimize the unweighted sum of squared errors on the retained
+samples. Nonrelativistic species can fit $f$ directly (<code>log_fit=F</code>) or
+$\log_{10} f$ (<code>log_fit=T</code>). Relativistic species use the log fit at fixed
+Lorentz factor. The shared LOG10 reconstruction returns $10^{Q(x)}$.</p>
+<p>At equal degree with identical samples, targets and full rank, all three ordinary families
+span the same polynomial space. Coefficients and conditioning differ. Sample
+limits or numerical rank loss can reduce the effective degree, sometimes
+differently across families. A basis change alone does not guarantee a more
+accurate continuation, especially outside the fitted interval. Even a full-rank
+high-degree Hermite fit can be ill-conditioned. Small errors on the real grid
+can grow rapidly at complex resonances. Check effective degrees and repeat
+with different requested orders when assessing convergence.</p>
+<p>Overflow, underflow and invalid evaluations have explicit numerical statuses.
+There is no adjustable logarithmic suppression threshold.
 The former <code>log_max</code> namelist setting is unsupported and must be removed from inputs.</p>
+<h4>Maxwellian-weighted Hermite</h4>
+<p>Use <code>poly_basis='hermite_maxwellian'</code> only for a numerical species with
+<code>AC_method=2</code>, <code>relat=F</code>, <code>use_bM=F</code> and an <strong>explicit</strong> <code>log_fit=F</code>.
+Supply both of the following in that species' <code>&amp;poly_spec_j</code>. Other
+families reject these parameters.</p>
+<ul>
+<li><code>p_center</code> is the finite drift momentum of the chosen Gaussian. Zero is valid.</li>
+<li><code>p_scale</code> is the finite positive thermal momentum width, equal to
+  $\sqrt{2}\sigma_\parallel$ for a matched Maxwellian.</li>
+</ul>
+<p>Use the same normalized parallel momentum units as the distribution array.
+Choose physically meaningful values for your distribution. ALPS keeps them
+fixed across perpendicular rows and degree retries. No ordinary Hermite
+extent factor or automatic moment estimate is applied.</p>
+<p>For $x=(p_\parallel-p_{center})/p_{scale}$ the model is
+$f=e^{-x^2}Q(x)$ with $Q=\sum_n a_n H_n(x)/\sqrt{2^n n!}$ using physicists'
+Hermite polynomials. The Gaussian belongs to the basis. Least squares
+minimizes the unweighted squared errors in $f$ on all retained samples,
+including valid zeros. The analytical parallel derivative is
+$e^{-x^2}(Q'-2xQ)/p_{scale}$. At <code>order=0</code> the fit is a Gaussian with a
+separate amplitude on each row and a generally nonzero derivative.</p>
+<p>The examples below replace the indicated groups in a complete input such
+as <a href="tests/test_chebyshev.in">test_chebyshev.in</a>. Keep the remaining groups
+and provide matching arrays. For generator distribution 1,
+<code>p_center=ps</code> and <code>p_scale=sqrt(beta*ms_read*taus)</code>. Perpendicular
+anisotropy affects the amplitude, leaving the parallel width unchanged.</p>
+<p><strong>Stationary ion Maxwellian</strong> from <a href="distribution/test_bimax_dist.in">test_bimax_dist.in</a>.</p>
+<div class="codehilite"><pre><span></span><code><span class="p">&amp;</span><span class="n">spec_1</span>
+<span class="w">  </span><span class="n">nn</span><span class="o">=</span><span class="mf">1.d0</span><span class="p">,</span><span class="w"> </span><span class="n">qq</span><span class="o">=</span><span class="mf">1.d0</span><span class="p">,</span><span class="w"> </span><span class="n">mm</span><span class="o">=</span><span class="mf">1.d0</span><span class="p">,</span><span class="w"> </span><span class="n">AC_method</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">ff</span><span class="o">=</span><span class="mi">1</span>
+<span class="w">  </span><span class="n">relat</span><span class="o">=</span><span class="n">F</span><span class="p">,</span><span class="w"> </span><span class="n">log_fit</span><span class="o">=</span><span class="n">F</span><span class="p">,</span><span class="w"> </span><span class="n">use_bM</span><span class="o">=</span><span class="n">F</span>
+<span class="o">/</span>
+<span class="p">&amp;</span><span class="n">poly_spec_1</span>
+<span class="w">  </span><span class="n">poly_basis</span><span class="o">=</span><span class="s1">'hermite_maxwellian'</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">derivative_type</span><span class="o">=</span><span class="mi">1</span>
+<span class="w">  </span><span class="n">p_center</span><span class="o">=</span><span class="mf">0.d0</span><span class="p">,</span><span class="w"> </span><span class="n">p_scale</span><span class="o">=</span><span class="mf">1.d0</span>
+<span class="o">/</span>
+</code></pre></div>
+
+<p><strong>Drifting ion Maxwellian</strong> with generator <code>ps=0.7d0</code>, <code>beta=1.d0</code>,
+<code>ms_read=1.d0</code> and <code>taus=0.0625d0</code>. Keep the preceding <code>&amp;spec_1</code> and
+regenerate the array with the changed drift and temperature.</p>
+<div class="codehilite"><pre><span></span><code><span class="p">&amp;</span><span class="n">poly_spec_1</span>
+<span class="w">  </span><span class="n">poly_basis</span><span class="o">=</span><span class="s1">'hermite_maxwellian'</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">derivative_type</span><span class="o">=</span><span class="mi">1</span>
+<span class="w">  </span><span class="n">p_center</span><span class="o">=</span><span class="mf">0.7d0</span><span class="p">,</span><span class="w"> </span><span class="n">p_scale</span><span class="o">=</span><span class="mf">0.25d0</span>
+<span class="o">/</span>
+</code></pre></div>
+
+<p><strong>Mixed species</strong> with the stationary ion groups above and a Chebyshev
+LOG10 electron control.</p>
+<div class="codehilite"><pre><span></span><code><span class="p">&amp;</span><span class="n">spec_2</span>
+<span class="w">  </span><span class="n">nn</span><span class="o">=</span><span class="mf">1.d0</span><span class="p">,</span><span class="w"> </span><span class="n">qq</span><span class="o">=-</span><span class="mf">1.d0</span><span class="p">,</span><span class="w"> </span><span class="n">mm</span><span class="o">=</span><span class="mf">5.44662d-4</span><span class="p">,</span><span class="w"> </span><span class="n">AC_method</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">ff</span><span class="o">=</span><span class="mi">1</span>
+<span class="w">  </span><span class="n">relat</span><span class="o">=</span><span class="n">F</span><span class="p">,</span><span class="w"> </span><span class="n">log_fit</span><span class="o">=</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">use_bM</span><span class="o">=</span><span class="n">F</span>
+<span class="o">/</span>
+<span class="p">&amp;</span><span class="n">poly_spec_2</span>
+<span class="w">  </span><span class="n">poly_basis</span><span class="o">=</span><span class="s1">'chebyshev'</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">derivative_type</span><span class="o">=</span><span class="mi">1</span>
+<span class="o">/</span>
+</code></pre></div>
+
+<p>A finite unconstrained fit can become negative between or at samples.
+ALPS preserves these values. Check the fitted residual and effective degree.
+The envelope can grow rapidly at complex resonances, since its modulus is
+$\exp[(\mathrm{Im}\,x)^2-(\mathrm{Re}\,x)^2]$. Matching real-axis tails
+alone cannot guarantee accurate or representable continuation.</p>
 <p><strong><code>derivative_type</code></strong><br>
 Controls the <strong>nonrelativistic</strong> parallel derivative in the Landau integral
 when using polynomial continuation. 
