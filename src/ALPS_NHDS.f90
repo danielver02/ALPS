@@ -732,119 +732,128 @@ double complex function dispfunct(zeta,kpos)
 
 
 
-
-
-  ! ----------------------------------------------------------------------
-        double precision FUNCTION BESSI(N,X)
-        !! Function to calculate the first kind modified Bessel function of integer order N
-        !! for any real X.
-        ! -------------------------------------------------------------------- *
-        !   Reference: From Numath Library By Tuan Dang Trong in Fortran 77.   *
-        !                                                                      *
-        !                               F90 Release 1.1 By J-P Moreau, Paris.  *
-        !                                                                      *
-        !   Version 1.1: corected value of P4 in BESSIO (P4=1.2067492 and not  *
-        !                1.2067429) Aug. 2011.                                 *
-
-        IMPLICIT DOUBLE PRECISION (A-H, O-Z)
-        IMPLICIT INTEGER (I-N)
-  !     This subroutine calculates the first kind modified Bessel function
-  !     of integer order N, for any REAL X. We use here the classical
-  !     recursion formula, when X > N. For X < N, the Miller's algorithm
-  !     is used to avoid overflows.
-  !     REFERENCE:
-  !     C.W.CLENSHAW, CHEBYSHEV SERIES FOR MATHEMATICAL FUNCTIONS,
-  !     MATHEMATICAL TABLES, VOL.5, 1962.
-  !
-  ! This function calculates I_n(x)*exp(-x) instead of I_n(x)
-
-
-        DOUBLE PRECISION :: X,TOX,BIM,BI,BIP
-        INTEGER,PARAMETER :: IACC = 40
-        INTEGER,PARAMETER :: IBIGNO = maxexponent(x)/2
-        IF (N.EQ.0) THEN
-        BESSI = BESSI0(X)
-        RETURN
-        ENDIF
-        IF (N.EQ.1) THEN
-        BESSI = BESSI1(X)
-        RETURN
-        ENDIF
-        IF(X.EQ.0.D0) THEN
-        BESSI=0.D0
-        RETURN
-        ENDIF
-        TOX = 2.D0/X
-        BIP = 0.D0
-        BI  = 1.D0
-        BESSI = 0.D0
-        M = 2*((N+INT(SQRT(FLOAT(IACC*N)))))
-        DO 12 J = M,1,-1
-        BIM = BIP+DFLOAT(J)*TOX*BI
-        BIP = BI
-        BI  = BIM
-        IF (EXPONENT(BI).GT.IBIGNO) THEN
-        BI  = scale(BI,-IBIGNO)
-        BIP = scale(BIP,-IBIGNO)
-        BESSI = scale(BESSI,-IBIGNO)
-        ENDIF
-        IF (J.EQ.N) BESSI = BIP
-     12 CONTINUE
-        BESSI = BESSI0(X)*(BESSI/BI)
-        RETURN
-        END
+!************************************************************************
+!*                                                                      *
+!*    Program to calculate the first kind modified Bessel function of   *
+!*    integer order N, for any REAL X, using the function BESSI(N,X).   *
+!*                                                                      *
+!* -------------------------------------------------------------------- *
+!* -------------------------------------------------------------------- *
+!*   Reference: From Numath Library By Tuan Dang Trong in Fortran 77.   *
+!*                                                                      *
+!*                               F90 Release 1.1 By J-P Moreau, Paris.  *
+!*                                                                      *
+!*   Version 1.1: corected value of P4 in BESSIO (P4=1.2067492 and not  *
+!*                1.2067429) Aug. 2011.                                 *
+!************************************************************************
 
 
 
+! ----------------------------------------------------------------------
+      FUNCTION BESSI(N,X)
+! This function calculates I_n(x)*exp(-|x|) instead of I_n(x)
+!
+! Modified Bessel function of the first kind, integer order N (any sign),
+! any REAL X. Miller's downward recurrence is used for all N >= 2.
+! The starting index M is based on max(|N|, |X|) so the starting error
+! has time to decay, also for large X.
+!
+      IMPLICIT NONE
+      DOUBLE PRECISION  X,BESSI,BESSI0,BESSI1,TOX,BIM,BI,BIP
+      INTEGER N,NA,NN,M,J
+      INTEGER,PARAMETER :: IACC = 40
+      INTEGER,PARAMETER :: IBIGNO = maxexponent(x)/2
 
-        double precision FUNCTION BESSI0(X)
-        !! Auxiliary Bessel functions for N=0, N=1
-        ! This function calculates I_0(x)*exp(-x) instead of I_0(x)
-        REAL *8 X,Y,P1,P2,P3,P4,P5,P6,P7,  &
-        Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,AX,BX
-        DATA P1,P2,P3,P4,P5,P6,P7/1.D0,3.5156229D0,3.0899424D0,1.2067492D0,  &
-        0.2659732D0,0.360768D-1,0.45813D-2/
-        DATA Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9/0.39894228D0,0.1328592D-1, &
-        0.225319D-2,-0.157565D-2,0.916281D-2,-0.2057706D-1,  &
-        0.2635537D-1,-0.1647633D-1,0.392377D-2/
-        AX=ABS(X)
-        IF(AX.LT.3.75D0) THEN
-        Y=(X/3.75D0)**2
-        BESSI0=(P1+Y*(P2+Y*(P3+Y*(P4+Y*(P5+Y*(P6+Y*P7))))))*EXP(-AX)
-        ELSE
-        Y=3.75D0/AX
-        BX=1.D0/SQRT(AX)
-        AX=Q1+Y*(Q2+Y*(Q3+Y*(Q4+Y*(Q5+Y*(Q6+Y*(Q7+Y*(Q8+Y*Q9)))))))
-        BESSI0=AX*BX
-        ENDIF
-        RETURN
-        END
+! I_(-n)(x) = I_n(x) for integer n, so work with |N|
+      NA = ABS(N)
 
+      IF (NA.EQ.0) THEN
+      BESSI = BESSI0(X)
+      RETURN
+      ENDIF
+      IF (NA.EQ.1) THEN
+      BESSI = BESSI1(X)
+      RETURN
+      ENDIF
+      IF (X.EQ.0.D0) THEN
+      BESSI = 0.D0
+      RETURN
+      ENDIF
 
+      TOX = 2.D0/X
+      BIP = 0.D0
+      BI  = 1.D0
+      BESSI = 0.D0
 
-        double precision FUNCTION BESSI1(X)
-        !! Modified Bessel function of order 1.
-        ! This function calculates I_1(x)*exp(-x) instead of I_1(x)
-        REAL *8 X,Y,P1,P2,P3,P4,P5,P6,P7,  &
-        Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,AX,BX
-        DATA P1,P2,P3,P4,P5,P6,P7/0.5D0,0.87890594D0,0.51498869D0,  &
-        0.15084934D0,0.2658733D-1,0.301532D-2,0.32411D-3/
-        DATA Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9/0.39894228D0,-0.3988024D-1, &
-        -0.362018D-2,0.163801D-2,-0.1031555D-1,0.2282967D-1, &
-        -0.2895312D-1,0.1787654D-1,-0.420059D-2/
-        AX=ABS(X)
-        IF(AX.LT.3.75D0) THEN
-          Y=(X/3.75D0)**2
-          BESSI1=X*(P1+Y*(P2+Y*(P3+Y*(P4+Y*(P5+Y*(P6+Y*P7))))))*EXP(-AX)
-        ELSE
-          Y=3.75D0/AX
-          BX=1.D0/SQRT(AX)
-          AX=Q1+Y*(Q2+Y*(Q3+Y*(Q4+Y*(Q5+Y*(Q6+Y*(Q7+Y*(Q8+Y*Q9)))))))
-          BESSI1=AX*BX
-        ENDIF
-        RETURN
+! Miller starting index
+      NN = MAX(NA, INT(ABS(X)) + 1)
+      M  = 2*(NN + INT(SQRT(DBLE(IACC*NN))))
+
+      DO 12 J = M,1,-1
+      BIM = BIP + DBLE(J)*TOX*BI
+      BIP = BI
+      BI  = BIM
+      IF (EXPONENT(BI).GT.IBIGNO) THEN
+      BI    = SCALE(BI,-IBIGNO)
+      BIP   = SCALE(BIP,-IBIGNO)
+      BESSI = SCALE(BESSI,-IBIGNO)
+      ENDIF
+      IF (J.EQ.NA) BESSI = BIP
+   12 CONTINUE
+
+      BESSI = BESSI*BESSI0(X)/BI
+      RETURN
       END
+! ----------------------------------------------------------------------
 
+! ----------------------------------------------------------------------
+! Auxiliary Bessel functions for N=0, N=1
+! This function calculates I_0(x)*exp(-x) instead of I_0(x)
+
+      FUNCTION BESSI0(X)
+      REAL *8 X,BESSI0,Y,P1,P2,P3,P4,P5,P6,P7,  &
+      Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,AX,BX
+      DATA P1,P2,P3,P4,P5,P6,P7/1.D0,3.5156229D0,3.0899424D0,1.2067492D0,  &
+      0.2659732D0,0.360768D-1,0.45813D-2/
+      DATA Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9/0.39894228D0,0.1328592D-1, &
+      0.225319D-2,-0.157565D-2,0.916281D-2,-0.2057706D-1,  &
+      0.2635537D-1,-0.1647633D-1,0.392377D-2/
+      AX=ABS(X)
+      IF(AX.LT.3.75D0) THEN
+      Y=(X/3.75D0)**2
+      BESSI0=(P1+Y*(P2+Y*(P3+Y*(P4+Y*(P5+Y*(P6+Y*P7))))))*EXP(-AX)
+      ELSE
+      Y=3.75D0/AX
+      BX=1.D0/SQRT(AX)
+      AX=Q1+Y*(Q2+Y*(Q3+Y*(Q4+Y*(Q5+Y*(Q6+Y*(Q7+Y*(Q8+Y*Q9)))))))
+      BESSI0=AX*BX
+      ENDIF
+      RETURN
+      END
+! ----------------------------------------------------------------------
+! This function calculates I_1(x)*exp(-x) instead of I_1(x)
+      FUNCTION BESSI1(X)
+      REAL *8 X,BESSI1,Y,P1,P2,P3,P4,P5,P6,P7,  &
+      Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,AX,BX
+      DATA P1,P2,P3,P4,P5,P6,P7/0.5D0,0.87890594D0,0.51498869D0,  &
+      0.15084934D0,0.2658733D-1,0.301532D-2,0.32411D-3/
+      DATA Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9/0.39894228D0,-0.3988024D-1, &
+      -0.362018D-2,0.163801D-2,-0.1031555D-1,0.2282967D-1, &
+      -0.2895312D-1,0.1787654D-1,-0.420059D-2/
+      AX=ABS(X)
+      IF(AX.LT.3.75D0) THEN
+      Y=(X/3.75D0)**2
+      BESSI1=X*(P1+Y*(P2+Y*(P3+Y*(P4+Y*(P5+Y*(P6+Y*P7))))))*EXP(-AX)
+      ELSE
+      Y=3.75D0/AX
+      BX=1.D0/SQRT(AX)
+      AX=Q1+Y*(Q2+Y*(Q3+Y*(Q4+Y*(Q5+Y*(Q6+Y*(Q7+Y*(Q8+Y*Q9)))))))
+      BESSI1=AX*BX
+      IF (X.LT.0.D0) BESSI1=-BESSI1
+      ENDIF
+      RETURN
+      END
+! ----------------------------------------------------------------------
 
 
 
