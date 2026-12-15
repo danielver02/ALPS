@@ -35,7 +35,8 @@ module alps_io
   private :: get_runname, get_indexed_namelist_unit
   private :: input_unit_exist, input_unit
   private :: map_read, solution_read, spec_read, scan_read, bM_read
-  private :: poly_read, relativistic_params_read, fitting_params_read
+  public :: poly_read
+  private :: poly_input_error, relativistic_params_read, fitting_params_read
   public  :: init_param, read_f0, get_unused_unit, alps_error
   public :: output_time, display_credits, isnancheck
   public :: alps_continuation_error
@@ -44,7 +45,7 @@ contains
 
 
   subroutine alps_continuation_error(species,row,status,u,nonrelativistic)
-    !! Report a failed Chebyshev continuation evaluation and terminate all MPI ranks.
+    !! Report a failed polynomial continuation evaluation and terminate all MPI ranks.
     !! Called by eval_fit when its caller omits the optional status output and the
     !! evaluator reports a non-success status, such as an unavailable row, invalid
     !! model, or overflow/underflow while reconstructing the distribution or derivative.
@@ -55,7 +56,7 @@ contains
     !! The calling rank writes to stdout. MPI_Abort stops the entire communicator
     !! so other ranks cannot remain blocked in collectives, and a failed evaluation
     !! cannot silently enter the dispersion calculation as a zero contribution.
-    use alps_var, only : proc0,unit_error,ierror
+    use alps_var, only : proc0,unit_error,ierror,poly_basis_id,POLY_LEGENDRE
     use mpi
     implicit none
     integer, intent(in) :: species,row,status
@@ -63,10 +64,17 @@ contains
     logical, intent(in), optional :: nonrelativistic
     character(80) :: label
     character(8) :: row_label
-    label='ERROR: relativistic Chebyshev continuation:';row_label=' igamma='
+    character(9) :: family
+    family='Chebyshev'
+    if(allocated(poly_basis_id)) then
+       if(species>0.and.species<=size(poly_basis_id)) then
+          if(poly_basis_id(species)==POLY_LEGENDRE) family='Legendre'
+       endif
+    endif
+    label='ERROR: relativistic '//trim(family)//' continuation:';row_label=' igamma='
     if(present(nonrelativistic)) then
        if(nonrelativistic) then
-          label='ERROR: nonrelativistic Chebyshev continuation:';row_label=' iperp='
+          label='ERROR: nonrelativistic '//trim(family)//' continuation:';row_label=' iperp='
        endif
     endif
     write(*,'(a,3(a,i0),a,2es24.15)') trim(label), &
@@ -74,7 +82,7 @@ contains
     if(proc0) write(unit_error,'(a,3(a,i0),a,2es24.15)') trim(label), &
          ' species=',species,trim(row_label),row,' status=',status,' u=',u
     call mpi_abort(MPI_COMM_WORLD,max(1,status),ierror)
-    error stop 'relativistic Chebyshev continuation failed'
+    error stop 'polynomial continuation failed'
   end subroutine alps_continuation_error
 
 
@@ -93,7 +101,8 @@ contains
     use alps_var, only : scan_option, n_scan, scan, relativistic, logfit, usebM
     use alps_var, only : n_fits
     use alps_var, only : bMnmaxs, bMBessel_zeros, bMbetas, bMalphas, bMpdrifts
-    use alps_var, only : ACmethod, poly_kind, poly_order
+    use alps_var, only : ACmethod, poly_basis_id, poly_order, POLY_INACTIVE, POLY_CHEBYSHEV, poly_basis_names
+    use alps_var, only : polynomial_supported
     use alps_var, only : secant_method, poly_derivative_type
     implicit none
 
@@ -199,7 +208,7 @@ contains
 
     !Basis Function Parameters:
     allocate(ACmethod(1:nspec)); ACmethod = 1
-    allocate(poly_kind(1:nspec)); poly_kind = 0
+    allocate(poly_basis_id(1:nspec)); poly_basis_id = POLY_INACTIVE
     allocate(poly_order(1:nspec)); poly_order = 0
     ! Methods 0/1 require finite differences; poly_read sets the method-2 default.
     allocate(poly_derivative_type(1:nspec)); poly_derivative_type = 0
@@ -303,7 +312,12 @@ contains
              enddo
           case (2)
              call get_indexed_namelist_unit (unit, "poly_spec", is)
-             call poly_read(is)
+             call poly_read(is,unit)
+             ! Recognition is independent of numerical kernel availability.
+             if (.not.polynomial_supported(poly_basis_id(is))) then
+                call poly_input_error(is,"polynomial basis '"//trim(poly_basis_names(poly_basis_id(is)))// &
+                     "' is recognized but is not yet implemented. Use 'chebyshev' or 'legendre'.")
+             endif
              if (relativistic(is)) then
                 if (.not.logfit(is)) then
                    call rel_input_error(is, &
@@ -315,13 +329,8 @@ contains
                         'relativistic method 2 requires a positive requested polynomial degree.')
                 endif
              endif
-             select case (poly_kind(is))
-             case (1)
-                write(*,'(a,i0,a,i0)')&
-                     'Chebyshev representation of order ',poly_order(is),' for species ',is
-             case default
-                call alps_error(10)
-             end select
+             write(*,'(2a,i0,a,i0)') trim(merge('Chebyshev','Legendre ',poly_basis_id(is)==POLY_CHEBYSHEV)), &
+                  ' representation of order ',poly_order(is),' for species ',is
              close(unit)
           end select
        endif
@@ -687,48 +696,54 @@ contains
     ACmethod(is)=AC_method
   end subroutine spec_read
 
-  subroutine poly_read(is)
-    !!Reads in Polynomial Basis Function Parameters
-    use alps_var, only : poly_kind, poly_order
-    use alps_var, only : poly_derivative_type, unit_error
+  subroutine poly_input_error(is,message)
+    use alps_var, only : unit_error
+    integer, intent(in) :: is
+    character(*), intent(in) :: message
+
+    write(*,'(a,i0,2a)') 'ERROR: species ',is,': ',trim(message)
+    write(unit_error,'(a,i0,2a)') 'ERROR: species ',is,': ',trim(message)
+    call alps_error(10)
+  end subroutine poly_input_error
+
+
+  subroutine poly_read(is,input)
+    !! Read one de-indexed polynomial group. Only init_param selects operational kernels.
+    use alps_var, only : poly_basis_id, poly_order, poly_derivative_type, poly_basis_names, &
+         POLY_INACTIVE, POLY_CHEBYSHEV, unit_error
     implicit none
-
-    integer,intent(in) :: is
-    !!Species index.
-
-    integer :: kind
-    !! Selection of Orthogonal Basis Function
-    !! 1) Chebyshev polynomials
-
-    integer :: order
-    !! Maximum order of Polynomial
-
-    integer :: read_status
+    integer, intent(in) :: is,input
+    integer :: order,derivative_type,read_status,i,c
     character(256) :: read_message
+    character(4096) :: poly_basis
 
-    integer :: derivative_type
-    !! Kind of derivative for analytic continuation evaluation
+    namelist /poly_spec/ poly_basis, order, derivative_type
 
-    nameList /poly_spec/ &
-         kind, order, derivative_type
-
-   derivative_type=1
-   
-    read(unit=unit,nml=poly_spec,iostat=read_status,iomsg=read_message)
+    poly_basis=poly_basis_names(POLY_CHEBYSHEV)
+    derivative_type=1
+    read(unit=input,nml=poly_spec,iostat=read_status,iomsg=read_message)
     if(read_status/=0) then
        if(index(read_message,'log_max')>0) then
           write(*,'(a)') 'ERROR: log_max is no longer supported in &poly_spec.'
           write(unit_error,'(a)') 'ERROR: log_max is no longer supported in &poly_spec.'
+          call alps_error(10)
+       elseif(index(read_message,'kind')>0) then
+          call poly_input_error(is,"'kind' has been removed. Replace kind=1 with poly_basis='chebyshev' or omit poly_basis.")
        else
-          write(*,'(a,i0,2a)') 'ERROR: invalid &poly_spec for species ',is,': ',trim(read_message)
-          write(unit_error,'(a,i0,2a)') 'ERROR: invalid &poly_spec for species ',is,': ',trim(read_message)
+          call poly_input_error(is,'invalid &poly_spec: '//trim(read_message))
        endif
-       call alps_error(10)
     endif
-    poly_kind(is)=kind
+
+    do i=1,len_trim(poly_basis)
+       c=iachar(poly_basis(i:i))
+       if(c>=65.and.c<=90) poly_basis(i:i)=achar(c+32)
+       if(c==9) poly_basis(i:i)=' '
+    enddo
+    poly_basis_id(is)=findloc(poly_basis_names,trim(adjustl(poly_basis)),dim=1)
+    if(poly_basis_id(is)==POLY_INACTIVE) &
+         call poly_input_error(is,"invalid poly_basis '"//trim(poly_basis)//"'.")
     poly_order(is)=order
     poly_derivative_type(is)=derivative_type
-
   end subroutine poly_read
 
   subroutine bM_read(is)
@@ -1154,6 +1169,7 @@ subroutine get_indexed_namelist_unit (unit, nml, index_in)
   write (line, *) index_in
   line = nml//"_"//trim(adjustl(line))
   in_file = input_unit_exist(trim(line), exist)
+  if (.not.exist.and.nml=="poly_spec") call poly_input_error(index_in,"missing required &"//trim(line))
 
   if (exist) then
      iunit = input_unit(trim(line))
@@ -1356,7 +1372,7 @@ function input_unit_exist (nml,exist)
 
   subroutine alps_error(error_id)
     !!Error catching subroutine.
-    use alps_var, only : ierror,unit_error,nproc,scan_option
+    use alps_var, only : ierror,unit_error,nproc,scan_option,poly_basis_names
     use mpi
 
     implicit none
@@ -1414,8 +1430,8 @@ function input_unit_exist (nml,exist)
           write(unit_error,'(a)')&
                'ERROR: All roots diverged. Adjustment of initial guesses or step width may resolve this problem.'
        case(10) !seen by proc0
-          write (*,'(a)') "ERROR: Unspecified Orthogonal Representation."
-          write(unit_error,'(a)') "ERROR: Unspecified Orthogonal Representation."
+          write (*,'(a,*(1x,a))') 'Recognized poly_basis names:',poly_basis_names
+          write(unit_error,'(a,*(1x,a))') 'Recognized poly_basis names:',poly_basis_names
       case(11) !seen by proc0
           write (*,'(a)') &
             "ERROR: Polynomial Analytic derivative unavailable for this AC method "

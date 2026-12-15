@@ -294,10 +294,12 @@ module alps_var
   !! 1) Use the 'n_fits' functions described with 'fit_type'
   !! 2) Use a polynomial basis representation.
 
-  integer, dimension(:), allocatable :: poly_kind
-  !!Selection of Orthogonal Basis Function, (1:nspec)
-  !! 1) Chebyshev Polynomials
-  !! Other Polynomials can be added in future releases.
+  integer, parameter, public :: POLY_INACTIVE=0, POLY_CHEBYSHEV=1, POLY_LEGENDRE=2, &
+       POLY_HERMITE=3, POLY_HERMITE_MAXWELLIAN=4
+  character(18), parameter, public :: poly_basis_names(POLY_CHEBYSHEV:POLY_HERMITE_MAXWELLIAN) = &
+       [character(18) :: 'chebyshev', 'legendre', 'hermite', 'hermite_maxwellian']
+  integer, dimension(:), allocatable :: poly_basis_id
+  !! Resolved polynomial basis in original species order, or POLY_INACTIVE.
 
   integer, dimension(:), allocatable :: poly_order
   !! Selection of Maximum Order of Orthogonal Basis Function, (1:nspec)
@@ -452,12 +454,19 @@ module alps_var
   public :: secant_method, relativistic, logfit, usebM
   public :: f0_rel,df0_rel,nspec_rel,gamma_rel,pparbar_rel,ngamma,npparbar
   public :: bMnmaxs,bMBessel_zeros,bMbetas,bMalphas,bMpdrifts
-  public :: ACmethod, poly_kind, poly_order
+  public :: ACmethod, poly_basis_id, poly_order
   public :: poly_derivative_type
   public :: profile_startup, startup_seconds, startup_tick 
   public :: startup_tock, startup_report
 
+  public :: polynomial_supported
 contains
+
+pure logical function polynomial_supported(basis)
+  integer, intent(in) :: basis
+  polynomial_supported=basis==POLY_CHEBYSHEV.or.basis==POLY_LEGENDRE
+end function
+
 
   subroutine startup_tick(start)
     !! Start an optional elapsed-wall-time interval for [[startup_tock]].

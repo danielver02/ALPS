@@ -202,7 +202,7 @@ contains
     use alps_var, only : determine_minima, n_resonance_interval, positions_principal, Tlim
     use alps_var, only : n_scan, scan, scan_option, relativistic, logfit, usebM
     use alps_var, only : bMnmaxs, bMBessel_zeros, bMbetas, bMalphas, bMpdrifts
-    use alps_var, only : ACmethod, poly_kind, poly_order
+    use alps_var, only : ACmethod, poly_basis_id, POLY_INACTIVE, poly_order
     use alps_var, only : poly_derivative_type
     use mpi
     implicit none
@@ -281,7 +281,7 @@ contains
 
        allocate(ACmethod(1:nspec)); ACmethod=1
        allocate(poly_order(1:nspec)); poly_order=0
-       allocate(poly_kind(1:nspec)); poly_kind=0
+       allocate(poly_basis_id(1:nspec)); poly_basis_id=POLY_INACTIVE
        allocate(poly_derivative_type(1:nspec)); poly_derivative_type=0      
 
        allocate(wroots(1:numroots));wroots=cmplx(0.d0,0.d0,kind(1.d0))
@@ -319,7 +319,7 @@ contains
 
     call mpi_bcast(ACmethod(:), size(ACmethod(:)),&
          MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
-    call mpi_bcast(poly_kind(:), size(poly_kind(:)),&
+    call mpi_bcast(poly_basis_id(:), size(poly_basis_id(:)),&
          MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(poly_order(:), size(poly_order(:)),&
          MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
@@ -389,9 +389,9 @@ contains
 
     call pass_rel_cheb_models(cheb_status)
     if(cheb_status/=0) then
-       if(proc0) write(*,'(a,i0)') 'ERROR: relativistic Chebyshev initialization/distribution failed; status=',cheb_status
+       if(proc0) write(*,'(a,i0)') 'ERROR: relativistic polynomial initialization/distribution failed; status=',cheb_status
        call mpi_abort(MPI_COMM_WORLD,cheb_status,ierror)
-       error stop 'relativistic Chebyshev initialization failed'
+       error stop 'relativistic polynomial initialization failed'
     endif
 
     !+ Broadcast derivative array:
