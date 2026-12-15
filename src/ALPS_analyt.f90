@@ -1145,7 +1145,7 @@ end subroutine
 subroutine initialize_nr_cheb_svd(policy,status,rcond)
   !! Root-only VDF preparation. Expected unavailable/invalid rows are retained
   !! with their own status; an actual solver/allocation failure fails setup.
-  use alps_var, only: proc0,nspec,nperp,npar,pp,f0,poly_order,poly_basis_id,ACmethod,relativistic,usebM,logfit,poly_mapping
+  use alps_var, only: proc0,nspec,nperp,npar,pp,f0,poly_order,poly_basis_id,logfit,poly_mapping
   use, intrinsic :: ieee_arithmetic
   integer, intent(in) :: policy
   integer, intent(out) :: status

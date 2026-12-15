@@ -43,6 +43,10 @@ module alps_var
   !! via [[map_read(subroutine)]];
   !! (F) input (nroots) guesses for solutions,
   !! via [[solution_read(subroutine)]]
+
+  logical :: use_array = .false.
+  !! Whether at least one species requires a numerical
+  !! velocity distribution function array.
     
   logical :: writeOut =.true.
   !! Write or suppress output to screen.
@@ -161,10 +165,10 @@ module alps_var
   integer :: ni=128
   !!Number of \(\gamma/\Omega_p\) points in frequency grid.
 
-  integer :: nperp
+  integer :: nperp = 0
   !!Number of perpendicular momentum space grid points, \(N_\perp\).
 
-  integer :: npar
+  integer :: npar = 0
   !!Number of parallel momentum space grid points, \(N_\parallel\).
 
   integer :: ngamma=100
@@ -181,6 +185,10 @@ module alps_var
   !! Number of parallel momentum steps distant from the resonant momentum
   !! included in the numerical calculation of Eqn 3.5, \(M_I\).
 
+  integer :: n_resonance_interval=100
+  !! How many steps should be used to integrate around the resonance,
+  !!\(M_P\), used for integrating near poles (see section 3.1).
+  
   double precision :: Tlim=0.01d0
   !! Threshold for analytical principal-value integration for
   !! evaluating Verscharen et al 2018 Eqn 3.6 and 3.7, \(t_{\textrm{lim}}\).
@@ -212,7 +220,7 @@ module alps_var
   double precision :: pi
   !! The ratio of a circle's circumference to its diameter.
 
-  character (75) :: arrayName
+  character (75) :: arrayName = ''
   !! Name of input files for distributions.
 
   double precision, dimension(:,:,:), allocatable :: f0
@@ -346,10 +354,6 @@ module alps_var
   logical :: determine_minima=.true.
   !!If true, after map search, determine minima and refine solutions.
 
-  integer :: n_resonance_interval=100
-  !! How many steps should be used to integrate around the resonance,
-  !!\(M_P\), used for integrating near poles (see section 3.1).
-
   integer :: scan_option=1
   !!Select case for scans;
   !!1) consecutive scans along input paths in wavevector space,
@@ -459,6 +463,7 @@ module alps_var
   public :: poly_derivative_type
   public :: profile_startup, startup_seconds, startup_tick 
   public :: startup_tock, startup_report
+  public :: use_array
 
   public :: polynomial_supported
 contains

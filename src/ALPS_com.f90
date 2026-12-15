@@ -197,7 +197,7 @@ contains
     use alps_var, only : ns, qs, ms, wroots, kperp, kpar, bessel_zero
     use alps_var, only : wave, chi0, chi0_low, pp, df0, vA, pi
     use alps_var, only : secant_method, numiter, D_threshold, D_gap, D_prec, D_tol
-    use alps_var, only : use_map
+    use alps_var, only : use_map, use_array
     use alps_var, only : ni, nr, omi, omf, gami, gamf, loggridg, loggridw
     use alps_var, only : determine_minima, n_resonance_interval, positions_principal, Tlim
     use alps_var, only : n_scan, scan, scan_option, relativistic, logfit, usebM
@@ -211,15 +211,12 @@ contains
     !!Index for scans.
 
     !Broadcast Global Variables needed for code execution:
-    call mpi_bcast(nperp,    1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
-    call mpi_bcast(npar,     1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
+
     call mpi_bcast(ngamma,   1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(npparbar, 1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(nspec,    1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(nroots,   1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(numiter,  1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
-    call mpi_bcast(n_resonance_interval, 1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
-    call mpi_bcast(positions_principal, 1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(writeOut, 1, MPI_LOGICAL, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(kperp,    1, MPI_DOUBLE_PRECISION, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(kpar,     1, MPI_DOUBLE_PRECISION, 0, MPI_COMM_WORLD, ierror)
@@ -229,12 +226,21 @@ contains
     call mpi_bcast(D_prec,1, MPI_DOUBLE_PRECISION, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(D_gap,1, MPI_DOUBLE_PRECISION, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(D_tol,1, MPI_DOUBLE_PRECISION, 0, MPI_COMM_WORLD, ierror)
-    call mpi_bcast(Tlim,       1, MPI_DOUBLE_PRECISION, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(use_map, 1, MPI_LOGICAL, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(n_scan, 1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(scan_option, 1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(secant_method,    1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
+    call mpi_bcast(use_array, 1, MPI_LOGICAL, 0, MPI_COMM_WORLD, ierror)
 
+    if (use_array) then
+       call mpi_bcast(nperp,    1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
+       call mpi_bcast(npar,     1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
+       call mpi_bcast(positions_principal, 1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
+       call mpi_bcast(n_resonance_interval, 1, MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
+       call mpi_bcast(Tlim,       1, MPI_DOUBLE_PRECISION, 0, MPI_COMM_WORLD, ierror)
+    endif
+    
+    
     !Broadcast Map Parameters:
     if (use_map) then
        call mpi_bcast(omi,1, MPI_DOUBLE_PRECISION, 0, MPI_COMM_WORLD, ierror)
@@ -351,19 +357,22 @@ contains
        allocate(chi0(nspec,1:3,1:3))
        wave=cmplx(0.d0,0.d0,kind(1.d0))
        allocate(chi0_low(nspec,1:3,1:3,-1:1))
-    else
+    else if (use_array) then
        !Final fitting parameter arrays:
        allocate(param_fit(1:nspec,0:(max(nperp,ngamma)),5,maxval(n_fits)))
        allocate(fit_type(1:nspec,maxval(n_fits)))
        allocate(perp_correction(1:nspec,maxval(n_fits)))
-
-
     endif
 
-    allocate(df0(1:nspec,1:nperp-1,1:npar-1,1:2)); df0=0.d0
+    !Numerical distribution arrays:
+    if (use_array) then
+       allocate(df0(1:nspec,1:nperp-1,1:npar-1,1:2))
+       df0=0.d0
 
-    allocate(pp(1:nspec,0:nperp,0:npar,1:2)); pp=0.d0
-
+       allocate(pp(1:nspec,0:nperp,0:npar,1:2))
+       pp=0.d0
+    endif
+    
   end subroutine pass_instructions
 
 
@@ -372,7 +381,7 @@ contains
     !!Passes distribution functions and associated parameters.
     use alps_var,    only : df0, pp, param_fit, fit_type, perp_correction,proc0, writeOut, ierror
     use alps_var,    only : df0_rel, gamma_rel, pparbar_rel, f0_rel
-    use alps_var,    only : relativistic, nspec, ngamma, npparbar
+    use alps_var,    only : relativistic, nspec, ngamma, npparbar, use_array
 
     use mpi
     implicit none
@@ -390,6 +399,9 @@ contains
     !!Check if any component relativistic.
 
     integer :: cheb_status
+
+    !No numerical distributions to communicate:
+    if (.not.use_array) return
 
     call pass_rel_cheb_models(cheb_status)
     if(cheb_status/=0) then

@@ -36,6 +36,7 @@ module alps_io
   private :: input_unit_exist, input_unit
   private :: map_read, solution_read, spec_read, scan_read, bM_read
   public :: poly_read
+  private :: array_params_read
   private :: poly_input_error, relativistic_params_read, fitting_params_read
   public  :: init_param, read_f0, get_unused_unit, alps_error
   public :: output_time, display_credits, isnancheck
@@ -96,12 +97,12 @@ contains
     use alps_var, only : profile_startup,unit_error
     use alps_var, only : kperp_last, kpar_last, kperp_0, kpar_0
     use alps_var, only : use_map, writeOut, wroots, nspec, numroots
-    use alps_var, only : nperp, npar, arrayName, param_fit, fit_type, perp_correction
+    use alps_var, only : nperp, param_fit, fit_type, perp_correction
     use alps_var, only : ns, qs, ms, vA, Bessel_zero, numiter
-    use alps_var, only : D_threshold, D_tol, positions_principal
-    use alps_var, only : determine_minima, n_resonance_interval, ngamma, Tlim
+    use alps_var, only : D_threshold, D_tol
+    use alps_var, only : determine_minima, ngamma
     use alps_var, only : scan_option, n_scan, scan, relativistic, logfit, usebM
-    use alps_var, only : n_fits
+    use alps_var, only : n_fits, use_array
     use alps_var, only : bMnmaxs, bMBessel_zeros, bMbetas, bMalphas, bMpdrifts
     use alps_var, only : ACmethod, poly_basis_id, poly_order, POLY_INACTIVE, POLY_CHEBYSHEV, poly_basis_names
     use alps_var, only : POLY_HERMITE, POLY_HERMITE_MAXWELLIAN, poly_mapping
@@ -114,6 +115,7 @@ contains
 
     integer :: read_status
     !! I/O status for the checked system namelist read.
+    
     character(1024) :: read_message
     !! Processor-provided diagnostic accompanying a failed system namelist read.
 
@@ -132,10 +134,10 @@ contains
     !Namelist read in from input file:
     nameList /system/ &
          kperp, kpar, nspec, nroots, use_map, writeOut, profile_startup,&
-         nperp, npar, vA, arrayName, Bessel_zero, &
+         vA, Bessel_zero, &
          secant_method, numiter, D_threshold, &
-         D_prec, D_gap, D_tol, positions_principal, Tlim, &
-         determine_minima, n_resonance_interval, scan_option, n_scan
+         D_prec, D_gap, D_tol, &
+         determine_minima, scan_option, n_scan
 
     !Get a unassigned unit number for input/output:
     call get_unused_unit (input_unit_no)
@@ -246,12 +248,20 @@ contains
        close(unit)
     enddo
 
-    ! Species flags must be known, and ngamma finalized before sizing fits.
-    if(any(relativistic)) call relativistic_params_read
+    !Determine whether numerical distribution arrays are required.
+    use_array = any(.not.usebM)
 
-    allocate(param_fit(1:nspec,0:max(nperp,ngamma),5,maxval(n_fits)))
-    allocate(fit_type(1:nspec,maxval(n_fits)))
-    allocate(perp_correction(1:nspec,maxval(n_fits)))
+    !Read in array values if at least one species uses the numerical grid
+    if (use_array) call array_params_read
+    
+    ! Species flags must be known, and ngamma finalized before sizing fits.
+    if (any(relativistic)) call relativistic_params_read
+
+    if (use_array) then
+       allocate(param_fit(1:nspec,0:max(nperp,ngamma),5,maxval(n_fits)))
+       allocate(fit_type(1:nspec,maxval(n_fits)))
+       allocate(perp_correction(1:nspec,maxval(n_fits)))
+    endif
 
     write(*,'(a)')'-=-=-=-=-=-=-=-=-'
 
@@ -354,7 +364,7 @@ contains
        enddo
        write(*,'(a)')'-=-=-=-=-=-=-=-=-'
     endif
-    close(unit)
+    close(input_unit_no)
   end subroutine init_param
 
 
@@ -492,6 +502,47 @@ contains
     end subroutine
   end subroutine fitting_params_read
 
+  subroutine array_params_read
+    !!Read global parameters for numerical distribution arrays.
+    !!Only called when at least one species requires a numerical VDF.
+
+    use alps_var, only : nperp, npar, arrayName
+    use alps_var, only : positions_principal, Tlim, n_resonance_interval
+    use alps_var, only : unit_error
+    implicit none
+
+    integer :: ios
+    !!Input/output status.
+
+    character(1024) :: message
+    !!Diagnostic message for failed namelist read.
+
+    namelist /array_params/ &
+         nperp, npar, arrayName, &
+         positions_principal, n_resonance_interval, Tlim
+
+    rewind(input_unit_no,iostat=ios,iomsg=message)
+
+    if (ios==0) &
+         read(input_unit_no,nml=array_params,iostat=ios,iomsg=message)
+
+    if (ios/=0) then
+       write(*,'(a)') 'Cannot read &array_params: '//trim(message)
+       write(unit_error,'(a)') 'Cannot read &array_params: '//trim(message)
+       call alps_error(20)
+    endif
+
+    !Check that numerical grid parameters have been specified.
+    if (nperp<2.or.npar<2.or.len_trim(arrayName)==0) then
+       write(*,'(a)') &
+            'Required: nperp>=2, npar>=2, and nonempty arrayName.'
+       write(unit_error,'(a)') &
+            'Required: nperp>=2, npar>=2, and nonempty arrayName.'
+       call alps_error(20)
+    endif
+
+  end subroutine array_params_read
+  
   subroutine relativistic_params_read
     !! Read the optional shared relativistic group, only after any relativistic species is identified.
     !! No group means module defaults. Missing and malformed groups are distinct; duplicates are errors.
@@ -1501,6 +1552,10 @@ function input_unit_exist (nml,exist)
           write(*,'(a)') 'Move maxsteps_fit, lambda_initial_fit, lambdafac_fit, and epsilon_fit to &fitting_params.'
           write(unit_error,'(a)') &
                'Move maxsteps_fit, lambda_initial_fit, lambdafac_fit, and epsilon_fit to &fitting_params.'
+          write(*,'(a)') &
+               'Move nperp, npar, arrayName, positions_principal, n_resonance_interval, and Tlim to &array_param.'
+          write(unit_error,'(a)') &
+               'Move nperp, npar, arrayName, positions_principal, n_resonance_interval, and Tlim to &array_param.'
        case(17)
           write(*,'(a)') 'ERROR: Cannot read one valid optional &relativistic_params block.'
           write(unit_error,'(a)') 'ERROR: Cannot read one valid optional &relativistic_params block.'
@@ -1510,6 +1565,11 @@ function input_unit_exist (nml,exist)
        case(19)
           write(*,'(a)') 'ERROR: Cannot read one valid optional global &fitting_params block.'
           write(unit_error,'(a)') 'ERROR: Cannot read one valid optional global &fitting_params block.'
+       case(20)
+          write(*,'(a)') &
+               'ERROR: Numerical VDFs require a valid &array_param block.'
+          write(unit_error,'(a)') &
+               'ERROR: Numerical VDFs require a valid &array_param block.'
        case default
           write(*,'(a)')'ERROR: Unspecified...'
           write(unit_error,'(a)')'ERROR: Unspecified...'

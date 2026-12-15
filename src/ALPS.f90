@@ -18,7 +18,7 @@
 
 program alps
   use alps_var,    only : nproc, iproc, ierror, proc0,sproc
-  use alps_var,    only : use_map, unit_error, scan_option
+  use alps_var,    only : use_map, unit_error, scan_option, use_array
   use alps_var,    only : writeOut, f0, nperp, npar, nspec,n_scan
   use alps_io,     only : init_param, read_f0, get_unused_unit
   use alps_io,     only : alps_error, alps_error_init, output_time, display_credits
@@ -86,47 +86,55 @@ program alps
   !Pass relevant information from readin:
   call pass_instructions !alps_com
 
-  if (proc0) then
+  !Initialize numerical distribution functions, if required:
+  if (use_array) then
+     if (proc0) then
 
-     !Allocate background distribution function f0:
-     allocate(f0(1:nspec,0:nperp,0:npar)); f0=0.d0
+        !Allocate background distribution function f0:
+        allocate(f0(1:nspec,0:nperp,0:npar)); f0=0.d0
 
-     !Read in f0:
-     call startup_tick(phase_start)
-     call read_f0 !alps_io
-     call startup_tock(1,phase_start)
+        !Read in f0:
+        call startup_tick(phase_start)
+        call read_f0 !alps_io
+        call startup_tock(1,phase_start)
+        
+        !Calculate pperp, ppar derivatives of f0:
+        call derivative_f0 !alps_fns
+        ! Conditional root-only setup, covering both constructed and cached VDFs.
+        ! Normal input still rejects relat=T with AC_method=2.
+        call initialize_rel_cheb(rel_cheb_status)
+        call initialize_nr_cheb_production(nr_cheb_status)
+        !Calculate best fit to f0:
+        call startup_tick(phase_start)
+        if(rel_cheb_status==CHEB_SUCCESS.and.nr_cheb_status==CHEB_SUCCESS) &
+             call determine_param_fit !alps_analyt
+        call startup_tock(9,phase_start)
 
-     !Calculate pperp, ppar derivatives of f0:
-     call derivative_f0 !alps_fns
-     ! Conditional root-only setup, covering both constructed and cached VDFs.
-     call initialize_rel_cheb(rel_cheb_status)
-     call initialize_nr_cheb_production(nr_cheb_status)
-     !Calculate best fit to f0:
-     call startup_tick(phase_start)
-     if(rel_cheb_status==CHEB_SUCCESS.and.nr_cheb_status==CHEB_SUCCESS) call determine_param_fit !alps_analyt
-     call startup_tock(9,phase_start)
+        !f0 not needed for dispersion calculation.
+        !Deallocate to save space:
+        deallocate(f0)
 
-     !f0 not needed for dispersion calculation.
-     !Deallocate to save space:
-     deallocate(f0)
+     endif
 
-  endif
+     !Distribute input and derived parameters:
+     call pass_distribution ! alps_com
+     call complete_nr_cheb_initialization(nr_cheb_status)
+     if(nr_cheb_status/=CHEB_SUCCESS) then
+        if(proc0)write(*,'(a,i0)') &
+             'ERROR: native NR polynomial initialization/transfer failed; status=',nr_cheb_status
+        call mpi_abort(MPI_COMM_WORLD,nr_cheb_status,ierror)
+        error stop 'native NR polynomial initialization failed'
+     endif
 
-  !Distribute input and derived parameters:
-  call pass_distribution ! alps_com
-  call complete_nr_cheb_initialization(nr_cheb_status)
-  if(nr_cheb_status/=CHEB_SUCCESS) then
-    if(proc0)write(*,'(a,i0)') 'ERROR: native NR polynomial initialization/transfer failed; status=',nr_cheb_status
-    call mpi_abort(MPI_COMM_WORLD,nr_cheb_status,ierror)
-    error stop 'native NR polynomial initialization failed'
-  endif
+  endif !end of use_array loop
 
   ! Once we know kperp, we can determine nmax and split the processes.
   ! The following three routines will also be called when kperp changes:
   call determine_nmax ! alps_fns
   call split_processes ! alps_fns
   ! All processes determine their Bessel function array:
-  if(.NOT.(sproc.EQ.0)) call determine_bessel_array ! alps_fns
+  !Construct Bessel arrays for numerical VDF calculations:
+  if (use_array.and.sproc/=0) call determine_bessel_array !alps_fns
 
   call mpi_barrier(mpi_comm_world,ierror)
 

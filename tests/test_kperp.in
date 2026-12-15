@@ -26,14 +26,8 @@ nroots=1
 use_map=.false.
 !Write or suppress output to screen:
 writeOut=.true.
-!Momentum space resolution of f0
-nperp=120
-npar=240
 !Reference Alfven velocity / c
 vA=1.d-4
-!Name of input array-
-!Located in 'distribution' folder
-arrayName='test_kperp'
 !Maximum amplitude of Bessel function to determine nmax
 Bessel_zero = 1.d-50
 !Select Kind of Secant Search
@@ -48,18 +42,27 @@ D_prec = 1.d-5
 D_gap=1.D-5
 !Tolerance for secant method=1, rtsec
 D_tol=1.D-7
-!# points in principal value integral (see documentation)
-positions_principal=3
-!# steps to integrate around resonance
-n_resonance_interval=100
-!Threshold for analytical principal-value integration
-Tlim=0.01d0
 !T-> After map_scan, determine minima and refine
 determine_minima=T
 !1: consecutive scans, 2: double scan
 scan_option=1
 !# wavevector scans
 n_scan=1
+/
+
+&array_params
+!Momentum space resolution of f0
+nperp=120
+npar=240
+!Name of input array-
+!Located in 'distribution' folder
+arrayName='test_kperp'
+!# points in principal value integral (see documentation)
+positions_principal=3
+!# steps to integrate around resonance
+n_resonance_interval=100
+!Threshold for analytical principal-value integration
+Tlim=0.01d0
 /
 
 ! Global LM controls (optional; defaults shown).
