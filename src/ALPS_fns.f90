@@ -1453,12 +1453,7 @@ double complex function landau_integrate(om, nn, mode)
   ! Landau contour integral:
   ! At iperp=1, we are already missing the part from iperp=0, where we should actually start. Therefore, we use 4 instead of 2 in the trapezoid integration:
 	do iperp = 1, nperp-1 !KGK: This line and the following seem to conflict...
-      !KGK: Oct 13, 2026:Check these weights...
-		if ((iperp .EQ. 0).or.(iperp .EQ. (nperp -1))) then
-		   h = 0.5d0
-		else
 		   h = 1.d0
-		endif
 
   p_res = (ms(sproc) * (om) - 1.d0*nn * qs(sproc))/kpar
 
