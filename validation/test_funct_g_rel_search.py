@@ -175,8 +175,7 @@ def test_funct_g_rel_search():
 
     tensor_start = source.index("double complex function int_T_rel(")
     tensor_end = source.index("end function int_T_rel", tensor_start) + len("end function int_T_rel")
-    bessel_start = source.index("DOUBLE PRECISION FUNCTION BESSJ (")
-    helpers = source[tensor_start:tensor_end] + "\n" + source[bessel_start:source.rindex("end module")]
+    helpers = source[tensor_start:tensor_end]
     module = (VARIABLES + "\nmodule search_test\ninteger :: bracket,center\ncontains\n"
               + instrument(candidate, "funct_g_rel") + "\n"
               + instrument(legacy, "legacy_g") + "\n" + helpers + "\nend module\n" + DRIVER)
