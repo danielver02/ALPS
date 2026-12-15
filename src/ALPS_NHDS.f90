@@ -759,7 +759,7 @@ double complex function dispfunct(zeta,kpos)
 ! has time to decay, also for large X.
 !
       IMPLICIT NONE
-      DOUBLE PRECISION  X,BESSI,BESSI0,BESSI1,TOX,BIM,BI,BIP
+      DOUBLE PRECISION  X,TOX,BIM,BI,BIP
       INTEGER N,NA,NN,M,J
       INTEGER,PARAMETER :: IACC = 40
       INTEGER,PARAMETER :: IBIGNO = maxexponent(x)/2
@@ -811,7 +811,7 @@ double complex function dispfunct(zeta,kpos)
 ! This function calculates I_0(x)*exp(-x) instead of I_0(x)
 
       double precision FUNCTION BESSI0(X)
-      REAL *8 X,BESSI0,Y,P1,P2,P3,P4,P5,P6,P7,  &
+      REAL *8 X,Y,P1,P2,P3,P4,P5,P6,P7,  &
       Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,AX,BX
       DATA P1,P2,P3,P4,P5,P6,P7/1.D0,3.5156229D0,3.0899424D0,1.2067492D0,  &
       0.2659732D0,0.360768D-1,0.45813D-2/
@@ -833,7 +833,7 @@ double complex function dispfunct(zeta,kpos)
 ! ----------------------------------------------------------------------
 ! This function calculates I_1(x)*exp(-x) instead of I_1(x)
       double precision FUNCTION BESSI1(X)
-      REAL *8 X,BESSI1,Y,P1,P2,P3,P4,P5,P6,P7,  &
+      REAL *8 X,Y,P1,P2,P3,P4,P5,P6,P7,  &
       Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,AX,BX
       DATA P1,P2,P3,P4,P5,P6,P7/0.5D0,0.87890594D0,0.51498869D0,  &
       0.15084934D0,0.2658733D-1,0.301532D-2,0.32411D-3/
