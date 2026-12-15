@@ -750,7 +750,7 @@ double complex function dispfunct(zeta,kpos)
 
 
 ! ----------------------------------------------------------------------
-      FUNCTION BESSI(N,X)
+     double precision FUNCTION BESSI(N,X)
 ! This function calculates I_n(x)*exp(-|x|) instead of I_n(x)
 !
 ! Modified Bessel function of the first kind, integer order N (any sign),
@@ -810,7 +810,7 @@ double complex function dispfunct(zeta,kpos)
 ! Auxiliary Bessel functions for N=0, N=1
 ! This function calculates I_0(x)*exp(-x) instead of I_0(x)
 
-      FUNCTION BESSI0(X)
+      double precision FUNCTION BESSI0(X)
       REAL *8 X,BESSI0,Y,P1,P2,P3,P4,P5,P6,P7,  &
       Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,AX,BX
       DATA P1,P2,P3,P4,P5,P6,P7/1.D0,3.5156229D0,3.0899424D0,1.2067492D0,  &
@@ -832,7 +832,7 @@ double complex function dispfunct(zeta,kpos)
       END
 ! ----------------------------------------------------------------------
 ! This function calculates I_1(x)*exp(-x) instead of I_1(x)
-      FUNCTION BESSI1(X)
+      double precision FUNCTION BESSI1(X)
       REAL *8 X,BESSI1,Y,P1,P2,P3,P4,P5,P6,P7,  &
       Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,AX,BX
       DATA P1,P2,P3,P4,P5,P6,P7/0.5D0,0.87890594D0,0.51498869D0,  &
