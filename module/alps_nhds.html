@@ -92,7 +92,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 5.0% of total for modules and submodules.">418 statements</a>
+                 title=" 5.1% of total for modules and submodules.">421 statements</a>
             </li>
 
         </ul>
@@ -177,7 +177,23 @@
 
     <div class="col-md-9" id='text'>
       <p>Module including the NHDS implementation for bi-Maxwellian/cold-plasma reference cases.
-The original NHDS code can be found under github.com/danielver02/NHDS.</p>
+ The original NHDS code can be found under github.com/danielver02/NHDS.</p>
+<hr>
+<div class="codehilite"><pre><span></span><code>                                                                  <span class="k">*</span>
+Program to calculate the first kind modified Bessel function of   *
+integer order N, for any REAL X, using the function BESSI(N,X).   <span class="gs">*</span>
+<span class="gs">                                                                  *</span>
+</code></pre></div>
+
+<p>-------------------------------------------------------------------- *
+ -------------------------------------------------------------------- *
+   Reference: From Numath Library By Tuan Dang Trong in Fortran 77.   *
+                                                                      *
+                               F90 Release 1.1 By J-P Moreau, Paris.  *
+                                                                      *
+   Version 1.1: corected value of P4 in BESSIO (P4=1.2067492 and not  *
+                1.2067429) Aug. 2011.                                 *</p>
+<hr>
 <br>      
           <div class="card">
       <h3 class="card-header card-title bg-light">Used by</h3>
@@ -323,7 +339,7 @@ modules which it uses.
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~15"></span>
+              <span class="anchor" id="variable-n~3"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -338,7 +354,7 @@ modules which it uses.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~11"></span>
+              <span class="anchor" id="variable-x~4"></span>
               double precision,
             </td>
 <td>intent(in)</td>
@@ -428,8 +444,7 @@ modules which it uses.
 </h3></div>
     <div class="card-body">
           
-  <p>Function to calculate the first kind modified Bessel function of integer order N
-for any real X.</p>
+  
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -489,7 +504,7 @@ for any real X.</p>
 </h3></div>
     <div class="card-body">
           
-  <p>Auxiliary Bessel functions for N=0, N=1</p>
+  
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -534,7 +549,7 @@ for any real X.</p>
 </h3></div>
     <div class="card-body">
           
-  <p>Modified Bessel function of order 1.</p>
+  
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -599,7 +614,7 @@ for any real X.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-chi~2"></span>
+              <span class="anchor" id="variable-chi"></span>
               double complex,
             </td>
 <td>intent(out)</td>
@@ -614,7 +629,7 @@ for any real X.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-chi_low~2"></span>
+              <span class="anchor" id="variable-chi_low"></span>
               double complex,
             </td>
 <td>intent(out)</td>
@@ -629,7 +644,7 @@ for any real X.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-j~17"></span>
+              <span class="anchor" id="variable-j"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -659,7 +674,7 @@ for any real X.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kperp~2"></span>
+              <span class="anchor" id="variable-kperp"></span>
               double precision,
             </td>
 <td>intent(in)</td>
@@ -674,7 +689,7 @@ for any real X.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~8"></span>
+              <span class="anchor" id="variable-x"></span>
               double complex,
             </td>
 <td>intent(in)</td>
@@ -729,7 +744,7 @@ for any real X.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-j~18"></span>
+              <span class="anchor" id="variable-j~2"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -744,7 +759,7 @@ for any real X.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~14"></span>
+              <span class="anchor" id="variable-n~2"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -774,7 +789,7 @@ for any real X.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kperp~3"></span>
+              <span class="anchor" id="variable-kperp~2"></span>
               double precision,
             </td>
 <td>intent(in)</td>
@@ -789,7 +804,7 @@ for any real X.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~9"></span>
+              <span class="anchor" id="variable-x~2"></span>
               double complex,
             </td>
 <td>intent(in)</td>
@@ -829,7 +844,7 @@ for any real X.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-chi~3"></span>
+              <span class="anchor" id="variable-chi~2"></span>
               double complex,
             </td>
 <td>intent(out)</td>
@@ -844,7 +859,7 @@ for any real X.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-j~19"></span>
+              <span class="anchor" id="variable-j~3"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -874,7 +889,7 @@ for any real X.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kperp~4"></span>
+              <span class="anchor" id="variable-kperp~3"></span>
               double precision,
             </td>
 <td>intent(in)</td>
@@ -889,7 +904,7 @@ for any real X.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~10"></span>
+              <span class="anchor" id="variable-x~3"></span>
               double complex,
             </td>
 <td>intent(in)</td>
