@@ -271,7 +271,7 @@ Analytic bimaxwellian species (`use_bM=T`) require `relat=F`.
 
 **`log_fit`**  
 Use linear or $\log_{10}$ fitting routine. 
-Relativistic numerical Chebyshev
+Relativistic numerical polynomial
 continuation (`relat=T`, `AC_method=2`) supports only `log_fit=T`.
 
 **`use_bM`**  
@@ -289,7 +289,7 @@ Choose the method for the evaluation of the analytic continuation:
 $|\gamma|\gtsrim |\omega_{r}|$ are being investigated*.
 
 
-Relativistic numerical method 2 uses native SVD/Clenshaw models at fixed Lorentz factor, with `kind=1`, positive requested `order`, and `log_fit=T`. 
+Relativistic numerical method 2 uses native SVD/Clenshaw models at fixed Lorentz factor, with Chebyshev, Legendre or Hermite, positive requested `order`, and `log_fit=T`.
 Original source samples must be finite and strictly positive on a finite, increasing
 rectangular momentum grid.
 Zeros are rejected before the log-TPS transformation,
@@ -370,21 +370,140 @@ Relative drift of bi-Maxwellian distribution $f_{j}$ or the cold plasma species 
 
 
 ### *&poly_spec_j*
-Input for the polynomial representation of the input distribution for the analytical continuation.
-Only used if `AC_method=2`.
+Supply one group for each numerical species with `AC_method=2` and `use_bM=F`.
+Use the original species index even for relativistic species. Other species need no polynomial group.
 
-**`kind`**  
-Type of the basis polynomial:
+**`poly_basis`** selects the basis independently for each species. Names are
+case-insensitive and surrounding spaces are ignored. Omission selects
+`'chebyshev'`. Select `'legendre'` for orthonormal Legendre polynomials.
+Select `'hermite'` for normalized physicists' Hermite polynomials.
+Select `'hermite_maxwellian'` for a Gaussian envelope with explicit physical coordinates (below).
 
-- 1: Chebychev
+The old polynomial parameter `kind` has been removed. Replace `kind=1` with
+`poly_basis='chebyshev'` or delete the assignment. The following example mixes the three ordinary polynomial bases.
 
-**`order`**  
-Maximum order of the basis polynomial.
+```fortran
+&poly_spec_1
+  poly_basis='chebyshev'
+  order=30
+  derivative_type=1
+/
+&poly_spec_2
+  poly_basis='legendre'
+  order=30
+  derivative_type=1
+/
+&poly_spec_3
+  poly_basis='hermite'
+  order=16
+  derivative_type=1
+/
+```
 
-Native LOG10 continuation reconstructs the physical distribution using the shared
-Chebyshev kernel. Overflow, underflow and invalid evaluations have explicit
-numerical statuses; there is no adjustable logarithmic suppression threshold.
+**`order`** is the requested maximum polynomial degree (up to `order+1` coefficients).
+
+For the three ordinary bases each row maps its retained parallel coordinates to $x=(u-c)/s$, where $c$ is
+the midpoint and $s$ the half-width of the retained interval. A coincident
+interval uses $s=1$. The Chebyshev series uses $T_n$ with full constant weight.
+Legendre uses $L_n=\sqrt{(2n+1)/2}\,P_n$, orthonormal on $[-1,1]$ with unit weight.
+
+Hermite uses $h_n=H_n/\sqrt{2^n n!}$ with $H_1=2x$. For this family alone,
+replace the retained half-width $s$ by $s_H=s/\alpha$ for noncoincident rows.
+With $M$ retained samples and $d_0=\min(\mathrm{order},M-1)$, ALPS fixes
+$\alpha=\min(6,0.6\sqrt{2d_0+1})$ before any rank retries. This numerical
+scaling improves conditioning on many grids. It has no thermal meaning.
+There is no Gaussian envelope or Gaussian residual weight.
+
+The three ordinary fits minimize the unweighted sum of squared errors on the retained
+samples. Nonrelativistic species can fit $f$ directly (`log_fit=F`) or
+$\log_{10} f$ (`log_fit=T`). Relativistic species use the log fit at fixed
+Lorentz factor. The shared LOG10 reconstruction returns $10^{Q(x)}$.
+
+At equal degree with identical samples, targets and full rank, all three ordinary families
+span the same polynomial space. Coefficients and conditioning differ. Sample
+limits or numerical rank loss can reduce the effective degree, sometimes
+differently across families. A basis change alone does not guarantee a more
+accurate continuation, especially outside the fitted interval. Even a full-rank
+high-degree Hermite fit can be ill-conditioned. Small errors on the real grid
+can grow rapidly at complex resonances. Check effective degrees and repeat
+with different requested orders when assessing convergence.
+
+Overflow, underflow and invalid evaluations have explicit numerical statuses.
+There is no adjustable logarithmic suppression threshold.
 The former `log_max` namelist setting is unsupported and must be removed from inputs.
+
+#### Maxwellian-weighted Hermite
+
+Use `poly_basis='hermite_maxwellian'` only for a numerical species with
+`AC_method=2`, `relat=F`, `use_bM=F` and an **explicit** `log_fit=F`.
+Supply both of the following in that species' `&poly_spec_j`. Other
+families reject these parameters.
+
+* `p_center` is the finite drift momentum of the chosen Gaussian. Zero is valid.
+* `p_scale` is the finite positive thermal momentum width, equal to
+  $\sqrt{2}\sigma_\parallel$ for a matched Maxwellian.
+
+Use the same normalized parallel momentum units as the distribution array.
+Choose physically meaningful values for your distribution. ALPS keeps them
+fixed across perpendicular rows and degree retries. No ordinary Hermite
+extent factor or automatic moment estimate is applied.
+
+For $x=(p_\parallel-p_{center})/p_{scale}$ the model is
+$f=e^{-x^2}Q(x)$ with $Q=\sum_n a_n H_n(x)/\sqrt{2^n n!}$ using physicists'
+Hermite polynomials. The Gaussian belongs to the basis. Least squares
+minimizes the unweighted squared errors in $f$ on all retained samples,
+including valid zeros. The analytical parallel derivative is
+$e^{-x^2}(Q'-2xQ)/p_{scale}$. At `order=0` the fit is a Gaussian with a
+separate amplitude on each row and a generally nonzero derivative.
+
+The examples below replace the indicated groups in a complete input such
+as [test_chebyshev.in](tests/test_chebyshev.in). Keep the remaining groups
+and provide matching arrays. For generator distribution 1,
+`p_center=ps` and `p_scale=sqrt(beta*ms_read*taus)`. Perpendicular
+anisotropy affects the amplitude, leaving the parallel width unchanged.
+
+**Stationary ion Maxwellian** from [test_bimax_dist.in](distribution/test_bimax_dist.in).
+
+```fortran
+&spec_1
+  nn=1.d0, qq=1.d0, mm=1.d0, AC_method=2, ff=1
+  relat=F, log_fit=F, use_bM=F
+/
+&poly_spec_1
+  poly_basis='hermite_maxwellian', order=0, derivative_type=1
+  p_center=0.d0, p_scale=1.d0
+/
+```
+
+**Drifting ion Maxwellian** with generator `ps=0.7d0`, `beta=1.d0`,
+`ms_read=1.d0` and `taus=0.0625d0`. Keep the preceding `&spec_1` and
+regenerate the array with the changed drift and temperature.
+
+```fortran
+&poly_spec_1
+  poly_basis='hermite_maxwellian', order=0, derivative_type=1
+  p_center=0.7d0, p_scale=0.25d0
+/
+```
+
+**Mixed species** with the stationary ion groups above and a Chebyshev
+LOG10 electron control.
+
+```fortran
+&spec_2
+  nn=1.d0, qq=-1.d0, mm=5.44662d-4, AC_method=2, ff=1
+  relat=F, log_fit=T, use_bM=F
+/
+&poly_spec_2
+  poly_basis='chebyshev', order=2, derivative_type=1
+/
+```
+
+A finite unconstrained fit can become negative between or at samples.
+ALPS preserves these values. Check the fitted residual and effective degree.
+The envelope can grow rapidly at complex resonances, since its modulus is
+$\exp[(\mathrm{Im}\,x)^2-(\mathrm{Re}\,x)^2]$. Matching real-axis tails
+alone cannot guarantee accurate or representable continuation.
 
 **`derivative_type`**  
 Controls the **nonrelativistic** parallel derivative in the Landau integral

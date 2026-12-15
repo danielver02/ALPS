@@ -202,7 +202,7 @@ contains
     use alps_var, only : determine_minima, n_resonance_interval, positions_principal, Tlim
     use alps_var, only : n_scan, scan, scan_option, relativistic, logfit, usebM
     use alps_var, only : bMnmaxs, bMBessel_zeros, bMbetas, bMalphas, bMpdrifts
-    use alps_var, only : ACmethod, poly_basis_id, POLY_INACTIVE, poly_order
+    use alps_var, only : ACmethod, poly_basis_id, POLY_INACTIVE, poly_order,poly_mapping,POLY_HERMITE_MAXWELLIAN
     use alps_var, only : poly_derivative_type
     use mpi
     implicit none
@@ -281,6 +281,7 @@ contains
 
        allocate(ACmethod(1:nspec)); ACmethod=1
        allocate(poly_order(1:nspec)); poly_order=0
+       allocate(poly_mapping(2,nspec)); poly_mapping=0.d0
        allocate(poly_basis_id(1:nspec)); poly_basis_id=POLY_INACTIVE
        allocate(poly_derivative_type(1:nspec)); poly_derivative_type=0      
 
@@ -321,6 +322,9 @@ contains
          MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(poly_basis_id(:), size(poly_basis_id(:)),&
          MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
+    if(any(poly_basis_id==POLY_HERMITE_MAXWELLIAN)) then
+       call mpi_bcast(poly_mapping,size(poly_mapping),MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierror)
+    endif
     call mpi_bcast(poly_order(:), size(poly_order(:)),&
          MPI_INTEGER, 0, MPI_COMM_WORLD, ierror)
     call mpi_bcast(poly_derivative_type(:), size(poly_order(:)),&

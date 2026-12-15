@@ -299,6 +299,7 @@ module alps_var
   character(18), parameter, public :: poly_basis_names(POLY_CHEBYSHEV:POLY_HERMITE_MAXWELLIAN) = &
        [character(18) :: 'chebyshev', 'legendre', 'hermite', 'hermite_maxwellian']
   integer, dimension(:), allocatable :: poly_basis_id
+  double precision, allocatable, public :: poly_mapping(:,:) ! (center, width) by original species
   !! Resolved polynomial basis in original species order, or POLY_INACTIVE.
 
   integer, dimension(:), allocatable :: poly_order
@@ -464,7 +465,7 @@ contains
 
 pure logical function polynomial_supported(basis)
   integer, intent(in) :: basis
-  polynomial_supported=basis==POLY_CHEBYSHEV.or.basis==POLY_LEGENDRE
+  polynomial_supported=basis==POLY_CHEBYSHEV.or.basis==POLY_LEGENDRE.or.basis==POLY_HERMITE.or.basis==POLY_HERMITE_MAXWELLIAN
 end function
 
 
