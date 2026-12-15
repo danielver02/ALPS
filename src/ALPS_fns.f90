@@ -1576,7 +1576,7 @@ double complex function int_ee(om)
 	int_ee = int_ee + &
 		   2.d0 * pp(sproc, 1, 1, 2) *&
 		   (df0(sproc, 1, 1, 2)*pp(sproc, 1, 1, 1) - &
-		   pp(sproc, 1, 1, 1)*df0(sproc, 1, 1, 1))
+		   pp(sproc, 1, 1, 2)*df0(sproc, 1, 1, 1))
 
 
 	int_ee = int_ee + &
