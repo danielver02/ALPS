@@ -92,7 +92,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="33.2% of total for modules and submodules.">2957 statements</a>
+                 title="33.4% of total for modules and submodules.">2986 statements</a>
             </li>
 
         </ul>
@@ -308,6 +308,7 @@
             <a class="list-group-item" href="../module/alps_analyt.html#proc-cheb_complex_multiply">cheb_complex_multiply</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-determine_param_fit">determine_param_fit</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-output_fit">output_fit</a>
+            <a class="list-group-item" href="../module/alps_analyt.html#proc-output_native_poly_fit">output_native_poly_fit</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-determine_jt">determine_JT</a>
             <a class="list-group-item" href="../module/alps_analyt.html#proc-lm_nonlinear_fit">LM_nonlinear_fit</a>
         </div>
@@ -2399,7 +2400,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-n"></span>
+              <span class="anchor" id="variable-n~4"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -2429,7 +2430,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a"></span>
+              <span class="anchor" id="variable-a~2"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(inout)</td>
@@ -3561,7 +3562,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-k~6"></span>
+              <span class="anchor" id="variable-k~8"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -3606,7 +3607,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-k~7"></span>
+              <span class="anchor" id="variable-k~9"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -3788,7 +3789,7 @@ by the subroutine <a href="../proc/determine_param_fit.html">determine_param_fit
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~2"></span>
+              <span class="anchor" id="variable-is~4"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -3803,7 +3804,7 @@ by the subroutine <a href="../proc/determine_param_fit.html">determine_param_fit
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iperp"></span>
+              <span class="anchor" id="variable-iperp~2"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -3926,7 +3927,7 @@ use <a href="../proc/eval_fit.html">eval_fit</a>.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~3"></span>
+              <span class="anchor" id="variable-is~5"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -4031,7 +4032,7 @@ use <a href="../proc/eval_fit.html">eval_fit</a>.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~8"></span>
+              <span class="anchor" id="variable-n~11"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -4513,7 +4514,7 @@ for every row, and report each failure. Diagnostics remain in log10 space.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-distribution"></span>
+              <span class="anchor" id="variable-distribution~2"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5141,7 +5142,7 @@ NaNs can raise IEEE invalid before status return. FP modes are unchanged.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z"></span>
+              <span class="anchor" id="variable-z~3"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5212,7 +5213,7 @@ half only at storage. A binary64 exp(-x*x) seed can vanish too early.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x"></span>
+              <span class="anchor" id="variable-x~5"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5227,7 +5228,7 @@ half only at storage. A binary64 exp(-x*x) seed can vanish too early.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~2"></span>
+              <span class="anchor" id="variable-a~3"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -5283,7 +5284,7 @@ exponent headroom for the product rule and final Gaussian.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~3"></span>
+              <span class="anchor" id="variable-z~5"></span>
               complex(kind=wide),
             </td>
 <td>intent(in)</td>
@@ -5469,7 +5470,7 @@ with the real Gaussian exponent. Preserve structural zeros exactly.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~2"></span>
+              <span class="anchor" id="variable-x~6"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5729,7 +5730,7 @@ with the real Gaussian exponent. Preserve structural zeros exactly.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~4"></span>
+              <span class="anchor" id="variable-x~8"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5744,7 +5745,7 @@ with the real Gaussian exponent. Preserve structural zeros exactly.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~4"></span>
+              <span class="anchor" id="variable-a~5"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -5884,7 +5885,7 @@ with the real Gaussian exponent. Preserve structural zeros exactly.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~5"></span>
+              <span class="anchor" id="variable-x~9"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5954,7 +5955,7 @@ with the real Gaussian exponent. Preserve structural zeros exactly.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~6"></span>
+              <span class="anchor" id="variable-x~10"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -5969,7 +5970,7 @@ with the real Gaussian exponent. Preserve structural zeros exactly.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~5"></span>
+              <span class="anchor" id="variable-a~6"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(out)</td>
@@ -6109,7 +6110,7 @@ with the real Gaussian exponent. Preserve structural zeros exactly.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~7"></span>
+              <span class="anchor" id="variable-x~11"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -7287,7 +7288,7 @@ an out-of-range L2 norm need not prevent a finite RMS or relative residual.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~9"></span>
+              <span class="anchor" id="variable-x~13"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -7445,7 +7446,7 @@ DGELSD integer workspace: 3<em>n</em>NLVL+11*n, NLVL from ILAENV(9).</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~10"></span>
+              <span class="anchor" id="variable-x~14"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -8341,7 +8342,7 @@ before a status is returned. The caller's FP environment is never changed.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~12"></span>
+              <span class="anchor" id="variable-x~16"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -8414,7 +8415,7 @@ such as (H-spacing(H))+spacing(H) remain accepted. Opposite signs are safe.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~7"></span>
+              <span class="anchor" id="variable-a~8"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -8501,7 +8502,7 @@ no potentially upward-rounded H/abs(b) threshold is used.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~8"></span>
+              <span class="anchor" id="variable-a~9"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -8588,7 +8589,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~9"></span>
+              <span class="anchor" id="variable-a~10"></span>
               real(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -8673,7 +8674,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~10"></span>
+              <span class="anchor" id="variable-a~11"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -8758,7 +8759,7 @@ rounding-sensitive H*b bound. Zero/unit/non-increasing cases remain exact.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~11"></span>
+              <span class="anchor" id="variable-a~12"></span>
               complex(kind=cheb_dp),
             </td>
 <td>intent(in)</td>
@@ -8878,6 +8879,46 @@ the full field <a href="../module/alps_var.html#variable-param_fit">param_fit</a
   </div>
 
               <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-output_native_poly_fit"></span> <h3>private  subroutine <a href='../proc/output_native_poly_fit.html'>output_native_poly_fit</a>(is)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-is~8"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>is</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
     <div class="card-header codesum"><span class="anchor" id="proc-determine_jt"></span> <h3>private  subroutine <a href='../proc/determine_jt.html'>determine_JT</a>(is, n_params, nJT, JT, params, iperp, upper_limit, ipparbar_lower)  
 </h3></div>
     <div class="card-body">
@@ -8898,7 +8939,7 @@ fit parameter array.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~6"></span>
+              <span class="anchor" id="variable-is~9"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -8973,7 +9014,7 @@ fit parameter array.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iperp~4"></span>
+              <span class="anchor" id="variable-iperp~6"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -9045,7 +9086,7 @@ The variable quality is the sum of the squares of all residuals.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-is~7"></span>
+              <span class="anchor" id="variable-is~10"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -9135,7 +9176,7 @@ The variable quality is the sum of the squares of all residuals.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iperp~5"></span>
+              <span class="anchor" id="variable-iperp~7"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -9150,7 +9191,7 @@ The variable quality is the sum of the squares of all residuals.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-npar"></span>
+              <span class="anchor" id="variable-npar~5"></span>
               integer,
             </td>
 <td>intent(in)</td>
