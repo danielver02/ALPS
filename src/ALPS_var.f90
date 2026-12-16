@@ -49,7 +49,7 @@ module alps_var
   !! velocity distribution function array.
     
   logical :: writeOut =.true.
-  !! Write or suppress output to screen.
+  !! Enable fit-result and fit-parameter files and selected screen diagnostics.
 
   logical :: profile_startup = .false.
   !! Enable optional startup profiling through the `/system/` namelist.

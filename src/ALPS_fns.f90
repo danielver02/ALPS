@@ -73,7 +73,7 @@ subroutine derivative_f0
     !double precision :: integrate
     !! Integral of the distribution function. KGK: replaced with density_int(is)
 
-    double precision, dimension(0:nspec) :: charge
+    double precision, allocatable :: charge(:)
     !! Charge density.
     !! Zeroth index is sum over all species
 
@@ -159,14 +159,14 @@ subroutine derivative_f0
     endif
     !End output
 
-    charge=0.d0
-    current_int=0.d0
-    density_int=0.d0
+    ! Source moments also serve baseline validation and parallel-flow calculations.
+    ! Only the charge summary is local to this diagnostic.
+    if (writeOut) allocate(charge(0:nspec),source=0.d0)
 
     do is = 1, nspec
        if (usebM(is)) then
           density_int(is) = 1.d0
-          charge(is)=ns(is)*qs(is)
+          if (writeOut) charge(is)=ns(is)*qs(is)
           current_int(is)=ns(is)*qs(is)*&
                bMpdrifts(is)/ms(is)
        else
@@ -180,7 +180,7 @@ subroutine derivative_f0
                   pp(is,iperp,ipar,1) * f0(is,iperp,ipar) * &
                   2.d0 * pi * dpperp * dppar
 
-             charge(is) = charge(is) + &
+             if (writeOut) charge(is) = charge(is) + &
                   ns(is)*qs(is)*pp(is,iperp,ipar,1) * f0(is,iperp,ipar) * &
                   2.d0 * pi * dpperp * dppar
 
@@ -192,6 +192,7 @@ subroutine derivative_f0
           enddo
        enddo
     endif
+       if (.not.writeOut) cycle
        write(*,'(a)')&
             '-=-=-=-='
        write(*,'(a,i3,a)')&
@@ -203,13 +204,14 @@ subroutine derivative_f0
        write(*,'(a, 2es14.4e3)') &
             ' Parallel current density: ', current_int(is)
     enddo
-    write(*,'(a)')         '-=-=-=-='
-    write(*,'(a, es14.4e3)') ' Total charge density:           ', sum(charge(1:nspec))
-    write(*,'(a, es14.4e3)') ' Total parallel current density: ', sum(current_int(1:nspec))
-    write(*,'(a)')         '-=-=-=-=-=-=-=-='
-
-
-    if (writeOut) write(*,'(a)') '-=-=-=-=-=-=-=-=-'
+    if (writeOut) then
+       write(*,'(a)') '-=-=-=-='
+       write(*,'(a, es14.4e3)') ' Total charge density:           ', sum(charge(1:nspec))
+       write(*,'(a, es14.4e3)') ' Total parallel current density: ', sum(current_int(1:nspec))
+       write(*,'(a)') '-=-=-=-=-=-=-=-='
+       deallocate(charge)
+       write(*,'(a)') '-=-=-=-=-=-=-=-=-'
+    endif
 
     call startup_tock(2,phase_start)
 	if (writeOut) write (*,'(a)') 'Determine if relativistic calculation necessary'
