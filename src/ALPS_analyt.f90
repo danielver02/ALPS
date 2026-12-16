@@ -25,7 +25,7 @@ module alps_analyt
              POLY_HERMITE_MAXWELLIAN,series_value,series_derivative
 
         public  :: eval_fit, determine_param_fit
-        private :: fit_function, output_fit, determine_JT, LM_nonlinear_fit
+        private :: fit_function, output_fit, output_native_poly_fit, determine_JT, LM_nonlinear_fit
         private :: factorial
 
   integer, parameter, private :: cheb_dp=kind(1.d0)
@@ -2640,9 +2640,12 @@ subroutine determine_param_fit
 		endif
 
 
-	  unit_spec=2500+is
-	  write(specwrite,'(i0)') is
-	  open(unit = unit_spec,file = 'distribution/'//trim(runname)//'.fit_parameters.'//trim(specwrite)//'.out', status = 'replace')
+          if (writeOut) then
+             unit_spec=2500+is
+             write(specwrite,'(i0)') is
+             open(unit=unit_spec,file='distribution/'//trim(runname)//'.fit_parameters.'//trim(specwrite)//'.out', &
+                  status='replace')
+          endif
 
 
 		do iperp=0,upperlimit
@@ -2788,10 +2791,10 @@ subroutine determine_param_fit
 
 			endif
 
-			qualitytotal=qualitytotal+quality
-
-			! Write  Fit parameters to output files
-			write (unit_spec,*) iperp,params
+                        if (writeOut) then
+                           qualitytotal=qualitytotal+quality
+                           write(unit_spec,*) iperp,params
+                        endif
 
 
 			! Fill it back into the param_fit field:
@@ -2843,7 +2846,7 @@ subroutine determine_param_fit
 			enddo
 		enddo	! End loop over iperp
 
-		close (unit_spec)
+		if (writeOut) close(unit_spec)
 
 		deallocate (params)
 		deallocate (param_mask)
@@ -2987,7 +2990,11 @@ endif
 
 	write (*,'(a)') ' Writing fit result to files'
 	do is=1,nspec
-    if(nr_cheb_species_eligible(is).or.(relativistic(is).and..not.usebM(is).and.ACmethod(is)==2)) cycle
+    if(nr_cheb_species_eligible(is)) then
+       call output_native_poly_fit(is)
+       cycle
+    endif
+    if(relativistic(is).and..not.usebM(is).and.ACmethod(is)==2) cycle
 
     if (usebM(is)) then
        charge(is)=ns(is)*qs(is)
@@ -3167,6 +3174,31 @@ write(*,'(a)')         '-=-=-=-=-=-=-=-='
 
 
 end subroutine output_fit
+
+subroutine output_native_poly_fit(is)
+  use alps_var, only: runname,nperp,npar,pp,f0
+  implicit none
+  integer, intent(in) :: is
+  integer :: unit,iperp,ipar,status
+  character(10) :: specwrite
+  complex(cheb_dp) :: ppar,value
+
+  write(specwrite,'(i0)') is
+  open(newunit=unit,file='distribution/'//trim(runname)//'.poly_fit_result.'//trim(specwrite)//'.out', &
+       status='replace',action='write')
+  write(unit,'(a)') '# p_perp  p_par  f_reconstructed  f_actual'
+  write(unit,'(a)') '# Momentum in m_p*v_A units. Both f columns use the input array normalization.'
+  write(unit,'(a)') '# NaN in f_reconstructed indicates an unavailable fit or failed evaluation.'
+  do iperp=0,nperp
+     do ipar=0,npar
+        ! Root still owns f0 here. MPI setup has yet to enable native dispatch in eval_fit.
+        ppar=cmplx(pp(is,iperp,ipar,2),0.d0,kind=cheb_dp)
+        call eval_nr_cheb(is,iperp,ppar,value,status)
+        write(unit,'(4(es25.16e3,1x))') pp(is,iperp,ipar,:),real(value,kind=cheb_dp),f0(is,iperp,ipar)
+     enddo
+  enddo
+  close(unit)
+end subroutine output_native_poly_fit
 
 
 
