@@ -536,6 +536,7 @@ contains
   end subroutine nyq_scan_coordinates
 
   subroutine run_nyquist_scan(operation_status,shared_initialization_seconds)
+    use, intrinsic :: iso_fortran_env, only: output_unit
     integer, intent(out) :: operation_status
     real(nyq_dp), intent(in) :: shared_initialization_seconds
     type(nyq_point_result) :: point
@@ -609,6 +610,14 @@ contains
     initialization_seconds=MPI_Wtime()-started
     do j=1,count
       if(proc0) pair=coordinates(:,j)
+      if(proc0.and.plane.and.writeOut) then
+        if(indices(2,j)==1) then
+          write(output_unit,'(a,i0,a,i0,a,es14.6,a,es14.6,a,i0)') &
+              'NYQUIST outer index ',indices(1,j),'/',scan(1)%n_out+1, &
+              ': starting kperp=',pair(1),' kpar=',pair(2),'; inner points=',scan(2)%n_out+1
+          flush(output_unit)
+        endif
+      endif
       call mpi_bcast(pair,2,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
       rebuild=pair(1)/=kperp
       update_started=MPI_Wtime()
