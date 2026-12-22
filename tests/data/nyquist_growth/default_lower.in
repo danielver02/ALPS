@@ -1,0 +1,21 @@
+&system
+ kperp=1.d-3, kpar=  2.9999999999999999E-01
+ nspec=2,writeOut=F,nperp=4,npar=4,vA=1.d-4,arrayName="nyquist_bimax",
+ use_map=F,
+ Bessel_zero=1.d-45,secant_method=0,numiter=100,D_threshold=1.d-13,
+ D_prec=1.d-5,D_gap=1.d-5,D_tol=1.d-10,positions_principal=3,
+ n_resonance_interval=100,Tlim=.01d0,determine_minima=F,
+ scan_option=3,n_scan=0 /
+&spec_1
+ nn=1,qq=1,mm=1,AC_method=1,ff=1,relat=F,log_fit=T,use_bM=T /
+&bM_spec_1
+ bM_nmaxs=500,bM_Bessel_zeros=1.d-50,bM_betas=3,
+ bM_alphas=  2.0000000000000000E+00,bM_pdrifts=0 /
+&spec_2
+ nn=1,qq=-1,mm=5.44617021487d-4,AC_method=1,ff=1,relat=F,log_fit=T,use_bM=T /
+&bM_spec_2
+ bM_nmaxs=500,bM_Bessel_zeros=1.d-50,bM_betas=3,bM_alphas=1,bM_pdrifts=0 /
+&nyquist nyq_find_max_growth=T,nyq_omega_min=-1,nyq_omega_max=1,
+ nyq_gamma_max=.2,
+ nyq_sampling%max_depth=32,
+/

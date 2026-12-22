@@ -1,0 +1,10 @@
+# ALPS Nyquist fastest-mode record v1; key=value; frequencies omega/Omega_ref; k*d_ref
+input=firehose_kp0_ka0.1_k_scaled.in
+scan_option=4
+selected_index=0
+unqualified_points=0
+growth_ties=0
+scan_complete=T
+nyquist_domain= -5.0000000000000003E-002   5.0000000000000003E-002   1.0000000000000000E-008   5.0000000000000000E-001
+certification=unavailable
+status=no_unstable_mode

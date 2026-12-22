@@ -1,0 +1,14 @@
+# Nyquist line scan; wavevectors k*d_ref, frequencies omega/Omega_ref; bounded domain only
+# equilibrium_input=firehose_kp0.5_ka0.3_k_scaled.in
+# k_scaled: effective bounds in .point_NNNNNN.bounds files
+# frequency_bounds= -2.0000000000000000E+000   2.0000000000000000E+000   1.0000000000000000E-008   5.0000000000000000E-001
+# growth_requested=T spacing=log tolerance=  1.0000000000000000E-003
+# growth_tolerance_type=relative
+# sampling intervals depth evaluations passes=8 48 200000 12  growth_max_iterations=40
+# sampling phase curvature agreement=  6.9999999999999996E-001   1.4999999999999999E-001   1.0000000000000000E-008
+# normalized_determinant=F vA/c=  1.0000000000000000E-002
+# species_1 n q m beta alpha drift=  1.0000000000000000E+000  -1.0000000000000000E+000   1.0000000000000000E+000   3.0000000000000000E+000   5.0000000000000000E-001   0.0000000000000000E+000
+# species_2 n q m beta alpha drift=  1.0000000000000000E+000   1.0000000000000000E+000   1.8360000000000000E+003   1.0000000000000000E+000   1.0000000000000000E+000   0.0000000000000000E+000
+# point segment kperp kpar initial_winding A1_status growth_status gamma_lower gamma_upper gamma_midpoint gamma_absolute_width gamma_relative_width logical_requests disp_calls cache_hits wall_seconds update_seconds determinant_seconds passes refinements max_depth growth_iterations rank_calls_min rank_calls_max point_status evaluator_status
+1 1   5.0000000000000000E-001   2.9999999999999999E-001 1 0 0   1.1149206431571915E-002   1.1155239799637293E-002   1.1152223115604605E-002   6.0333680653775618E-006   5.4100137728911189E-004 10974 7148 3826   3.3366269359999997E+001   2.2349999999999540E-006   3.3346110770999950E+001 48 1229 25 15 7148 7148 0 0
+2 1   5.0000000000000000E-001   2.9999999999999999E-001 1 0 0   1.1149206431571915E-002   1.1155239799637293E-002   1.1152223115604605E-002   6.0333680653775618E-006   5.4100137728911189E-004 10974 7148 3826   2.6647864591999998E+001   1.3659999993365091E-006   2.6631807775000290E+001 48 1229 25 15 7148 7148 0 0

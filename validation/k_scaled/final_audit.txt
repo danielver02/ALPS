@@ -1,0 +1,4 @@
+PASS: 30 final inputs form 15 pairs differing only in range mode.
+PASS: all 60 point contours/growth stages converged; physical determinant counters agree across four MPI ranks.
+PASS: all scaled bounds match the requested total-wavevector formula.
+PASS: 14 source/executable checksums match final build provenance.

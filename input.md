@@ -170,7 +170,10 @@ counting requires momentum-grid, support and integration-continuity validation.
 | Parameter | Meaning / default |
 |---|---|
 | `nyq_geometry` | `'rectangle'` (default) or `'horizontal'`, lowercase. |
-| `nyq_omega_min`, `nyq_omega_max` | Required finite ordered real-frequency bounds, in reference gyrofrequency units. |
+| `nyq_omega_min`, `nyq_omega_max` | Required finite ordered real-frequency bounds in `fixed` mode, in reference gyrofrequency units. Asymmetric windows are supported. Ignored by `k_scaled`. |
+| `nyq_omega_range_mode` | `fixed` (default) or `k_scaled` (rectangle geometry only). |
+| `nyq_omega_linear`, `nyq_omega_quadratic` | Nonnegative finite coefficients; defaults `0.5d0`, `2.d0`. |
+| `nyq_omega_floor`, `nyq_omega_cap` | Finite nonnegative floor and positive cap, with floor <= cap; defaults `5.44662309368d-3`, `2.d0`. |
 | `nyq_gamma_min` | Finite strictly positive imaginary frequency; default `1.d-4`. |
 | `nyq_gamma_max` | Required only for rectangles; finite and greater than `nyq_gamma_min`. |
 | `nyq_sampling` | The A1 `nyq_options` object; set individual components with `%` syntax below. |
@@ -610,3 +613,34 @@ If `autoscaleS`=.false., force maximum parallel momentum for species array.
 
 
 
+
+### Optional wavevector-dependent Nyquist real-frequency window
+
+In `&nyquist`, `nyq_omega_range_mode='k_scaled'` selects
+`[-W,+W]`, where `K=sqrt(kpar**2+kperp**2)` at the actual current scan
+point and `W=min(cap,max(floor,linear*K,quadratic*K**2))`. Native ALPS
+wavevectors are already in `k*d_ref`, and frequencies use `|Omega_ref|`.
+No gyroradius or temperature-dependent length is introduced. The imaginary
+bounds and their interpretation are unchanged. A degenerate real interval is
+an input error; `k_scaled` with horizontal geometry is an explicit error.
+
+```fortran
+ nyq_omega_range_mode='k_scaled',
+ nyq_omega_linear=0.5d0,
+ nyq_omega_quadratic=2.d0,
+ nyq_omega_floor=5.44662309368d-3,
+ nyq_omega_cap=2.d0,
+```
+
+These coefficients are proposed electron-reference survey settings, **not
+universal physical bounds**. Counts certify only the specified finite domain.
+An excluded mode cannot be discovered by the contour calculation. Validate
+the envelope for each equilibrium before production use. Omitting the mode
+keeps the original fixed bounds exactly, including asymmetric windows.
+
+Every operation writes `<basename>.bounds` with columns `kperp kpar omega_min
+omega_max`. For scans the basename is `<run>.nyquist.point_NNNNNN`; existing
+`.scan` and `.dat` column positions are unchanged. Fixed-mode shared frequency headers retain their original meaning; scaled
+headers point to the sidecars containing the effective domain at each point. Bounds remain fixed through adaptive sampling and growth strips.
+Both root-recovery paths use the saved window of the selected point.
+See `validation/k_scaled/` for the example inputs and paired validation.

@@ -20,6 +20,7 @@ module alps_nyquist_driver
   public :: nyq_scan_coordinates
   public :: validate_nyquist_vdf
   type :: nyq_point_result
+    real(nyq_dp) :: omega_bounds(2)=0
     type(nyq_result) :: initial
     type(nyq_growth_result) :: growth
     integer :: logical_requests=0,disp_calls=0,cache_hits=0,min_calls=0,max_calls=0
@@ -27,6 +28,10 @@ module alps_nyquist_driver
   end type
   character(16) :: nyq_geometry='rectangle'
   real(nyq_dp) :: nyq_omega_min=0,nyq_omega_max=0,nyq_gamma_min=1.d-4,nyq_gamma_max=0
+  character(16) :: nyq_omega_range_mode='fixed'
+  real(nyq_dp) :: nyq_omega_linear=0.5d0,nyq_omega_quadratic=2.d0
+  real(nyq_dp) :: nyq_omega_floor=5.44662309368d-3,nyq_omega_cap=2.d0
+  real(nyq_dp) :: effective_omega_min,effective_omega_max
   type(nyq_options) :: nyq_sampling
   logical :: nyq_save_samples=.false.,nyq_normalize_rectangle=.false.
   logical :: nyq_find_max_growth=.false.,nyq_find_fastest_root=.false.,nyq_find_all_unstable_roots=.false.
@@ -36,17 +41,21 @@ module alps_nyquist_driver
   type(nyq_path) :: path
   integer, parameter :: command_stop=0,command_evaluate=1
   namelist /nyquist/ nyq_geometry,nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max, &
+       nyq_omega_range_mode,nyq_omega_linear,nyq_omega_quadratic,nyq_omega_floor,nyq_omega_cap, &
        nyq_sampling,nyq_save_samples,nyq_normalize_rectangle,nyq_find_max_growth,nyq_find_fastest_root, &
        nyq_find_all_unstable_roots, &
        nyq_growth_tolerance,nyq_growth_max_iterations,nyq_growth_spacing
 contains
   subroutine read_nyquist
     ! Rank 0 only, after ordinary species input. No per-frequency initialization.
-    integer :: u,ios,code,s
+    integer :: u,ios,s
     logical :: exists
     character(1024) :: source
     character(512) :: message
-    ! Explicit real-frequency/upper bounds are mandatory; zero is a valid supplied real bound.
+    nyq_omega_range_mode='fixed'
+    nyq_omega_linear=0.5d0; nyq_omega_quadratic=2.d0
+    nyq_omega_floor=5.44662309368d-3; nyq_omega_cap=2.d0
+    ! Fixed real bounds and the upper imaginary bound must be explicit; zero is a valid real bound.
     nyq_omega_min=ieee_value(0._nyq_dp,ieee_quiet_nan)
     nyq_omega_max=ieee_value(0._nyq_dp,ieee_quiet_nan)
     nyq_gamma_max=ieee_value(0._nyq_dp,ieee_quiet_nan)
@@ -68,17 +77,7 @@ contains
         call input_error('nyq_growth_spacing must be linear or log.')
     if (.not.ieee_is_finite(nyq_gamma_min)) call input_error('nyq_gamma_min must be finite.')
     if (nyq_gamma_min<=0) call input_error('nyq_gamma_min must be strictly positive.')
-    select case(trim(nyq_geometry))
-    case('rectangle')
-      call nyq_rectangle(nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max,path,code)
-    case('horizontal')
-      if (.not.ieee_is_finite(nyq_gamma_max)) nyq_gamma_max=0 ! unused; preserve horizontal default output
-      call nyq_horizontal(nyq_omega_min,nyq_omega_max,nyq_gamma_min,path,code)
-      if (nyq_normalize_rectangle) call input_error('nyq_normalize_rectangle applies only to rectangles.')
-    case default
-      call input_error('nyq_geometry must be rectangle or horizontal.')
-    end select
-    if (code/=nyq_ok) call input_error('Nyquist bounds must be finite and correctly ordered.')
+    call prepare_frequency_window
     if ((scan_option==4.or.scan_option==5).and..not.path%closed) &
         call input_error('Nyquist line/plane scans require rectangle geometry.')
     if (.not.all(ieee_is_finite([kperp,kpar,vA]))) call input_error('Wavevector and vA must be finite.')
@@ -110,6 +109,27 @@ contains
       endif
     enddo
   end subroutine
+
+  subroutine prepare_frequency_window
+    ! Rank zero owns contour construction. Freeze this state for one operation.
+    integer :: code
+    character(256) :: message
+    call nyq_frequency_bounds(trim(nyq_omega_range_mode),trim(nyq_geometry),nyq_omega_min,nyq_omega_max, &
+         kpar,kperp,nyq_omega_linear,nyq_omega_quadratic,nyq_omega_floor,nyq_omega_cap, &
+         effective_omega_min,effective_omega_max,code,message)
+    if(code/=nyq_ok) call input_error(trim(message))
+    select case(trim(nyq_geometry))
+    case('rectangle')
+      call nyq_rectangle(effective_omega_min,effective_omega_max,nyq_gamma_min,nyq_gamma_max,path,code)
+    case('horizontal')
+      if (.not.ieee_is_finite(nyq_gamma_max)) nyq_gamma_max=0 ! unused; preserve horizontal default output
+      call nyq_horizontal(effective_omega_min,effective_omega_max,nyq_gamma_min,path,code)
+      if (nyq_normalize_rectangle) call input_error('nyq_normalize_rectangle applies only to rectangles.')
+    case default
+      call input_error('nyq_geometry must be rectangle or horizontal.')
+    end select
+    if (code/=nyq_ok) call input_error('Nyquist bounds must be finite and correctly ordered.')
+  end subroutine prepare_frequency_window
 
   subroutine validate_nyquist_vdf
     ! Rank 0, immediately after the existing reader and before differentiation.
@@ -168,8 +188,9 @@ contains
     call mpi_barrier(MPI_COMM_WORLD,ierr)
     started=MPI_Wtime()
     if (proc0) then
+      call prepare_frequency_window
       if (nyq_find_max_growth) then
-        call nyq_growth_search(collective_evaluator,nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max, &
+        call nyq_growth_search(collective_evaluator,effective_omega_min,effective_omega_max,nyq_gamma_min,nyq_gamma_max, &
              nyq_sampling,nyq_growth_tolerance,nyq_growth_max_iterations,result,growth, &
              nyq_save_samples.or.nyq_normalize_rectangle,nyq_growth_spacing)
       else
@@ -197,6 +218,15 @@ contains
     if (proc0) then
       basename='solution/'//trim(runname)//'.nyquist'
       if(present(point_basename)) basename=point_basename
+      open(newunit=u,file=basename//'.bounds',status='replace',action='write',iostat=ios)
+      if(ios==0) then
+        write(u,'(a)',iostat=ios) '# kperp kpar omega_min omega_max; k*d_ref, omega/|Omega_ref|'
+        if(ios==0) write(u,'(4(es25.16e3,1x))',iostat=ios) &
+             kperp,kpar,effective_omega_min,effective_omega_max
+        close(u,iostat=close_ios)
+        if(close_ios/=0) ios=close_ios
+      endif
+      if(ios/=0) operation_status=1
       if (allocated(result%z).and.path%closed.and.result%converged) then
         do j=1,size(result%z)
           if (result%z(j)==path%vertices(2)) then
@@ -222,6 +252,7 @@ contains
         if (growth%status/=growth_ok.and.growth%status/=growth_no_roots) operation_status=1
       endif
       if(present(point)) then
+        point%omega_bounds=[effective_omega_min,effective_omega_max]
         point%initial=result; point%growth=growth
         point%logical_requests=logical_requests; point%disp_calls=local_calls; point%cache_hits=cache_hits
         point%min_calls=min_calls; point%max_calls=max_calls
@@ -311,7 +342,7 @@ contains
       enddo
       write(unit=out,iostat=output_status,err=990,fmt='(a,a)') 'geometry=',trim(nyq_geometry)
       write(unit=out,iostat=output_status,err=990,fmt='(a,4(es24.16,1x))') 'omega_min_max_gamma_min_max=', &
-           nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max
+           effective_omega_min,effective_omega_max,nyq_gamma_min,nyq_gamma_max
       write(unit=out,iostat=output_status,err=990,fmt='(a,l1)') 'normalized_determinant=',normalized
       write(unit=out,iostat=output_status,err=990,fmt='(a,i0)') 'status=',result%status
       select case(result%status)
@@ -701,8 +732,16 @@ contains
       if(code/=0) return
       write(out,'(a,a)',iostat=code) '# equilibrium_input=',trim(foldername)//trim(runname)//'.in'
       if(code/=0) return
-      write(out,'(a,4(es25.16e3,1x))',iostat=code) '# frequency_bounds=', &
-          nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max
+      if(nyq_omega_range_mode=='k_scaled') then
+        write(out,'(a)',iostat=code) '# k_scaled: effective bounds in .point_NNNNNN.bounds files'
+        if(code/=0) return
+      endif
+      if(nyq_omega_range_mode=='fixed') then
+        write(out,'(a,4(es25.16e3,1x))',iostat=code) '# frequency_bounds=', &
+            nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max
+      else
+        write(out,'(a,2(es25.16e3,1x))',iostat=code) '# gamma_bounds=',nyq_gamma_min,nyq_gamma_max
+      endif
       if(code/=0) return
       write(out,'(a,l1,a,a,a,es25.16e3)',iostat=code) '# growth_requested=',nyq_find_max_growth, &
           ' spacing=',trim(nyq_growth_spacing),' tolerance=',nyq_growth_tolerance
@@ -749,8 +788,12 @@ contains
       if(code/=0) return
       write(data,'(a)',iostat=code) '# k*d_ref, gamma/Omega_ref; Wn=original rectangle winding; NaN=unavailable'
       if(code/=0) return
-      write(data,'(a,4(es25.16e3,1x))',iostat=code) '# original_frequency_bounds=', &
-          nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max
+      if(nyq_omega_range_mode=='fixed') then
+        write(data,'(a,4(es25.16e3,1x))',iostat=code) '# original_frequency_bounds=', &
+            nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max
+      else
+        write(data,'(a)',iostat=code) '# k_scaled: effective bounds in .point_NNNNNN.bounds files'
+      endif
       if(code/=0) return
       if(plane) write(data,'(a,2(i0,1x),a)',iostat=code) '# grid_dimensions=',scan%n_out+1, &
           'outer-major, scan 2 varies fastest; no blank rows'
@@ -814,7 +857,9 @@ contains
     best_root=cmplx(0,0,nyq_dp); best_residual=best_root
     if(proc0) then
       target=selected_index; pair=selected_pair
-      real_bounds=[nyq_omega_min,nyq_omega_max]
+      real_bounds=[effective_omega_min,effective_omega_max]
+      if(target>0) real_bounds=reference%omega_bounds
+      effective_omega_min=real_bounds(1); effective_omega_max=real_bounds(2)
     endif
     call mpi_bcast(target,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
     call mpi_bcast(pair,2,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
@@ -897,7 +942,7 @@ contains
           residual_failures=residual_failures+1
           cycle
         endif
-        if(real(z)<nyq_omega_min-real_tolerance.or.real(z)>nyq_omega_max+real_tolerance.or.aimag(z)<=0) then
+        if(real(z)<real_bounds(1)-real_tolerance.or.real(z)>real_bounds(2)+real_tolerance.or.aimag(z)<=0) then
           domain_failures=domain_failures+1
           cycle
         endif
@@ -985,7 +1030,7 @@ contains
       write(u,'(a,i0)') 'growth_ties=',ties
       write(u,'(a,l1)') 'scan_complete=',scan_complete
       write(u,'(a,4(es25.16e3,1x))') 'nyquist_domain=', &
-           nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max
+           effective_omega_min,effective_omega_max,nyq_gamma_min,nyq_gamma_max
       if(target>0) then
         write(u,'(a,2(es25.16e3,1x))') 'wavevector=',pair
         write(u,'(a,es25.16e3)') 'kperp=',pair(1)
@@ -1092,7 +1137,8 @@ contains
     diagnostic_failures=0; map_passes=0
     if(proc0) then
       target=selected_index; pair=selected_pair
-      domain=[nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max]
+      domain=[effective_omega_min,effective_omega_max,nyq_gamma_min,nyq_gamma_max]
+      if(target>0) domain(1:2)=reference%omega_bounds
       if(target>0) expected=reference%initial%winding
     endif
     call mpi_bcast(target,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)

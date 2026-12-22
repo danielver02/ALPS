@@ -1,0 +1,33 @@
+closed single root included W=  1 evals=    448 passes= 3 refine=      0 max_dphi= 0.06256
+closed two roots included W=  2 evals=    448 passes= 3 refine=      0 max_dphi= 0.08342
+closed double root W=  2 evals=    448 passes= 3 refine=      0 max_dphi= 0.12512
+closed pole signed W= -1 evals=    448 passes= 3 refine=      0 max_dphi= 0.06256
+closed zero minus pole W=  0 evals=    448 passes= 3 refine=      0 max_dphi= 0.04170
+closed three close zeros W=  3 evals=    456 passes= 3 refine=      2 max_dphi= 0.18768
+closed reversed rectangle W= -1 evals=    448 passes= 3 refine=      0 max_dphi= 0.06256
+closed one of two roots W=  1 evals=    448 passes= 3 refine=      0 max_dphi= 0.08342
+closed single root excluded W=  0 evals=    448 passes= 3 refine=      0 max_dphi= 0.06256
+closed generic rectangle crosses real axis W=  1 evals=    448 passes= 3 refine=      0 max_dphi= 0.06256
+closed large multiplicative constant W=  1 evals=    448 passes= 3 refine=      0 max_dphi= 0.06256
+closed small multiplicative constant W=  1 evals=    448 passes= 3 refine=      0 max_dphi= 0.06256
+closed exponential: 564 decades of magnitude W=  0 evals=  36864 passes= 3 refine=  12064 max_dphi= 0.32584
+closed root near lower boundary resolved W=  1 evals=    570 passes= 3 refine=     56 max_dphi= 0.41708
+closed root near lower boundary outside W=  0 evals=    570 passes= 3 refine=     56 max_dphi= 0.41708
+alias pass windings:      -0.0000000000     -0.0000000000      8.0000000000
+F 1 R=    2.0 phase=   4.448445335951 closure error=  1.8347E+00 evals=    119
+F 1 R=   10.0 phase=   5.884755622665 closure error=  3.9843E-01 evals=    149
+F 1 R=  100.0 phase=   6.243186890381 closure error=  3.9998E-02 evals=    181
+F 1 R= 1000.0 phase=   6.279185308763 closure error=  4.0000E-03 evals=    225
+F 2 R=    2.0 phase=   7.605662671661 closure error=  4.9607E+00 evals=    123
+F 2 R=   10.0 phase=  11.378820712244 closure error=  1.1875E+00 evals=    179
+F 2 R=  100.0 phase=  12.446383361265 closure error=  1.1999E-01 evals=    245
+F 2 R= 1000.0 phase=  12.554370627109 closure error=  1.2000E-02 evals=    273
+F1**20 finite phase=  125.583706250098 evals=   3341
+closed normalized closed contour W=  1 evals=    448 passes= 3 refine=      0 max_dphi= 0.06675
+closed z**6 times normalized closed contour W=  1 evals=    570 passes= 3 refine=     33 max_dphi= 0.46999
+normalization R=    2.0 normalized/raw/corrected=    4.448445335951  -12.908850651026    4.448445335951
+normalization R=   10.0 normalized/raw/corrected=    5.884755622665  -12.664862775447    5.884755622665
+normalization R=  100.0 normalized/raw/corrected=    6.243186890381  -12.576369093657    6.243186890381
+normalization R= 1000.0 normalized/raw/corrected=    6.279185308763  -12.567370612838    6.279185308763
+CHECKS 306 FAILURES 0
+Debug and optimized printed results are identical.

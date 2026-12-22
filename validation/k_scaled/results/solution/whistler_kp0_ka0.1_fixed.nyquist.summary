@@ -1,0 +1,16 @@
+NYQUIST wavevector-line scan (bounded frequency domain)
+scan_status=0
+requested_points=2
+evaluated_points=2
+positive_initial_windings=0
+zero_initial_windings=2
+negative_initial_windings=0
+unresolved_initial_contours=0
+successful_growth_searches=0
+failed_growth_calculations=0
+failed_growth_searches=0
+disp_calls=2312
+harmonic_rebuilds=0
+scan_preparation_seconds=  2.7691200000000003E-004
+shared_initialization_seconds=  1.0540960000000000E-003
+wall_seconds=  3.2840733000000004E-002

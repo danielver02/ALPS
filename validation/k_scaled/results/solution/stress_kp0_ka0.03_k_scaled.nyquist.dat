@@ -1,0 +1,5 @@
+# kperp kpar Wn gamma_max
+# k*d_ref, gamma/Omega_ref; Wn=original rectangle winding; NaN=unavailable
+# original_frequency_bounds= -2.0000000000000000E+000   2.0000000000000000E+000   1.0000000000000000E-008   5.0000000000000000E-001
+  0.0000000000000000E+000   2.9999999999999999E-002 0                       NaN
+  0.0000000000000000E+000   2.9999999999999999E-002 0                       NaN

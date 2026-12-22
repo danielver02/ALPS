@@ -1,0 +1,4 @@
+PASS: failing strip_budget scientific summary exactly matches unmodified baseline after removing timings and new namelist fields.
+Both: status=4 growth_status=2 growth_failure_A1_status=4 logical_requests=650 disp_calls=470 cache_hits=180.
+PASS: reference line scan matches baseline in every scientific and counter column.
+First point physical=5539 logical=10142 iterations=11; stale fixture expects physical=5005 logical=8690.

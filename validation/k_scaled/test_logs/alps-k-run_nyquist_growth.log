@@ -1,0 +1,13 @@
+Nyquist A3 artifacts: /tmp/alps-nyquist-a3.ZgZPGXvf
+ALPS build: /tmp/alps-nyquist-a3.ZgZPGXvf/build
+PASS: validate solution/growth.nyquist
+PASS: validate solution/stable.nyquist
+PASS: validate solution/threshold.nyquist
+PASS: validate solution/default_lower.nyquist
+PASS: validate solution/normalized.nyquist
+PASS: validate solution/samples.nyquist
+PASS: validate solution/initial_only.nyquist
+PASS: validate solution/iteration_limit.nyquist
+PASS: validate solution/budget.nyquist
+STOP 1
+FAIL: overall growth status

@@ -1,0 +1,51 @@
+! Electron reference scales: m_ref=m_e, n_ref=n_e, charge unit=+e.
+! omega unit=|Omega_e|, k unit=1/d_e, velocity unit=|Omega_e|*d_e.
+! vA=|Omega_e|/omega_pe=0.01; qq retains the physical charge sign.
+! Native warm bi-Maxwellians; species 1 electrons, species 2 protons.
+&system
+ kperp=1.7999999999999999e-01, kpar=2.3999999999999999e-01,
+ nspec=2, nperp=4, npar=4, vA=1.d-2,
+ use_map=F, nroots=0, writeOut=F,
+ Bessel_zero=1.d-45, positions_principal=3,
+ n_resonance_interval=100, Tlim=1.d-2,
+ scan_option=4, n_scan=1
+/
+&spec_1
+ nn=1.d0, qq=-1.d0, mm=1.d0,
+ AC_method=1, ff=1, relat=F, log_fit=T, use_bM=T
+/
+&bM_spec_1
+ bM_nmaxs=500, bM_Bessel_zeros=1.d-50,
+ bM_betas=1.0000000000000000e+02, bM_alphas=4.0000000000000000e+00, bM_pdrifts=0.d0
+/
+&spec_2
+ nn=1.d0, qq=1.d0, mm=1836.d0,
+ AC_method=1, ff=1, relat=F, log_fit=T, use_bM=T
+/
+! At kperp*d_e=3 the proton Bessel argument reaches 8262.
+! A ceiling of 2000 allows the 1.e-50 tail cutoff to terminate the sum.
+&bM_spec_2
+ bM_nmaxs=2000, bM_Bessel_zeros=1.d-50,
+ bM_betas=1.d0, bM_alphas=1.d0, bM_pdrifts=0.d0
+/
+! Rectangle straddles omega_r=0: purely growing roots lie in its interior.
+! Counts cover gamma > 1.e-8 within this finite frequency domain only.
+&nyquist
+ nyq_omega_range_mode='k_scaled',
+ nyq_geometry='rectangle',
+ nyq_omega_min=-2.d0, nyq_omega_max=2.d0,
+ nyq_gamma_min=1.d-8, nyq_gamma_max=5.d-1,
+ nyq_find_max_growth=T, nyq_growth_spacing='log',
+ nyq_growth_tolerance=1.d-3, nyq_growth_max_iterations=40,
+ nyq_find_fastest_root=T, nyq_find_all_unstable_roots=F,
+ nyq_save_samples=F, nyq_normalize_rectangle=F,
+ nyq_sampling%initial_intervals=8,
+ nyq_sampling%max_depth=48,
+ nyq_sampling%max_evaluations=200000,
+ nyq_sampling%max_passes=12
+/
+! Two identical endpoints: no survey grid is run.
+&scan_input_1
+ scan_type=4, swi=2.3999999999999999e-01, swf=2.3999999999999999e-01, swlog=F,
+ ns=1, nres=1, eigen=T, heating=T
+/

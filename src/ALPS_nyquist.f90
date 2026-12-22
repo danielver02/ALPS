@@ -42,7 +42,64 @@ module ALPS_nyquist
     end subroutine
   end interface
   public :: nyq_evaluator, nyq_rectangle, nyq_horizontal, nyq_accumulate, nyq_evaluate, nyq_write_ascii
+  public :: nyq_frequency_bounds
 contains
+  pure subroutine nyq_frequency_bounds(mode,geometry,fixed_min,fixed_max,kparallel,kperpendicular, &
+       linear,quadratic,floor,cap,lower,upper,code,message)
+    ! Native ALPS k*d_ref and omega/|Omega_ref| only; no thermal length.
+    character(*), intent(in) :: mode,geometry
+    real(nyq_dp), intent(in) :: fixed_min,fixed_max,kparallel,kperpendicular,linear,quadratic,floor,cap
+    real(nyq_dp), intent(out) :: lower,upper
+    integer, intent(out) :: code
+    character(*), intent(out) :: message
+    real(nyq_dp) :: scale,factor,k,w,term
+    lower=0; upper=0; code=nyq_bad_input
+    message='nyq_omega_range_mode must be fixed or k_scaled.'
+    if(mode/='fixed'.and.mode/='k_scaled') return
+    message='Nyquist range coefficients, floor and cap must be finite.'
+    if(.not.all(ieee_is_finite([linear,quadratic,floor,cap]))) return
+    message='Nyquist range requires nonnegative coefficients/floor, positive cap, and floor <= cap.'
+    if(linear<0.or.quadratic<0.or.floor<0.or.cap<=0.or.floor>cap) return
+    if(mode=='fixed') then
+      lower=fixed_min; upper=fixed_max
+    else
+      message='k_scaled requires nyq_geometry=rectangle.'
+      if(geometry/='rectangle') return
+      message='k_scaled requires a finite wavevector and representable total k*d_ref.'
+      if(.not.all(ieee_is_finite([kparallel,kperpendicular]))) return
+      scale=max(abs(kparallel),abs(kperpendicular)); k=0
+      if(scale>0) then
+        factor=sqrt((kparallel/scale)**2+(kperpendicular/scale)**2)
+        if(scale>huge(k)/factor) return
+        k=scale*factor
+      endif
+      w=floor
+      ! Cap each term before multiplication to avoid overflow for large finite k.
+      if(linear>0.and.k>0) then
+        term=cap
+        if(k<=1) then
+          term=min(cap,linear*k)
+        else if(linear<cap/k) then
+          term=linear*k
+        endif
+        w=max(w,term)
+      endif
+      if(quadratic>0.and.k>0) then
+        term=cap
+        if(k<=1) then
+          term=min(cap,(quadratic*k)*k)
+        else if(quadratic<cap/k/k) then
+          term=(quadratic*k)*k
+        endif
+        w=max(w,term)
+      endif
+      upper=min(cap,w); lower=-upper
+    endif
+    message='Nyquist effective real-frequency interval must be finite and nondegenerate (min < max).'
+    if(.not.all(ieee_is_finite([lower,upper]))) return
+    if(lower>=upper) return
+    code=nyq_ok; message=''
+  end subroutine nyq_frequency_bounds
   logical function finite_complex(z)
     complex(nyq_dp), intent(in) :: z
     finite_complex=ieee_is_finite(real(z,nyq_dp)).and.ieee_is_finite(aimag(z))

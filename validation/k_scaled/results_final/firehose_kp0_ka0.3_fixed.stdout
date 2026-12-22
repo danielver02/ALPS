@@ -1,0 +1,74 @@
+Starting ALPS===================================
+Time:
+2026-12-22 -- 09:23:49
+================================================
+ ===========================================================
+ I                                                         I
+ I                       A  L  P  S                        I
+ I              Arbitrary Linear Plasma Solver             I
+ I                                                         I
+ I                       Version 1.0                       I
+ I                                                         I
+ I  Kristopher Klein   (kgklein@arizona.edu)               I
+ I  Daniel Verscharen  (daniel.verscharen@rub.de)            I
+ I                                                         I
+ ===========================================================
+All processes are up and running.
+Species   1 :
+ ns/nREF =    1.0000E+000 | qs/qREF =   -1.0000E+000 | ms/mREF =    1.0000E+000
+ Using bi-Maxwellian/cold-plasma representation
+Species   2 :
+ ns/nREF =    1.0000E+000 | qs/qREF =    1.0000E+000 | ms/mREF =    1.8360E+003
+ Using bi-Maxwellian/cold-plasma representation
+-=-=-=-=-=-=-=-=-
+Species  1 uses bi-Maxwellian/cold-plasma calculation... skipping fits. Parameters:
+  beta =    3.0000E+000, alpha =    5.0000E-001, drift momentum =    0.0000E+000
+  nmax =  500,        Bessel_zero =    1.0000E-050
+Species  2 uses bi-Maxwellian/cold-plasma calculation... skipping fits. Parameters:
+  beta =    1.0000E+000, alpha =    1.0000E+000, drift momentum =    0.0000E+000
+  nmax = 2000,        Bessel_zero =    1.0000E-050
+-=-=-=-=-=-=-=-=-
+Scan 1: kpar from    3.0000E-001 to    3.0000E-001
+-=-=-=-=-=-=-=-=-
+ Bi-Maxwellian/cold-plasma calculation: not reading f0 array for species  1
+ Bi-Maxwellian/cold-plasma calculation: not reading f0 array for species  2
+ Bi-Maxwellian/cold-plasma calculation: no derivatives necessary for species  1
+ Bi-Maxwellian/cold-plasma calculation: no derivatives necessary for species  2
+Derivatives calculated
+-=-=-=-=
+Species   1:
+ Integration:                 1.0000E+000
+ Charge density:             -1.0000E+000
+ Parallel current density:   -0.0000E+000
+-=-=-=-=
+Species   2:
+ Integration:                 1.0000E+000
+ Charge density:              1.0000E+000
+ Parallel current density:    0.0000E+000
+-=-=-=-=
+ Total charge density:              0.0000E+000
+ Total parallel current density:    0.0000E+000
+-=-=-=-=-=-=-=-=
+No relativistic calculation necessary.
+ Bi-Maxwellian/cold-plasma calculation: no fits necessary for species  1
+ Bi-Maxwellian/cold-plasma calculation: no fits necessary for species  2
+NYQUIST wavevector-line scan (bounded frequency domain)
+scan_status=0
+requested_points=2
+evaluated_points=2
+positive_initial_windings=0
+zero_initial_windings=2
+negative_initial_windings=0
+unresolved_initial_contours=0
+successful_growth_searches=0
+failed_growth_calculations=0
+failed_growth_searches=0
+disp_calls=1660
+harmonic_rebuilds=0
+scan_preparation_seconds=  4.0382000000000005E-004
+shared_initialization_seconds=  9.7016400000000003E-004
+wall_seconds=  2.9067130000000000E-002
+Finishing ALPS===================================
+Time:
+2026-12-22 -- 09:23:49
+================================================

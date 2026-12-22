@@ -1,0 +1,38 @@
+Nyquist A2 artifacts: /tmp/alps-nyquist-a2.I4KCGAQD
+ALPS build: /tmp/alps-nyquist-a2.I4KCGAQD/build
+PASS: solution/unstable.nyquist.summary
+PASS: solution/legacy_root.roots
+PASS: solution/legacy_stable.roots
+A2a checkpoint passed; beginning physical validation.
+PASS: solution/unstable.nyquist.summary
+PASS: solution/stable.nyquist.summary
+PASS: solution/positive.nyquist.summary
+PASS: solution/negative.nyquist.summary
+PASS: solution/positive_excluded.nyquist.summary
+PASS: solution/negative_excluded.nyquist.summary
+PASS: solution/strict.nyquist.summary
+PASS: solution/expanded.nyquist.summary
+PASS: solution/threshold.nyquist.summary
+PASS: solution/reverse_k.nyquist.summary
+PASS: solution/reverse_k_positive.nyquist.summary
+PASS: solution/normalized.nyquist.summary
+PASS: solution/normalized_expanded.nyquist.summary
+PASS: solution/samples_on.nyquist.summary
+PASS: solution/fixture_unstable_rectangle.nyquist.summary
+PASS: solution/fixture_stable_rectangle.nyquist.summary
+PASS: solution/fixture_horizontal.nyquist.summary
+PASS: solution/horizontal_0.nyquist.summary
+PASS: solution/horizontal_1.nyquist.summary
+PASS: solution/horizontal_2.nyquist.summary
+PASS: solution/horizontal_3.nyquist.summary
+PASS: solution/horizontal_4.nyquist.summary
+PASS: solution/horizontal_5.nyquist.summary
+PASS: solution/closure_1.nyquist.summary
+PASS: solution/closure_3.nyquist.summary
+PASS: solution/closure_5.nyquist.summary
+PASS: solution/far_tail.nyquist.summary
+PASS: solution/budget.nyquist.summary
+PASS: solution/invalid_controls.nyquist.summary
+PASS: solution/unstable.nyquist.summary
+PASS: solution/unstable.nyquist.summary
+PASS: Nyquist A2 integration and physical regressions.

@@ -1,0 +1,5 @@
+artifacts: /tmp/alps-k-regression.l_h4tqmn
+PASS: default and explicit asymmetric fixed windows match unmodified legacy samples/history/scientific summary
+PASS: option 3, all five option-4 coordinate families, and nested option 5 match independent fixed-window contours
+PASS: invalid mode, coefficients, nonfinite/degenerate bounds and unsupported geometry reject before determinant work
+PASS: fastest and optional all-root recovery retain the earlier winning point window; all-root status=success

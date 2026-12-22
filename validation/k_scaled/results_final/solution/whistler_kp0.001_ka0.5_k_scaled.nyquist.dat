@@ -1,0 +1,5 @@
+# kperp kpar Wn gamma_max
+# k*d_ref, gamma/Omega_ref; Wn=original rectangle winding; NaN=unavailable
+# k_scaled: effective bounds in .point_NNNNNN.bounds files
+  1.0000000000000000E-003   5.0000000000000000E-001 2   2.1091188012173534E-001
+  1.0000000000000000E-003   5.0000000000000000E-001 2   2.1091188012173534E-001

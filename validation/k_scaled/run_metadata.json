@@ -1,0 +1,13 @@
+{
+  "executable": "/tmp/alps-k-build-release/ALPS",
+  "mpi_ranks": 4,
+  "timeout_seconds": 360,
+  "command": [
+    "mpirun",
+    "--oversubscribe",
+    "-np",
+    "4",
+    "/tmp/alps-k-build-release/ALPS",
+    "<case>.in"
+  ]
+}

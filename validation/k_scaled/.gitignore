@@ -1,0 +1,4 @@
+# Intentional bounded validation inputs and evidence.
+!*.in
+!*.dat
+!*.log

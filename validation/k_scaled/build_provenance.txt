@@ -1,0 +1,20 @@
+GNU Fortran (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Flags: -O2 -g -fcheck=bounds -fbacktrace -ffpe-trap=overflow
+fc4d3e7066830650d67682b64bfafa0ac0ff16846b6966827eab36fb7fe9a630  /tmp/alps-k-scaled/src/ALPS.f90
+adc4b4754536bea5fd0e14baa4be6ea9577dbd2b910d07e937668c055acdfddc  /tmp/alps-k-scaled/src/ALPS_NHDS.f90
+2651e19bc7574d692cc9303786a387630f3429264ebe3ff871b572c043e78da2  /tmp/alps-k-scaled/src/ALPS_analyt.f90
+989cfbb8fd3a8252e195d868a93a09552cfbce3e4f1172f93c6a127e947e5cc8  /tmp/alps-k-scaled/src/ALPS_com.f90
+c9b31d8539f58191016ebc1e9399fea415e7ac7b3368eb9f3e9443efad7d9f9f  /tmp/alps-k-scaled/src/ALPS_fns.f90
+c38f7ddb276f98a209f180f9d14d81e9bd9e85b6d4ac465b05cb93ff7904c2d6  /tmp/alps-k-scaled/src/ALPS_fns_rel.f90
+5307f170caf75e6ba884f7ebf3569aa5037c0c7b661b44ad37637fdcbab41291  /tmp/alps-k-scaled/src/ALPS_io.f90
+e2645a67b97353ede009a2fbbfda45f46339fc4a5af91aa44f82f664cebc01cc  /tmp/alps-k-scaled/src/ALPS_nyquist.f90
+6b0fd1af34f092dc9f3307c71206f89019fc8c85a21ff9c9c2d656b2a8e5f2ce  /tmp/alps-k-scaled/src/ALPS_nyquist_driver.f90
+5eda3a5b6faf58ca54417b5bf26f4bd89abe6a2e47d1f8ac9978a73434d1a212  /tmp/alps-k-scaled/src/ALPS_nyquist_growth.f90
+48aa6d038f123b079b4cb134ba2374a64b9c9bc2708fdba76a55dfcb0ae61967  /tmp/alps-k-scaled/src/ALPS_rel_cache.f90
+cecd8e23e691bb860ce3f51f494465a2caf090cb7f8e917c3ba79afc916fab65  /tmp/alps-k-scaled/src/ALPS_var.f90
+086447c8c3bc88264d12bb253efea655101c81b362126e7b76f07cdc1efdab5f  /tmp/alps-k-scaled/distribution/distribution_analyt.f90
+69c7d599f2e021e5ab3580152bf77087ce203d919319066d6d1db82b17d21819  ALPS

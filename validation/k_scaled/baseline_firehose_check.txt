@@ -1,0 +1,1 @@
+PASS: unmodified baseline exit=1, external wall_seconds=159.596168; every scientific/counter column in the scan and every non-timing recovery field matches the final fixed-window calculation.

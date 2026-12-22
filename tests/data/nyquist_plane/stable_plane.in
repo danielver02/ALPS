@@ -1,0 +1,28 @@
+&system
+ kperp=.2,kpar=.04,nspec=2,nperp=4,npar=4,vA=1.d-4,
+ use_map=T,nroots=2,writeOut=F,Bessel_zero=1.d-45,
+ positions_principal=3,n_resonance_interval=100,Tlim=.01,scan_option=5,n_scan=2
+/
+&spec_1
+ nn=1,qq=1,mm=1,AC_method=1,ff=1,relat=F,log_fit=T,use_bM=T
+/
+&bM_spec_1
+ bM_nmaxs=500,bM_Bessel_zeros=1.d-50,bM_betas=10,bM_alphas=   1.0000000000000000E+00,bM_pdrifts=0
+/
+&spec_2
+ nn=1,qq=-1,mm=5.44617021487d-4,AC_method=1,ff=1,relat=F,log_fit=T,use_bM=T
+/
+&bM_spec_2
+ bM_nmaxs=500,bM_Bessel_zeros=1.d-50,bM_betas=10,bM_alphas=1,bM_pdrifts=0
+/
+&nyquist
+ nyq_omega_min=-.05,nyq_omega_max=.05,nyq_gamma_max=.08,
+ nyq_find_max_growth=T,nyq_growth_spacing="log",nyq_growth_tolerance=1.d-4,
+ nyq_sampling%max_depth=32
+/
+&scan_input_1
+ scan_type=3,swi=0,swf=   4.0000000000000002E-01,swlog=F,ns=2,nres=1,heating=F,eigen=F
+/
+&scan_input_2
+ scan_type=4,swi=0,swf=   5.9999999999999998E-02,swlog=F,ns=2,nres=1,heating=F,eigen=F
+/

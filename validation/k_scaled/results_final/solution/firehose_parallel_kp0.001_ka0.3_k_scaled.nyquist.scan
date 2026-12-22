@@ -1,0 +1,14 @@
+# Nyquist line scan; wavevectors k*d_ref, frequencies omega/Omega_ref; bounded domain only
+# equilibrium_input=firehose_parallel_kp0.001_ka0.3_k_scaled.in
+# k_scaled: effective bounds in .point_NNNNNN.bounds files
+# gamma_bounds=  1.0000000000000000E-008   5.0000000000000000E-001
+# growth_requested=T spacing=log tolerance=  1.0000000000000000E-003
+# growth_tolerance_type=relative
+# sampling intervals depth evaluations passes=8 48 200000 12  growth_max_iterations=40
+# sampling phase curvature agreement=  6.9999999999999996E-001   1.4999999999999999E-001   1.0000000000000000E-008
+# normalized_determinant=F vA/c=  1.0000000000000000E-002
+# species_1 n q m beta alpha drift=  1.0000000000000000E+000  -1.0000000000000000E+000   1.0000000000000000E+000   8.0000000000000000E+000   2.0000000000000001E-001   0.0000000000000000E+000
+# species_2 n q m beta alpha drift=  1.0000000000000000E+000   1.0000000000000000E+000   1.8360000000000000E+003   1.0000000000000000E+000   1.0000000000000000E+000   0.0000000000000000E+000
+# point segment kperp kpar initial_winding A1_status growth_status gamma_lower gamma_upper gamma_midpoint gamma_absolute_width gamma_relative_width logical_requests disp_calls cache_hits wall_seconds update_seconds determinant_seconds passes refinements max_depth growth_iterations rank_calls_min rank_calls_max point_status evaluator_status
+1 1   1.0000000000000000E-003   2.9999999999999999E-001 0 0 1                       NaN                       NaN                       NaN                       NaN                       NaN 1010 754 256   4.8180073000000004E-002   6.7700000000000182E-006   4.7316160999999385E-002 3 175 23 0 754 754 0 0
+2 1   1.0000000000000000E-003   2.9999999999999999E-001 0 0 1                       NaN                       NaN                       NaN                       NaN                       NaN 1010 754 256   3.0969401000000008E-002   1.7110000000153391E-006   3.0281667000000345E-002 3 175 23 0 754 754 0 0

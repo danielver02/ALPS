@@ -1,0 +1,14 @@
+# Nyquist line scan; wavevectors k*d_ref, frequencies omega/Omega_ref; bounded domain only
+# equilibrium_input=stress_kp0.18_ka0.24_k_scaled.in
+# k_scaled: effective bounds in .point_NNNNNN.bounds files
+# frequency_bounds= -2.0000000000000000E+000   2.0000000000000000E+000   1.0000000000000000E-008   5.0000000000000000E-001
+# growth_requested=T spacing=log tolerance=  1.0000000000000000E-003
+# growth_tolerance_type=relative
+# sampling intervals depth evaluations passes=8 48 200000 12  growth_max_iterations=40
+# sampling phase curvature agreement=  6.9999999999999996E-001   1.4999999999999999E-001   1.0000000000000000E-008
+# normalized_determinant=F vA/c=  1.0000000000000000E-002
+# species_1 n q m beta alpha drift=  1.0000000000000000E+000  -1.0000000000000000E+000   1.0000000000000000E+000   1.0000000000000000E+002   4.0000000000000000E+000   0.0000000000000000E+000
+# species_2 n q m beta alpha drift=  1.0000000000000000E+000   1.0000000000000000E+000   1.8360000000000000E+003   1.0000000000000000E+000   1.0000000000000000E+000   0.0000000000000000E+000
+# point segment kperp kpar initial_winding A1_status growth_status gamma_lower gamma_upper gamma_midpoint gamma_absolute_width gamma_relative_width logical_requests disp_calls cache_hits wall_seconds update_seconds determinant_seconds passes refinements max_depth growth_iterations rank_calls_min rank_calls_max point_status evaluator_status
+1 1   1.7999999999999999E-001   2.3999999999999999E-001 2 0 0   2.0667609881586524E-001   2.0678794112339863E-001   2.0673201996963192E-001   1.1184230753338853E-004   5.4100137728938988E-004 8838 5918 2920   6.3996467440000000E+000   2.0149999999999812E-005   6.3884573360000152E+000 48 610 23 15 5918 5918 0 0
+2 1   1.7999999999999999E-001   2.3999999999999999E-001 2 0 0   2.0667609881586524E-001   2.0678794112339863E-001   2.0673201996963192E-001   1.1184230753338853E-004   5.4100137728938988E-004 8838 5918 2920   5.8170882159999993E+000   1.2240000000218743E-006   5.8067080840000660E+000 48 610 23 15 5918 5918 0 0

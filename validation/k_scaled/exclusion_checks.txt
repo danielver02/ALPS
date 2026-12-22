@@ -1,0 +1,2 @@
+PASS: whistler_kp0.001_ka0.3: fixed recovered |omega_r|=0.222926753378 > W=0.180002; independent narrow fixed mode matches scaled counts, brackets, statuses and evaluation counts exactly.
+PASS: stress_kp0.001_ka0.03: fixed recovered |omega_r|=0.215699431428 > W=0.0150083310198; independent narrow fixed mode matches scaled counts, brackets, statuses and evaluation counts exactly.

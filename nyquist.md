@@ -624,3 +624,26 @@ Runnable mirror, reverse-order and isotropic inputs are in
 `tests/data/nyquist_plane/`. Run `bash validation/run_nyquist_plane.sh` for the
 independent pre-B2 coordinate gate, per-point/row/column comparisons and failure
 checks. Results, performance and limitations are in `NYQUIST_B2_RESULTS.md`.
+
+
+## Optional wavevector-dependent real-frequency bounds
+
+`nyq_omega_range_mode='fixed'` is the default and preserves the supplied
+`nyq_omega_min` and `nyq_omega_max` (including asymmetric bounds).
+`'k_scaled'` is available only for rectangles in scan options 3, 4, and 5.
+The current native wavevector gives `K=sqrt(kpar**2+kperp**2)` and the window
+is `[-W,+W]`, where `W=min(nyq_omega_cap,max(nyq_omega_floor,
+nyq_omega_linear*K,nyq_omega_quadratic*K**2))`. Imaginary bounds are unchanged.
+
+The new defaults are linear `0.5d0`, quadratic `2.d0`, floor
+`5.44662309368d-3`, cap `2.d0`. These are proposed electron-reference survey
+coefficients, not universal physical bounds. No thermal length is calculated.
+All four parameters must be finite; coefficients and floor must be nonnegative;
+cap must be positive and at least the floor. Degenerate intervals are rejected.
+
+The driver freezes each point's window for contour sampling and growth
+searches, and stores it with that point for fastest and optional all-root
+recovery. The input fixed bounds are never overwritten. Sidecar `.bounds`
+files record the actual domain without changing existing numeric columns;
+see [input documentation](input.md#optional-wavevector-dependent-nyquist-real-frequency-window)
+and the small paired suite in `validation/k_scaled/`.

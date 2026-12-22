@@ -1,0 +1,53 @@
+Nyquist B1 artifacts: /tmp/alps-nyquist-b1.RtmHhcyI
+ALPS build: /tmp/alps-nyquist-b1.RtmHhcyI/build
+ALPS build: /tmp/alps-nyquist-b1.RtmHhcyI/reference_build
+PASS: check solution/coordinates_0_0.nyquist
+PASS: coordinates solution/coordinates_0_0.nyquist
+PASS: coordinates solution/coordinates_0_0.nyquist
+PASS: check solution/coordinates_0_1.nyquist
+PASS: coordinates solution/coordinates_0_1.nyquist
+PASS: coordinates solution/coordinates_0_1.nyquist
+PASS: check solution/coordinates_1_0.nyquist
+PASS: coordinates solution/coordinates_1_0.nyquist
+PASS: coordinates solution/coordinates_1_0.nyquist
+PASS: check solution/coordinates_1_1.nyquist
+PASS: coordinates solution/coordinates_1_1.nyquist
+PASS: coordinates solution/coordinates_1_1.nyquist
+PASS: check solution/coordinates_2_0.nyquist
+PASS: coordinates solution/coordinates_2_0.nyquist
+PASS: coordinates solution/coordinates_2_0.nyquist
+PASS: check solution/coordinates_2_1.nyquist
+PASS: coordinates solution/coordinates_2_1.nyquist
+PASS: coordinates solution/coordinates_2_1.nyquist
+PASS: check solution/coordinates_3_0.nyquist
+PASS: coordinates solution/coordinates_3_0.nyquist
+PASS: coordinates solution/coordinates_3_0.nyquist
+PASS: check solution/coordinates_3_1.nyquist
+PASS: coordinates solution/coordinates_3_1.nyquist
+PASS: coordinates solution/coordinates_3_1.nyquist
+PASS: check solution/coordinates_4_0.nyquist
+PASS: coordinates solution/coordinates_4_0.nyquist
+PASS: coordinates solution/coordinates_4_0.nyquist
+PASS: check solution/coordinates_4_1.nyquist
+PASS: coordinates solution/coordinates_4_1.nyquist
+PASS: coordinates solution/coordinates_4_1.nyquist
+PASS: check solution/segments.nyquist
+PASS: coordinates solution/segments.nyquist
+PASS: coordinates solution/segments.nyquist
+PASS: check solution/magnitude_transition.nyquist
+B1 coordinate checkpoint passed; beginning physical equivalence assertions.
+PASS: check solution/reference.nyquist
+PASS: emit solution/reference.nyquist
+PASS: compare solution/reference.nyquist
+PASS: check solution/mirror_perp.nyquist
+PASS: emit solution/mirror_perp.nyquist
+PASS: compare solution/mirror_perp.nyquist
+PASS: check solution/mirror_parallel.nyquist
+PASS: emit solution/mirror_parallel.nyquist
+PASS: compare solution/mirror_parallel.nyquist
+PASS: check solution/stable.nyquist
+PASS: emit solution/stable.nyquist
+PASS: compare solution/stable.nyquist
+PASS: mirror solution/mirror_perp.nyquist
+STOP 1
+FAIL: original linear reference work and count
