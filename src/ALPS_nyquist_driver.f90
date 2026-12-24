@@ -36,6 +36,8 @@ module alps_nyquist_driver
   logical :: nyq_save_samples=.false.,nyq_normalize_rectangle=.false.
   logical :: nyq_find_max_growth=.false.,nyq_find_fastest_root=.false.,nyq_find_all_unstable_roots=.false.
   real(nyq_dp) :: nyq_growth_tolerance=1.d-4
+  ! Zero preserves the two-map default; positive enables one final map.
+  integer :: nyq_fastest_map_fallback_nr=0
   integer :: nyq_growth_max_iterations=32
   character(16) :: nyq_growth_spacing='linear'
   type(nyq_path) :: path
@@ -43,7 +45,7 @@ module alps_nyquist_driver
   namelist /nyquist/ nyq_geometry,nyq_omega_min,nyq_omega_max,nyq_gamma_min,nyq_gamma_max, &
        nyq_omega_range_mode,nyq_omega_linear,nyq_omega_quadratic,nyq_omega_floor,nyq_omega_cap, &
        nyq_sampling,nyq_save_samples,nyq_normalize_rectangle,nyq_find_max_growth,nyq_find_fastest_root, &
-       nyq_find_all_unstable_roots, &
+       nyq_find_all_unstable_roots,nyq_fastest_map_fallback_nr, &
        nyq_growth_tolerance,nyq_growth_max_iterations,nyq_growth_spacing
 contains
   subroutine read_nyquist
@@ -52,6 +54,7 @@ contains
     logical :: exists
     character(1024) :: source
     character(512) :: message
+    nyq_fastest_map_fallback_nr=0
     nyq_omega_range_mode='fixed'
     nyq_omega_linear=0.5d0; nyq_omega_quadratic=2.d0
     nyq_omega_floor=5.44662309368d-3; nyq_omega_cap=2.d0
@@ -67,6 +70,10 @@ contains
     if (.not.ieee_is_finite(nyq_growth_tolerance)) call input_error('nyq_growth_tolerance must be finite.')
     if (nyq_growth_tolerance<=0) call input_error('nyq_growth_tolerance must be strictly positive.')
     if (nyq_growth_max_iterations<1) call input_error('nyq_growth_max_iterations must be positive.')
+    if (nyq_fastest_map_fallback_nr<0.or. &
+        (nyq_fastest_map_fallback_nr>0.and.nyq_fastest_map_fallback_nr<=256).or. &
+        nyq_fastest_map_fallback_nr>(huge(0)-32768)/96) &
+        call input_error('nyq_fastest_map_fallback_nr must be 0 or >256, with map counts fitting an integer.')
     if (nyq_find_max_growth.and.trim(nyq_geometry)/='rectangle') &
         call input_error('Maximum-growth estimation requires nyq_geometry=rectangle.')
     if((nyq_find_fastest_root.or.nyq_find_all_unstable_roots).and..not.nyq_find_max_growth) &
@@ -848,9 +855,12 @@ contains
     integer :: target,ierr,attempt,iw,candidates,valid_candidates,root_ties,u,ios,s,jv,top_count,step_index
     integer :: residual_failures,domain_failures,bracket_failures
     integer :: old_nr,old_ni,old_nroots,map_grid_calls,search_calls
+    integer :: fallback_nr,max_attempts,attempts_completed,duplicate_candidates
+    integer :: fallback_counts(6),before_counts(6),fallback_disp_calls,fallback_iterations
+    integer :: before_disp_calls,before_iterations
     real(nyq_dp) :: old_omi,old_omf,old_gami,old_gamf,old_kperp,pair(2),center,pad,window(2),real_bounds(2)
     real(nyq_dp) :: gamma_tolerance,bracket_tolerance,real_tolerance,best_gamma,started,wall_seconds
-    real(nyq_dp) :: old_threshold,target_threshold
+    real(nyq_dp) :: old_threshold,target_threshold,fallback_started,fallback_seconds
     complex(nyq_dp) :: z,residual,best_root,best_residual,root_residual
     complex(nyq_dp), allocatable :: distinct_roots(:)
     complex(nyq_dp) :: electric(3),magnetic(3),velocity(3,nspec),density(nspec)
@@ -860,6 +870,13 @@ contains
 
     target=0; pair=0; real_bounds=0; candidates=0; valid_candidates=0; root_ties=0
     map_grid_calls=0; search_calls=0
+    attempts_completed=0; duplicate_candidates=0; fallback_counts=0
+    fallback_disp_calls=0; fallback_iterations=0; fallback_seconds=0
+    fallback_nr=0
+    if(proc0) fallback_nr=nyq_fastest_map_fallback_nr
+    call mpi_bcast(fallback_nr,1,MPI_INTEGER,0,MPI_COMM_WORLD,ierr)
+    max_attempts=2
+    if(fallback_nr>0) max_attempts=3
     residual_failures=0; domain_failures=0; bracket_failures=0
     found=.false.; diagnostics_ok=.false.; heat_available=.false.
     best_gamma=-huge(1._nyq_dp); top_count=0
@@ -918,7 +935,7 @@ contains
     call mpi_bcast(window,2,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
     call mpi_bcast(gamma_tolerance,1,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
     call mpi_bcast(bracket_tolerance,1,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
-    if(proc0) allocate(distinct_roots(2*numroots))
+    if(proc0) allocate(distinct_roots(max_attempts*numroots))
     started=MPI_Wtime()
     targeted_disp_calls=0; targeted_refinement_iterations=0; count_targeted_disp=.true.
     old_omi=omi; old_omf=omf; old_gami=gami; old_gamf=gamf
@@ -933,8 +950,20 @@ contains
     kperp=pair(1); kpar=pair(2)
     call update_scan_wavevector(kperp/=old_kperp)
     real_tolerance=64._nyq_dp*epsilon(omi)*max(1._nyq_dp,abs(omi),abs(omf))
-    do attempt=1,2
-      nr=128*attempt; ni=64+32*(attempt-1)
+    do attempt=1,max_attempts
+      attempts_completed=attempt
+      if(attempt<=2) then
+        nr=128*attempt; ni=64+32*(attempt-1)
+      else
+        ! Only reached if neither ordinary map accepted a target-bracket root.
+        ! Reuse the frozen frequency window and the same candidate processing.
+        nr=fallback_nr; ni=96
+        fallback_started=MPI_Wtime()
+        before_counts=[candidates,residual_failures,domain_failures,bracket_failures, &
+             duplicate_candidates,valid_candidates]
+        before_disp_calls=targeted_disp_calls
+        before_iterations=targeted_refinement_iterations
+      endif
       nroots=numroots
       map_grid_calls=map_grid_calls+nr*ni
       call map_search(.true.)
@@ -965,7 +994,10 @@ contains
           if(abs(z-distinct_roots(s))<=max(64._nyq_dp*epsilon(1._nyq_dp), &
                0.01_nyq_dp*gamma_tolerance)) duplicate=.true.
         enddo
-        if(duplicate) cycle
+        if(duplicate) then
+          duplicate_candidates=duplicate_candidates+1
+          cycle
+        endif
         valid_candidates=valid_candidates+1
         distinct_roots(valid_candidates)=z
         if(aimag(z)>best_gamma+gamma_tolerance) then
@@ -977,6 +1009,13 @@ contains
           endif
         endif
       enddo
+      if(attempt==3) then
+        fallback_counts=[candidates,residual_failures,domain_failures,bracket_failures, &
+             duplicate_candidates,valid_candidates]-before_counts
+        fallback_disp_calls=targeted_disp_calls-before_disp_calls
+        fallback_iterations=targeted_refinement_iterations-before_iterations
+        fallback_seconds=MPI_Wtime()-fallback_started
+      endif
       continue_search=.false.
       if(proc0) continue_search=.not.found.or.(attempt==1.and.top_count>1)
       call mpi_bcast(continue_search,1,MPI_LOGICAL,0,MPI_COMM_WORLD,ierr)
@@ -1038,6 +1077,20 @@ contains
       write(u,'(a,i0)') 'unqualified_points=',unqualified
       write(u,'(a,i0)') 'growth_ties=',ties
       write(u,'(a,l1)') 'scan_complete=',scan_complete
+      write(u,'(a,i0)') 'fastest_map_fallback_nr=',nyq_fastest_map_fallback_nr
+      write(u,'(a,l1)') 'fastest_map_fallback_invoked=',attempts_completed==3
+      write(u,'(a,i0)') 'map_attempts_completed=',attempts_completed
+      write(u,'(a,i0)') 'duplicate_candidates=',duplicate_candidates
+      write(u,'(a,i0)') 'fallback_map_grid_evaluations=',merge(fallback_nr*96,0,attempts_completed==3)
+      write(u,'(a,i0)') 'fallback_disp_calls=',fallback_disp_calls
+      write(u,'(a,i0)') 'fallback_refinement_iterations=',fallback_iterations
+      write(u,'(a,i0)') 'fallback_candidates_examined=',fallback_counts(1)
+      write(u,'(a,i0)') 'fallback_residual_failures=',fallback_counts(2)
+      write(u,'(a,i0)') 'fallback_domain_failures=',fallback_counts(3)
+      write(u,'(a,i0)') 'fallback_bracket_failures=',fallback_counts(4)
+      write(u,'(a,i0)') 'fallback_duplicate_candidates=',fallback_counts(5)
+      write(u,'(a,i0)') 'fallback_validated_candidates=',fallback_counts(6)
+      write(u,'(a,es25.16e3)') 'fallback_wall_seconds=',fallback_seconds
       write(u,'(a,4(es25.16e3,1x))') 'nyquist_domain=', &
            effective_omega_min,effective_omega_max,nyq_gamma_min,nyq_gamma_max
       if(target>0) then

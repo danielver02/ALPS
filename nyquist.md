@@ -411,6 +411,41 @@ the bracket width and growth-search tolerance (relative tolerance times upper
 growth for logarithmic searches). Equal estimates choose the earliest scan
 index; distinct candidates within that tolerance are reported as ambiguous.
 
+An optional final map can be enabled in `&nyquist`:
+
+```fortran
+ nyq_find_max_growth=T, nyq_find_fastest_root=T
+ nyq_fastest_map_fallback_nr=2048
+```
+
+`nyq_fastest_map_fallback_nr=0` (default) retains the two existing attempts.
+Positive values must exceed 256 and keep the cumulative map evaluation count
+within the implementation's integer range; 512, 1024 and 2048 are useful
+comparison resolutions. The additional map always has 96 growth samples. It
+runs only when neither existing attempt accepts a target-bracket candidate.
+An accepted first-map result may still trigger the existing second-map search
+for multiple upper-region roots, but never triggers this third map.
+
+The final map uses the selected wavevector's original effective real-frequency
+bounds (including `nyq_omega_range_mode='k_scaled'`) and the unchanged padded
+growth window. It reuses the same minimum finder, refiner, residual threshold,
+domain/bracket checks, deduplication and tie logic. A successful fallback does
+not certify uniqueness: growth ties, distinct tied roots, incomplete scans and
+boundary qualification retain the existing certification semantics. All-root
+recovery (`nyq_find_all_unstable_roots`) has its own existing localization and
+is not changed by this parameter.
+
+The fastest-mode record adds `fastest_map_fallback_nr`,
+`fastest_map_fallback_invoked`, `map_attempts_completed`, and
+`duplicate_candidates`. `fallback_map_grid_evaluations`, `fallback_disp_calls`,
+`fallback_refinement_iterations`, `fallback_candidates_examined`, the
+`fallback_*_failures` counts, `fallback_duplicate_candidates`,
+`fallback_validated_candidates`, and `fallback_wall_seconds` isolate the third
+attempt's cost and outcomes. The fallback timer includes mapping, refinement
+and candidate acceptance checks, but excludes the scan and final eigenfunction
+diagnostics. Counts/time are zero if it is not invoked. Existing totals include
+all attempted maps. No additional map/roots files are emitted by this option.
+
 The electric eigenvector follows the existing `calc_eigen` convention
 `Ex=(1,0)`; magnetic components follow its Faraday-law normalization relative
 to `Ex`. `wave_energy` and species `transfer` and `TTD`/`LD`/`CD` components
@@ -443,11 +478,27 @@ has `Wn=1` and growth near `0.0381697286`; a uniform parallel drift recovers
 real frequency near `0.005`. The three-point fixture has its maximum at the
 middle wavevector. The runner also checks the stable, disabled, boundary-limited,
 and forced refinement-failure paths. Numerical limitations remain: the map is
-bounded to two resolutions, may miss a narrow basin, and certifies the fastest
+bounded to two resolutions by default (one optional higher-resolution attempt),
+may miss a narrow basin, and certifies the fastest
 mode only within the requested Nyquist frequency domain and resolved wavevector
 scan. Multiple close roots can remain ambiguous at the Nyquist bracket precision.
 The A2 two-root fixture has winding 2, recovers both upper-region roots, and
 reports their indistinguishable growth as `ambiguous_tie`.
+
+Focused fallback regressions are self-contained in
+`validation/test_fastest_map_fallback.py` (six MPI ranks by default):
+
+```bash
+python3 validation/test_fastest_map_fallback.py --exe src/ALPS \
+  --work-dir /tmp/alps-fastest-map-fallback
+```
+
+Use a new work directory for each run. Optional `--reference-exe` compares the
+default against a pre-change binary. Tests cover invalid resolutions, fixed
+and nonconstant scaled bounds, fallback activation and bypass, duplicate/tie
+handling, stable scans, and finite eigenfunction/species diagnostics.
+The bounded map search is not an exhaustive root census or a new uniqueness
+proof; the existing scan and candidate ambiguity indicators still apply.
 The propagating fixture additionally compares frequency, electric eigenvector,
 wave energy, and per-species transfer against the ordinary ALPS map/eigen/heating
 workflow at the same equilibrium. Near-zero-frequency energy and transfer are
