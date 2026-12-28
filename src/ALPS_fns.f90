@@ -17,6 +17,7 @@
 !===============================================================================
 
 module alps_fns
+  use ALPS_secant3
 !! This module contains the key numerical functions of ALPS.
   implicit none
 
@@ -31,6 +32,9 @@ module alps_fns
   public :: funct_g, funct_g_legacy
   logical, public :: count_targeted_disp=.false.
   integer, public :: targeted_disp_calls=0,targeted_refinement_iterations=0
+  integer,public :: method3_call_id=0
+  type(s3_context),public :: method3_context
+  type(s3_result),public :: method3_last
   integer :: last_refinement_iterations=0
 
 contains
@@ -2636,6 +2640,8 @@ subroutine om_scan(ik)
               omega=rtsec(disp,omega,in,iflag)
            case (2)
               call secant_osc(omega,in)
+     case (3)
+        call secant_frequency(omega,in)
            end select
 
            wroots(in)=omega
@@ -3392,6 +3398,8 @@ subroutine om_double_scan
               omega=rtsec(disp,omega,in,iflag)
            case (2)
               call secant_osc(omega,in)
+     case (3)
+        call secant_frequency(omega,in)
            end select
 
            wroots(in)=omega
@@ -3530,6 +3538,8 @@ subroutine om_double_scan
                    omega=rtsec(disp,omega,in,iflag)
                 case (2)
                    call secant_osc(omega,in)
+     case (3)
+        call secant_frequency(omega,in)
                 end select
 
                 wroots(in)=omega
@@ -3919,6 +3929,71 @@ end subroutine map_search
 
 
 
+
+subroutine secant_frequency(omega,index)
+  use ALPS_var, only: D_prec,D_threshold,numiter,proc0,runname,secant3_omega_atol, &
+       secant3_omega_rtol,secant3_omega_scale_floor,secant3_bracket_fraction, &
+       secant3_consecutive_steps,secant3_write_history
+  implicit none
+  double complex,intent(inout) :: omega
+  integer,intent(in) :: index
+  type(s3_options) :: options
+  integer :: u,hu,ios
+  options=s3_options(secant3_omega_atol,secant3_omega_rtol, &
+       secant3_omega_scale_floor,secant3_bracket_fraction,secant3_consecutive_steps)
+  method3_call_id=method3_call_id+1
+  hu=-1
+  if(proc0.and.secant3_write_history) then
+    open(newunit=hu,file='solution/'//trim(runname)//'.secant3.history', &
+         status='unknown',position='append',iostat=ios)
+    if(ios/=0) hu=-1
+  endif
+  if(secant3_write_history) then
+    call s3_refine(evaluate,omega,D_prec,D_threshold,numiter,options, &
+         method3_context,method3_last,record_iteration)
+  else
+    call s3_refine(evaluate,omega,D_prec,D_threshold,numiter,options,method3_context,method3_last)
+  endif
+  omega=method3_last%returned%z
+  last_refinement_iterations=method3_last%iterations
+  if(proc0) then
+    if(hu/=-1) close(hu)
+    open(newunit=u,file='solution/'//trim(runname)//'.secant3', &
+         status='unknown',position='append',iostat=ios)
+    if(ios==0) then
+      write(u,'(i0,1x,a,1x,5(i0,1x),3(l1,1x),19(es25.16e3,1x))') &
+           method3_call_id,trim(method3_last%status),method3_last%iterations,method3_last%evaluations, &
+           method3_last%derivative_evaluations,method3_last%backtracks,method3_last%consecutive, &
+           method3_last%frequency_converged,method3_last%accepted%valid, &
+           method3_last%tolerance_unrepresentable, &
+           real(omega),aimag(omega),real(method3_last%returned%f),aimag(method3_last%returned%f), &
+           method3_last%returned%error,method3_last%tolerance, &
+           real(method3_last%minimum%z),aimag(method3_last%minimum%z), &
+           real(method3_last%minimum%f),aimag(method3_last%minimum%f), &
+           real(method3_last%best_frequency%z),aimag(method3_last%best_frequency%z), &
+           method3_last%best_frequency%error,method3_last%calculated_step,method3_last%actual_step, &
+           real(method3_last%current%z),aimag(method3_last%current%z), &
+           real(method3_last%current%f),aimag(method3_last%current%f)
+      close(u)
+    endif
+  endif
+contains
+  function evaluate(z) result(f)
+    double complex,intent(in) :: z
+    double complex :: f
+    f=disp(z)
+  end function
+  subroutine record_iteration(iter,z,f,step,error,reliable,kind,bestz,bestf)
+    integer,intent(in) :: iter
+    double complex,intent(in) :: z,f,bestz,bestf
+    double precision,intent(in) :: step,error
+    logical,intent(in) :: reliable
+    character(*),intent(in) :: kind
+    if(proc0.and.hu/=-1) write(hu,'(2(i0,1x),a,1x,l1,1x,10(es25.16e3,1x))') &
+         method3_call_id,iter,kind,reliable,z,f,step,error,bestz,bestf
+  end subroutine
+end subroutine secant_frequency
+
 subroutine refine_guess(suppress_files)
   !! This subroutine refines the guess at the starting point of the search for solutions to the dispersion relation when scanning. It is also used by [[map_search]] to identify the roots on the map.
   use alps_var, only : wroots, nroots, writeOut, proc0
@@ -3975,6 +4050,8 @@ subroutine refine_guess(suppress_files)
         if(count_targeted_disp) last_refinement_iterations=iflag
      case (2)
         call secant_osc(omega,iw)
+     case (3)
+        call secant_frequency(omega,iw)
      end select
      if(count_targeted_disp) targeted_refinement_iterations= &
           targeted_refinement_iterations+last_refinement_iterations

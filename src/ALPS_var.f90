@@ -188,6 +188,10 @@ module alps_var
   integer :: sproc
   !! The species number on which this process is working.
 
+  double precision, public :: secant3_omega_atol=1.d-12,secant3_omega_rtol=1.d-10
+  double precision, public :: secant3_omega_scale_floor=1.d-4,secant3_bracket_fraction=1.d-2
+  integer, public :: secant3_consecutive_steps=2
+  logical, public :: secant3_write_history=.false.
   integer :: secant_method=2
   !! Selection of root finding method.
   !! 0: secant

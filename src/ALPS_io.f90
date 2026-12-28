@@ -95,9 +95,13 @@ contains
     use alps_var, only : n_fits
     use alps_var, only : bMnmaxs, bMBessel_zeros, bMbetas, bMalphas, bMpdrifts
     use alps_var, only : ACmethod, poly_kind, poly_order
+    use alps_var, only : secant3_omega_atol,secant3_omega_rtol,secant3_omega_scale_floor, &
+         secant3_bracket_fraction,secant3_consecutive_steps,secant3_write_history
+    use ALPS_secant3, only: s3_options,s3_valid_options
     use alps_var, only : secant_method, poly_derivative_type
     implicit none
 
+    type(s3_options) :: method3_options
     integer :: ik
     !!Solution index for iterating [[(solution_read(subroutine)]].
 
@@ -122,6 +126,8 @@ contains
     nameList /system/ &
          kperp, kpar, nspec, nroots, use_map, writeOut, profile_startup,&
          nperp, npar, vA, arrayName, Bessel_zero, &
+         secant3_omega_atol,secant3_omega_rtol,secant3_omega_scale_floor, &
+         secant3_bracket_fraction,secant3_consecutive_steps,secant3_write_history, &
          secant_method, numiter, D_threshold, &
          D_prec, D_gap, D_tol, positions_principal, Tlim, &
          determine_minima, n_resonance_interval, scan_option, n_scan
@@ -137,6 +143,13 @@ contains
     if(read_status/=0) then
        write(*,'(a)') 'Cannot read &system: '//trim(read_message)
        write(unit_error,'(a)') 'Cannot read &system: '//trim(read_message)
+       call alps_error(16)
+    endif
+
+    method3_options=s3_options(secant3_omega_atol,secant3_omega_rtol, &
+         secant3_omega_scale_floor,secant3_bracket_fraction,secant3_consecutive_steps)
+    if(.not.s3_valid_options(method3_options)) then
+       write(*,'(a)') 'ERROR: invalid secant3 frequency parameters.'
        call alps_error(16)
     endif
 

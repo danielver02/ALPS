@@ -10,7 +10,7 @@ module alps_nyquist_driver
   use alps_var, only: omi,omf,gami,gamf,nr,ni,loggridw,loggridg,determine_minima, &
        nroots,nroots_max,wroots,numroots,D_threshold
   use alps_fns, only: disp,scan_wavevector,update_scan_wavevector,map_search,refine_guess,calc_eigen, &
-       count_targeted_disp,targeted_disp_calls,targeted_refinement_iterations
+       count_targeted_disp,targeted_disp_calls,targeted_refinement_iterations,method3_context
   use alps_io, only: canonicalize_nyquist_grid
   use mpi
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite,ieee_value,ieee_quiet_nan
@@ -932,9 +932,19 @@ contains
         enddo
       endif
     endif
+    if(proc0) then
+      method3_context%gamma_lower=reference%growth%lower
+      method3_context%gamma_upper=reference%growth%upper
+    endif
+    call mpi_bcast(method3_context%gamma_lower,1,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
+    call mpi_bcast(method3_context%gamma_upper,1,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
+    method3_context%targeted=.true.
+    method3_context%real_min=real_bounds(1);method3_context%real_max=real_bounds(2)
+    method3_context%slack=bracket_tolerance
     call mpi_bcast(window,2,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
     call mpi_bcast(gamma_tolerance,1,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
     call mpi_bcast(bracket_tolerance,1,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ierr)
+    method3_context%slack=bracket_tolerance
     if(proc0) allocate(distinct_roots(max_attempts*numroots))
     started=MPI_Wtime()
     targeted_disp_calls=0; targeted_refinement_iterations=0; count_targeted_disp=.true.
@@ -1023,6 +1033,7 @@ contains
     enddo
     call mpi_bcast(found,1,MPI_LOGICAL,0,MPI_COMM_WORLD,ierr)
     search_calls=targeted_disp_calls
+    method3_context%targeted=.false.
     omi=old_omi; omf=old_omf; gami=old_gami; gamf=old_gamf
     D_threshold=old_threshold
     nr=old_nr; ni=old_ni; nroots=old_nroots
